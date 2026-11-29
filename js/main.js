@@ -2,11 +2,13 @@
 /* ==========================================
    NASIA SECRET WORLD
    PHASE 06: FLOWER NAVIGATION SYSTEM
+   CLEAN VERSION — SIX FLOWERS
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
     "use strict";
+
 
     // ======================================
     // 01. GET HTML ELEMENTS
@@ -40,21 +42,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 02. CHECK REQUIRED ELEMENTS
+    // 02. CHECK REQUIRED HTML ELEMENTS
     // ======================================
 
     if (
         !flowerCollection ||
         !flowerExperience ||
+        !backButton ||
         !activeFlowerTitle ||
         !activeFlowerDescription ||
         !flowerStageCaption
     ) {
+
         console.error(
             "Flower Navigation: Required HTML elements are missing."
         );
 
         return;
+
     }
 
 
@@ -70,9 +75,10 @@ document.addEventListener("DOMContentLoaded", () => {
             description:
                 "A timeless flower with a story of its own.",
 
-            catMessage:
-                "Our little cat is curiously exploring the beautiful rose."
+            caption:
+                "Discover the timeless beauty of the rose."
         },
+
 
         tulip: {
             title: "The Elegant Tulip",
@@ -80,9 +86,10 @@ document.addEventListener("DOMContentLoaded", () => {
             description:
                 "A little world filled with softness and elegance.",
 
-            catMessage:
-                "Our little cat is wandering around the lovely tulip."
+            caption:
+                "Enjoy the graceful beauty of the tulip."
         },
+
 
         lily: {
             title: "Double Oriental Lily",
@@ -90,9 +97,10 @@ document.addEventListener("DOMContentLoaded", () => {
             description:
                 "An extraordinary flower with layers of beauty.",
 
-            catMessage:
-                "Our little cat is quietly admiring the beautiful lily."
+            caption:
+                "Discover the delicate beauty of the oriental lily."
         },
+
 
         "cherry-blossom": {
             title: "Cherry Blossom",
@@ -100,9 +108,10 @@ document.addEventListener("DOMContentLoaded", () => {
             description:
                 "A magical moment surrounded by delicate blossoms.",
 
-            catMessage:
-                "Our little cat is watching the falling cherry blossoms."
+            caption:
+                "Experience the gentle magic of cherry blossoms."
         },
+
 
         daisy: {
             title: "The Lovely Daisy",
@@ -110,9 +119,10 @@ document.addEventListener("DOMContentLoaded", () => {
             description:
                 "A little flower that brings simple happiness.",
 
-            catMessage:
-                "Our little cat is playfully exploring the daisy field."
+            caption:
+                "Enjoy a little moment of happiness with the daisy."
         },
+
 
         sunflower: {
             title: "The Golden Sunflower",
@@ -120,8 +130,8 @@ document.addEventListener("DOMContentLoaded", () => {
             description:
                 "A beautiful flower that always follows the sunshine.",
 
-            catMessage:
-                "Our little cat is enjoying the warm sunshine beside the sunflower."
+            caption:
+                "Let the sunflower bring a little sunshine into your world."
         }
 
     };
@@ -135,6 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const flower = flowerData[flowerName];
 
+
         if (!flower) {
 
             console.error(
@@ -143,9 +154,11 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             return;
+
         }
 
-        // Update flower information
+
+        // UPDATE FLOWER INFORMATION
 
         activeFlowerTitle.textContent = flower.title;
 
@@ -153,35 +166,44 @@ document.addEventListener("DOMContentLoaded", () => {
             flower.description;
 
         flowerStageCaption.textContent =
-            flower.catMessage;
+            flower.caption;
 
 
-        // Hide flower collection
+        // HIDE FLOWER COLLECTION
 
         flowerCollection.hidden = true;
 
 
-        // Show flower experience
+        // SHOW FLOWER EXPERIENCE
 
         flowerExperience.hidden = false;
 
 
-        // Scroll to flower experience
+        // SCROLL TO FLOWER EXPERIENCE
 
         window.scrollTo({
+
             top: flowerExperience.offsetTop,
+
             behavior: "smooth"
+
         });
 
 
-        // Notify Flower Bloom and Cat Companion
+        // NOTIFY FLOWER ANIMATION SYSTEMS
 
         document.dispatchEvent(
+
             new CustomEvent("flowerExperienceOpened", {
+
                 detail: {
+
                     flower: flowerName
+
                 }
+
             })
+
         );
 
     }
@@ -208,37 +230,39 @@ document.addEventListener("DOMContentLoaded", () => {
     // 06. BACK TO FLOWER COLLECTION
     // ======================================
 
-    if (backButton) {
-
-        backButton.addEventListener("click", () => {
-
-            // Hide experience
-
-            flowerExperience.hidden = true;
+    backButton.addEventListener("click", () => {
 
 
-            // Show collection
+        // HIDE FLOWER EXPERIENCE
 
-            flowerCollection.hidden = false;
-
-
-            // Scroll back to collection
-
-            window.scrollTo({
-                top: flowerCollection.offsetTop,
-                behavior: "smooth"
-            });
+        flowerExperience.hidden = true;
 
 
-            // Notify other scripts
+        // SHOW FLOWER COLLECTION
 
-            document.dispatchEvent(
-                new CustomEvent("flowerCollectionReturned")
-            );
+        flowerCollection.hidden = false;
+
+
+        // SCROLL BACK TO COLLECTION
+
+        window.scrollTo({
+
+            top: flowerCollection.offsetTop,
+
+            behavior: "smooth"
 
         });
 
-    }
+
+        // NOTIFY ALL FLOWER ANIMATION SYSTEMS
+
+        document.dispatchEvent(
+
+            new CustomEvent("flowerCollectionReturned")
+
+        );
+
+    });
 
 
     // ======================================
