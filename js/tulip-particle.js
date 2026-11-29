@@ -3,6 +3,7 @@
    NASIA SECRET WORLD
    TULIP PARTICLE EXPERIENCE
    SOFT BOTANICAL ILLUSTRATION
+   EVENT CONFLICT FIX
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -17,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!EXPERIENCE || !VISUAL) return;
 
+
     // ======================================
     // 02. CONFIGURATION
     // ======================================
@@ -30,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
         particleSize: 1.5,
         backgroundThreshold: 32
     };
+
 
     // ======================================
     // 03. STATE
@@ -47,6 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let isRunning = false;
 
     let image = new Image();
+
 
     // ======================================
     // 04. CANVAS CREATION
@@ -69,6 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         resizeCanvas();
     }
+
 
     // ======================================
     // 05. CANVAS SIZE
@@ -98,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+
     // ======================================
     // 06. BACKGROUND COLOR DETECTION
     // ======================================
@@ -114,6 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return distance > CONFIG.backgroundThreshold;
     }
+
 
     // ======================================
     // 07. PARTICLE GENERATION
@@ -229,6 +236,7 @@ document.addEventListener("DOMContentLoaded", () => {
         particles = newParticles;
     }
 
+
     // ======================================
     // 08. PARTICLE ANIMATION
     // ======================================
@@ -303,6 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+
     // ======================================
     // 09. START EXPERIENCE
     // ======================================
@@ -328,6 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Prevent an old image load from starting
             // after the user has selected another flower.
+
             if (currentFlower !== "tulip" || !isRunning) {
                 return;
             }
@@ -366,6 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
         image.src = IMAGE_PATH;
     }
 
+
     // ======================================
     // 10. FINAL PARTICLE DISPLAY
     // ======================================
@@ -398,6 +409,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+
     // ======================================
     // 11. STOP EXPERIENCE
     // ======================================
@@ -427,6 +439,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+
     // ======================================
     // 12. FLOWER OPEN EVENT
     // ======================================
@@ -443,20 +456,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else {
 
+                // Stop Tulip only.
+                // Do not change the shared flower image
+                // or dark theme used by another flower.
+
                 stopAnimation();
 
                 currentFlower = flowerName || null;
 
-                // Do not interfere with Daisy's image.
-                if (
-                    flowerName !== "daisy" &&
-                    FLOWER_ASSET
-                ) {
-                    FLOWER_ASSET.hidden = false;
-                }
             }
         }
     );
+
 
     // ======================================
     // 13. RETURN TO FLOWER COLLECTION
@@ -480,6 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     );
 
+
     // ======================================
     // 14. RESIZE EVENT
     // ======================================
@@ -496,5 +508,14 @@ document.addEventListener("DOMContentLoaded", () => {
             drawFinalParticles();
         }
     });
+
+
+    // ======================================
+    // 15. SYSTEM READY
+    // ======================================
+
+    console.log(
+        "NASIA SECRET WORLD: Tulip Particle Engine ready."
+    );
 
 });
