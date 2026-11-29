@@ -1,153 +1,512 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5a65b">
 
-    <meta name="description" content="An immersive cinematic 3D fairy-tale experience featuring a magical sunset meadow, ocean, butterflies and an emotional story.">
+    <meta name="theme-color" content="#171c19">
 
-    <title>Beyond the Sunset | A Cinematic Experience</title>
+    <meta
+        name="description"
+        content="A little secret world created with love for Nasia. Discover six beautiful flower experiences."
+    >
+    <meta
+        name="keywords"
+        content="Flowers, rose, tulip, oriental lily, cherry blossom, daisy, sunflower"
+    >
 
-    <!-- Main Stylesheet -->
-    <link rel="stylesheet" href="./style.css">
+    <title>Nasia Secret World</title>
 
-    <!-- Three.js Import Map -->
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
-        }
-    }
-    </script>
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- ======================================
+         PROJECT STYLESHEETS
+    ======================================= -->
+
+    <link rel="stylesheet" href="../css/vault.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/flower-experience.css">
+    <link rel="stylesheet" href="../css/flower-bloom.css">
+    <link rel="stylesheet" href="../css/atmosphere.css">
+
+    <!-- FLOWER PARTICLE STYLESHEETS -->
+    <link rel="stylesheet" href="../css/daisy-particle.css">
+    <link rel="stylesheet" href="../css/rose-particle.css">
+    <link rel="stylesheet" href="../css/tulip-particle.css">
+    <link rel="stylesheet" href="../css/lily-particle.css">
+    <link rel="stylesheet" href="../css/cherry-blossom-particle.css">
+    <link rel="stylesheet" href="../css/sunflower-particle.css">
+
+
+    <!-- ======================================
+         PROJECT JAVASCRIPT
+    ======================================= -->
+
+    <script src="../js/vault.js" defer></script>
+    <script src="../js/main.js" defer></script>
+
+    <script src="../js/flower-bloom.js" defer></script>
+    <script src="../js/atmosphere.js" defer></script>
+
+    <!-- FLOWER PARTICLE ENGINES -->
+    <script src="../js/daisy-particle.js" defer></script>
+    <script src="../js/rose-particle.js" defer></script>
+    <script src="../js/tulip-particle.js" defer></script>
+    <script src="../js/lily-particle.js" defer></script>
+    <script src="../js/cherry-blossom-particle.js" defer></script>
+    <script src="../js/sunflower-particle.js" defer></script>
 
 </head>
 
+
 <body>
 
-    <!-- ==========================================
-         MAIN EXPERIENCE CONTAINER
-    =========================================== -->
+    <!-- =====================================
+         PHASE 01 — SECRET VAULT
+    ====================================== -->
 
-    <main id="app">
+    <section
+        class="vault-section"
+        id="vault-section"
+    >
 
-        <!-- 3D EXPERIENCE VIEWPORT -->
+        <div class="vault-background"></div>
 
-        <section
-            id="experience"
-            class="experience-container"
-            aria-label="Interactive 3D cinematic environment">
+        <div class="vault-container">
 
-            <div
-                id="scene-container"
-                class="scene-container">
+            <div class="vault-frame">
 
-                <!-- Three.js WebGL Canvas Will Be Created Here -->
+                <!-- VAULT CONTROL PANEL -->
 
-            </div>
+                <div class="vault-control-panel">
 
-        </section>
+                    <div class="vault-indicator">
+                        <span class="indicator-light"></span>
+                        <span>SECURE ACCESS SYSTEM</span>
+                    </div>
 
 
-        <!-- ==========================================
-             INITIAL START SCREEN
-        =========================================== -->
+                    <div class="vault-display">
+                        <p>ENTER YOUR SECRET PASSWORD</p>
+                        <span>IDENTITY VERIFICATION REQUIRED</span>
+                    </div>
 
-        <section
-            id="start-screen"
-            class="start-screen">
 
-            <div class="start-content">
+                    <form id="vault-form" autocomplete="off">
 
-                <div class="start-decoration" aria-hidden="true">
-                    <span>✦</span>
-                    <span>✧</span>
-                    <span>✦</span>
+                        <label
+                            class="vault-label"
+                            for="vault-pin"
+                        >
+                            SECRET PASSWORD
+                        </label>
+
+                        <input
+                            type="password"
+                            id="vault-pin"
+                            name="vault-pin"
+                            placeholder="Enter password..."
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button
+                            type="submit"
+                            id="vault-unlock-btn"
+                        >
+                            UNLOCK THE WORLD
+                        </button>
+
+                    </form>
+
+
+                    <p
+                        class="vault-status"
+                        id="vault-status"
+                    >
+                        SYSTEM LOCKED
+                    </p>
+
+                    <p
+                        class="vault-error"
+                        id="vault-error"
+                        role="alert"
+                    ></p>
+
                 </div>
 
-                <p class="eyebrow">
-                    A CINEMATIC FAIRY-TALE EXPERIENCE
-                </p>
 
-                <h1 class="main-title">
-                    Beyond the Sunset
-                </h1>
+                <!-- MECHANICAL VAULT DOOR -->
 
-                <p class="start-description">
-                    Sometimes, the most beautiful moments
-                    are the ones we cannot hold forever.
-                </p>
+                <div class="vault-center">
 
-                <button
-                    id="start-button"
-                    class="start-button"
-                    type="button">
+                    <div
+                        class="vault-door"
+                        id="vault-door"
+                    >
 
-                    <span class="button-text">
-                        START EXPERIENCE
-                    </span>
+                        <div class="vault-door-inner">
 
-                    <span class="button-icon" aria-hidden="true">
-                        →
-                    </span>
+                            <div class="vault-door-lock"></div>
 
-                </button>
+                            <div class="vault-handle-outer">
 
-                <p class="start-instruction">
-                    Put on your headphones and enjoy the journey.
-                </p>
+                                <div class="vault-handle-inner">
 
-            </div>
+                                    <div class="vault-handle-center"></div>
+                                    <span class="vault-handle-spoke spoke-one"></span>
+                                    <span class="vault-handle-spoke spoke-two"></span>
+                                    <span class="vault-handle-spoke spoke-three"></span>
+                                    <span class="vault-handle-spoke spoke-four"></span>
 
-        </section>
+                                </div>
 
+                            </div>
 
-        <!-- ==========================================
-             LOADING SCREEN
-        =========================================== -->
+                            <div class="vault-door-bolts">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
 
-        <section
-            id="loading-screen"
-            class="loading-screen"
-            aria-live="polite"
-            aria-label="Loading experience"
-            hidden>
-
-            <div class="loading-content">
-
-                <div class="loading-spinner"></div>
-
-                <h2 class="loading-title">
-                    Preparing Your Experience
-                </h2>
-
-                <p
-                    id="loading-message"
-                    class="loading-message">
-
-                    Preparing the magical world...
-                </p>
-
-                <div class="loading-progress-container">
-
-                    <div class="loading-progress-track">
-
-                        <div
-                            id="loading-progress"
-                            class="loading-progress-bar">
                         </div>
 
                     </div>
 
-                    <span
-                        id="loading-percentage"
-                        class="loading-percentage">
+                </div>
 
-                        0%
+            </div>
 
-                    </span>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PHASE 02 — MAIN SECRET WORLD
+    ====================================== -->
+
+    <main
+        class="site-content"
+        id="site-content"
+        hidden
+    >
+
+
+        <!-- =================================
+             WELCOME SECTION
+        ================================== -->
+
+        <section
+            class="welcome-section"
+            id="welcome-section"
+        >
+
+            <div class="welcome-background"></div>
+
+            <nav class="main-navigation">
+
+                <a
+                    href="#welcome-section"
+                    class="nav-logo"
+                >
+                    NASIA
+                    <span>SECRET WORLD</span>
+                </a>
+
+
+                <div class="nav-links">
+
+                    <a href="#welcome-section">Home</a>
+                    <a href="#flower-collection">Flowers</a>
+
+                </div>
+
+            </nav>
+
+
+            <div class="welcome-content">
+
+                <p class="welcome-eyebrow">
+                    A LITTLE WORLD MADE JUST FOR YOU
+                </p>
+
+                <h1>
+                    Welcome to<br>
+                    <span>Nasia's Secret World</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Some worlds are not found on maps.
+                    They are created from little moments,
+                    beautiful things and unforgettable memories.
+                </p>
+
+                <a
+                    href="#flower-collection"
+                    class="explore-button"
+                >
+                    EXPLORE YOUR WORLD
+                </a>
+
+            </div>
+
+
+            <div class="welcome-bottom-text">
+                A WORLD FULL OF LITTLE WONDERS
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             PHASE 03 — FLOWER COLLECTION
+        ================================== -->
+
+        <section
+            class="flower-collection"
+            id="flower-collection"
+        >
+
+            <div class="section-heading">
+
+                <p class="section-eyebrow">
+                    A COLLECTION OF BEAUTY
+                </p>
+
+                <h2>
+                    Choose Your <span>Flower</span>
+                </h2>
+
+                <p>
+                    Every flower has its own little story.
+                    Which one would you like to discover?
+                </p>
+
+            </div>
+
+
+            <div class="flower-grid">
+
+                <!-- ROSE -->
+
+                <button
+                    class="flower-card"
+                    type="button"
+                    data-flower="rose"
+                    aria-label="Explore Rose"
+                >
+
+                    <div class="flower-card-image rose-image">
+                        <span class="flower-number">01</span>
+                    </div>
+
+                    <div class="flower-card-info">
+                        <h3>Rose</h3>
+                        <p>The timeless beauty</p>
+                        <span class="flower-card-link">DISCOVER FLOWER ↗</span>
+                    </div>
+
+                </button>
+
+
+                <!-- TULIP -->
+
+                <button
+                    class="flower-card"
+                    type="button"
+                    data-flower="tulip"
+                    aria-label="Explore Tulip"
+                >
+
+                    <div class="flower-card-image tulip-image">
+                        <span class="flower-number">02</span>
+                    </div>
+
+                    <div class="flower-card-info">
+                        <h3>Tulip</h3>
+                        <p>A touch of elegance</p>
+                        <span class="flower-card-link">DISCOVER FLOWER ↗</span>
+                    </div>
+
+                </button>
+
+
+                <!-- DOUBLE ORIENTAL LILY -->
+
+                <button
+                    class="flower-card"
+                    type="button"
+                    data-flower="lily"
+                    aria-label="Explore Double Oriental Lily"
+                >
+
+                    <div class="flower-card-image lily-image">
+                        <span class="flower-number">03</span>
+                    </div>
+
+                    <div class="flower-card-info">
+                        <h3>Double Oriental Lily</h3>
+                        <p>Grace in every petal</p>
+                        <span class="flower-card-link">DISCOVER FLOWER ↗</span>
+                    </div>
+
+                </button>
+
+
+                <!-- CHERRY BLOSSOM -->
+
+                <button
+                    class="flower-card"
+                    type="button"
+                    data-flower="cherry-blossom"
+                    aria-label="Explore Cherry Blossom"
+                >
+
+                    <div class="flower-card-image cherry-image">
+                        <span class="flower-number">04</span>
+                    </div>
+
+                    <div class="flower-card-info">
+                        <h3>Cherry Blossom</h3>
+                        <p>A moment of magic</p>
+                        <span class="flower-card-link">DISCOVER FLOWER ↗</span>
+                    </div>
+
+                </button>
+
+
+                <!-- DAISY -->
+
+                <button
+                    class="flower-card"
+                    type="button"
+                    data-flower="daisy"
+                    aria-label="Explore Daisy"
+                >
+
+                    <div class="flower-card-image daisy-image">
+                        <span class="flower-number">05</span>
+                    </div>
+
+                    <div class="flower-card-info">
+                        <h3>Daisy</h3>
+                        <p>Simple little happiness</p>
+                        <span class="flower-card-link">DISCOVER FLOWER ↗</span>
+                    </div>
+
+                </button>
+
+
+                <!-- SUNFLOWER -->
+
+                <button
+                    class="flower-card"
+                    type="button"
+                    data-flower="sunflower"
+                    aria-label="Explore Sunflower"
+                >
+
+                    <div class="flower-card-image sunflower-image">
+                        <span class="flower-number">06</span>
+                    </div>
+
+                    <div class="flower-card-info">
+                        <h3>Sunflower</h3>
+                        <p>Always chasing sunshine</p>
+                        <span class="flower-card-link">DISCOVER FLOWER ↗</span>
+                    </div>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             PHASE 04 — FLOWER EXPERIENCE
+        ================================== -->
+
+        <section
+            class="flower-experience"
+            id="flower-experience"
+            hidden
+        >
+
+            <button
+                class="back-to-flowers"
+                id="back-to-flowers"
+                type="button"
+            >
+                ← BACK TO FLOWERS
+            </button>
+
+
+            <div class="flower-experience-heading experience-header">
+
+                <p class="section-eyebrow">
+                    A LITTLE WORLD OF ITS OWN
+                </p>
+
+                <h2 id="active-flower-title">
+                    A Beautiful Flower
+                </h2>
+
+                <p id="active-flower-description">
+                    A little moment of beauty is waiting for you.
+                </p>
+
+            </div>
+
+
+            <!-- ANIMATED FLOWER STAGE -->
+
+            <div
+                class="flower-stage"
+                id="flower-stage"
+            >
+
+                <div
+                    class="flower-animation-area"
+                    id="flower-animation-area"
+                >
+
+                    <div
+                        class="flower-visual"
+                        id="flower-visual"
+                    >
+
+                        <div
+                            class="flower-asset"
+                            id="flower-asset"
+                        >
+                            <span class="flower-placeholder">
+                                FLOWER EXPERIENCE
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="flower-stage-caption">
+
+                    <p id="flower-stage-caption">
+                        A little moment of beauty is waiting for you.
+                    </p>
 
                 </div>
 
@@ -155,160 +514,7 @@
 
         </section>
 
-
-        <!-- ==========================================
-             CINEMATIC HUD
-        =========================================== -->
-
-        <section
-            id="cinematic-hud"
-            class="cinematic-hud"
-            aria-label="Experience controls"
-            hidden>
-
-            <!-- TOP LEFT: EXPERIENCE TITLE -->
-
-            <div class="hud-top-left">
-
-                <span class="hud-label">
-                    BEYOND THE SUNSET
-                </span>
-
-            </div>
-
-
-            <!-- TOP RIGHT: AUDIO CONTROL -->
-
-            <div class="hud-top-right">
-
-                <button
-                    id="sound-button"
-                    class="sound-button"
-                    type="button"
-                    aria-label="Toggle sound"
-                    aria-pressed="true">
-
-                    <span
-                        id="sound-icon"
-                        aria-hidden="true">
-
-                        ♪
-
-                    </span>
-
-                </button>
-
-            </div>
-
-
-            <!-- BOTTOM: SCENE INFORMATION -->
-
-            <div class="hud-bottom">
-
-                <p
-                    id="scene-description"
-                    class="scene-description"
-                    aria-live="polite">
-
-                    Follow the butterfly...
-
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==========================================
-             PAUSE SCREEN
-        =========================================== -->
-
-        <section
-            id="pause-screen"
-            class="pause-screen"
-            hidden>
-
-            <div class="pause-content">
-
-                <h2>
-                    Experience Paused
-                </h2>
-
-                <button
-                    id="resume-button"
-                    class="start-button"
-                    type="button">
-
-                    RESUME
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==========================================
-             ERROR SCREEN
-        =========================================== -->
-
-        <section
-            id="error-screen"
-            class="error-screen"
-            role="alert"
-            hidden>
-
-            <div class="error-content">
-
-                <h2>
-                    Something Went Wrong
-                </h2>
-
-                <p id="error-message">
-                    The experience could not be initialized.
-                </p>
-
-                <button
-                    id="retry-button"
-                    class="start-button"
-                    type="button">
-
-                    TRY AGAIN
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==========================================
-             ACCESSIBILITY AND FALLBACK
-        =========================================== -->
-
-        <noscript>
-
-            <div class="noscript-message">
-
-                This cinematic experience requires JavaScript
-                to be enabled in your browser.
-
-            </div>
-
-        </noscript>
-
     </main>
 
-
-    <!-- ==========================================
-         MAIN JAVASCRIPT APPLICATION
-    =========================================== -->
-
-    <script
-        type="module"
-        src="./script.js">
-    </script>
-
 </body>
-
 </html>
