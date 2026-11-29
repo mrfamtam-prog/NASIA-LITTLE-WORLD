@@ -10,11 +10,12 @@
 
     <meta
         name="description"
-        content="A little secret world created with love for Nasia. Discover six beautiful flower experiences."
+        content="A little secret world created with love for Nasia. Discover beautiful flower and portrait experiences."
     >
+
     <meta
         name="keywords"
-        content="Flowers, rose, tulip, oriental lily, cherry blossom, daisy, sunflower"
+        content="Flowers, rose, tulip, oriental lily, cherry blossom, daisy, sunflower, portrait"
     >
 
     <title>Nasia Secret World</title>
@@ -22,6 +23,7 @@
     <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet"
@@ -46,6 +48,9 @@
     <link rel="stylesheet" href="../css/cherry-blossom-particle.css">
     <link rel="stylesheet" href="../css/sunflower-particle.css">
 
+    <!-- PORTRAIT PARTICLE STYLESHEET -->
+    <link rel="stylesheet" href="../css/portrait-particle.css">
+
 
     <!-- ======================================
          PROJECT JAVASCRIPT
@@ -64,6 +69,9 @@
     <script src="../js/lily-particle.js" defer></script>
     <script src="../js/cherry-blossom-particle.js" defer></script>
     <script src="../js/sunflower-particle.js" defer></script>
+
+    <!-- PORTRAIT PARTICLE ENGINE -->
+    <script src="../js/portrait-particle.js" defer></script>
 
 </head>
 
@@ -94,12 +102,10 @@
                         <span>SECURE ACCESS SYSTEM</span>
                     </div>
 
-
                     <div class="vault-display">
                         <p>ENTER YOUR SECRET PASSWORD</p>
                         <span>IDENTITY VERIFICATION REQUIRED</span>
                     </div>
-
 
                     <form id="vault-form" autocomplete="off">
 
@@ -127,7 +133,6 @@
                         </button>
 
                     </form>
-
 
                     <p
                         class="vault-status"
@@ -163,6 +168,7 @@
                                 <div class="vault-handle-inner">
 
                                     <div class="vault-handle-center"></div>
+
                                     <span class="vault-handle-spoke spoke-one"></span>
                                     <span class="vault-handle-spoke spoke-two"></span>
                                     <span class="vault-handle-spoke spoke-three"></span>
@@ -223,7 +229,6 @@
                     NASIA
                     <span>SECRET WORLD</span>
                 </a>
-
 
                 <div class="nav-links">
 
@@ -299,6 +304,36 @@
 
             <div class="flower-grid">
 
+
+                <!-- =================================
+                     SPECIAL FRIEND PORTRAIT CARD
+                ================================== -->
+
+                <button
+                    type="button"
+                    class="portrait-card"
+                    aria-label="Open special portrait experience"
+                >
+
+                    <span
+                        class="portrait-card-icon"
+                        aria-hidden="true"
+                    >
+                        ♡
+                    </span>
+
+                    <h3 class="portrait-card-title">
+                        A Special Portrait
+                    </h3>
+
+                    <p class="portrait-card-description">
+                        A little picture, made of a thousand moments.
+                    </p>
+
+                </button>
+
+
+
                 <!-- ROSE -->
 
                 <button
@@ -319,6 +354,7 @@
                     </div>
 
                 </button>
+
 
 
                 <!-- TULIP -->
@@ -343,6 +379,7 @@
                 </button>
 
 
+
                 <!-- DOUBLE ORIENTAL LILY -->
 
                 <button
@@ -363,6 +400,7 @@
                     </div>
 
                 </button>
+
 
 
                 <!-- CHERRY BLOSSOM -->
@@ -387,6 +425,7 @@
                 </button>
 
 
+
                 <!-- DAISY -->
 
                 <button
@@ -407,6 +446,7 @@
                     </div>
 
                 </button>
+
 
 
                 <!-- SUNFLOWER -->
@@ -437,7 +477,58 @@
 
 
         <!-- =================================
-             PHASE 04 — FLOWER EXPERIENCE
+             PHASE 04 — FRIEND PORTRAIT
+             PARTICLE EXPERIENCE
+        ================================== -->
+
+        <section
+            id="portrait-experience"
+            hidden
+        >
+
+            <div class="portrait-experience-inner">
+
+                <div class="portrait-heading">
+
+                    <span class="portrait-eyebrow">
+                        A LITTLE WORLD OF ITS OWN
+                    </span>
+
+                    <h2>
+                        A Special Portrait
+                    </h2>
+
+                    <p>
+                        Some memories deserve to shine forever.
+                    </p>
+
+                </div>
+
+
+                <!-- PORTRAIT PARTICLE CANVAS -->
+
+                <div
+                    id="portrait-visual"
+                ></div>
+
+
+                <!-- RETURN BUTTON -->
+
+                <button
+                    type="button"
+                    id="back-to-collection"
+                >
+                    ← BACK TO FLOWERS
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             PHASE 05 — FLOWER EXPERIENCE
         ================================== -->
 
         <section
