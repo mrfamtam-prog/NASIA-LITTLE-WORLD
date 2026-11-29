@@ -44,6 +44,11 @@
     transform-origin: center bottom;
 }
 
+
+/* ==========================================
+   02. STEM
+========================================== */
+
 .bloom-stem {
     position: absolute;
     z-index: 1;
@@ -68,6 +73,11 @@
 
     animation: stem-grow 1.8s ease-out forwards;
 }
+
+
+/* ==========================================
+   03. LEAVES
+========================================== */
 
 .bloom-leaf {
     position: absolute;
@@ -94,6 +104,7 @@
 
 .bloom-leaf.left {
     left: calc(50% - 75px);
+
     transform: rotate(15deg) scale(0);
     transform-origin: right center;
 }
@@ -101,9 +112,15 @@
 .bloom-leaf.right {
     right: calc(50% - 75px);
     bottom: 145px;
+
     transform: rotate(80deg) scale(0);
     transform-origin: left center;
 }
+
+
+/* ==========================================
+   04. FLOWER HEAD
+========================================== */
 
 .bloom-head {
     position: absolute;
@@ -118,6 +135,11 @@
     transform: translateX(-50%);
     transform-origin: center bottom;
 }
+
+
+/* ==========================================
+   05. SHARED PETALS
+========================================== */
 
 .bloom-petal {
     position: absolute;
@@ -141,6 +163,8 @@
         inset 0 4px 12px rgba(255, 255, 255, 0.4),
         0 4px 9px rgba(73, 55, 68, 0.08);
 
+    z-index: calc(var(--petal-index, 0) + 1);
+
     transform:
         translate(-50%, 0)
         rotate(var(--petal-angle, 0deg))
@@ -148,13 +172,19 @@
 
     transform-origin: center bottom;
 
-    animation: petal-open 1.6s cubic-bezier(.2,.8,.2,1)
+    animation:
+        petal-open 1.6s cubic-bezier(.2, .8, .2, 1)
         var(--petal-delay, 0s) forwards;
 }
 
+
+/* ==========================================
+   06. FLOWER CENTER
+========================================== */
+
 .bloom-center {
     position: absolute;
-    z-index: 8;
+    z-index: 20;
 
     left: 50%;
     top: 50%;
@@ -182,7 +212,7 @@
 
 
 /* ==========================================
-   02. ROSE
+   07. ROSE
 ========================================== */
 
 .bloom-scene[data-flower="rose"] {
@@ -211,39 +241,9 @@
     );
 }
 
-.bloom-scene[data-flower="rose"] .bloom-petal:nth-child(1) {
-    z-index: 1;
-    --petal-angle: 0deg;
-}
-
-.bloom-scene[data-flower="rose"] .bloom-petal:nth-child(2) {
-    z-index: 2;
-    --petal-angle: 60deg;
-}
-
-.bloom-scene[data-flower="rose"] .bloom-petal:nth-child(3) {
-    z-index: 3;
-    --petal-angle: 120deg;
-}
-
-.bloom-scene[data-flower="rose"] .bloom-petal:nth-child(4) {
-    z-index: 4;
-    --petal-angle: 180deg;
-}
-
-.bloom-scene[data-flower="rose"] .bloom-petal:nth-child(5) {
-    z-index: 5;
-    --petal-angle: 240deg;
-}
-
-.bloom-scene[data-flower="rose"] .bloom-petal:nth-child(6) {
-    z-index: 6;
-    --petal-angle: 300deg;
-}
-
 
 /* ==========================================
-   03. TULIP
+   08. TULIP
 ========================================== */
 
 .bloom-scene[data-flower="tulip"] {
@@ -263,31 +263,18 @@
     height: 130px;
 
     border-radius: 65% 65% 25% 25%;
-}
 
-.bloom-scene[data-flower="tulip"] .bloom-petal:nth-child(1) {
-    --petal-angle: -48deg;
-}
-
-.bloom-scene[data-flower="tulip"] .bloom-petal:nth-child(2) {
-    --petal-angle: -24deg;
-}
-
-.bloom-scene[data-flower="tulip"] .bloom-petal:nth-child(3) {
-    --petal-angle: 0deg;
-}
-
-.bloom-scene[data-flower="tulip"] .bloom-petal:nth-child(4) {
-    --petal-angle: 24deg;
-}
-
-.bloom-scene[data-flower="tulip"] .bloom-petal:nth-child(5) {
-    --petal-angle: 48deg;
+    background: linear-gradient(
+        160deg,
+        #ffd6df,
+        #e67d9a 65%,
+        #a84464
+    );
 }
 
 
 /* ==========================================
-   04. DOUBLE ORIENTAL LILY
+   09. DOUBLE ORIENTAL LILY
 ========================================== */
 
 .bloom-scene[data-flower="lily"] {
@@ -316,38 +303,23 @@
     );
 }
 
-.bloom-scene[data-flower="lily"] .bloom-petal:nth-child(1) {
-    --petal-angle: 0deg;
-}
-
-.bloom-scene[data-flower="lily"] .bloom-petal:nth-child(2) {
-    --petal-angle: 60deg;
-}
-
-.bloom-scene[data-flower="lily"] .bloom-petal:nth-child(3) {
-    --petal-angle: 120deg;
-}
-
-.bloom-scene[data-flower="lily"] .bloom-petal:nth-child(4) {
-    --petal-angle: 180deg;
-}
-
-.bloom-scene[data-flower="lily"] .bloom-petal:nth-child(5) {
-    --petal-angle: 240deg;
-}
-
-.bloom-scene[data-flower="lily"] .bloom-petal:nth-child(6) {
-    --petal-angle: 300deg;
-}
+/* Inner petal layer */
 
 .bloom-scene[data-flower="lily"] .bloom-petal:nth-child(n+7) {
     width: 43px;
     height: 83px;
+
+    background: linear-gradient(
+        160deg,
+        #fffaf5,
+        #edc9d8 65%,
+        #bd7f9e
+    );
 }
 
 
 /* ==========================================
-   05. CHERRY BLOSSOM
+   10. CHERRY BLOSSOM
 ========================================== */
 
 .bloom-scene[data-flower="cherry-blossom"] {
@@ -376,29 +348,9 @@
     );
 }
 
-.bloom-scene[data-flower="cherry-blossom"] .bloom-petal:nth-child(1) {
-    --petal-angle: 0deg;
-}
-
-.bloom-scene[data-flower="cherry-blossom"] .bloom-petal:nth-child(2) {
-    --petal-angle: 72deg;
-}
-
-.bloom-scene[data-flower="cherry-blossom"] .bloom-petal:nth-child(3) {
-    --petal-angle: 144deg;
-}
-
-.bloom-scene[data-flower="cherry-blossom"] .bloom-petal:nth-child(4) {
-    --petal-angle: 216deg;
-}
-
-.bloom-scene[data-flower="cherry-blossom"] .bloom-petal:nth-child(5) {
-    --petal-angle: 288deg;
-}
-
 
 /* ==========================================
-   06. DAISY
+   11. DAISY
 ========================================== */
 
 .bloom-scene[data-flower="daisy"] {
@@ -424,59 +376,27 @@
         #ffffff,
         #f7f1df
     );
+
+    box-shadow:
+        inset 0 3px 7px rgba(255, 255, 255, 0.8),
+        0 3px 7px rgba(73, 55, 68, 0.06);
 }
 
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(1) {
-    --petal-angle: 0deg;
-}
+.bloom-scene[data-flower="daisy"] .bloom-center {
+    width: 48px;
+    height: 48px;
 
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(2) {
-    --petal-angle: 30deg;
-}
-
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(3) {
-    --petal-angle: 60deg;
-}
-
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(4) {
-    --petal-angle: 90deg;
-}
-
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(5) {
-    --petal-angle: 120deg;
-}
-
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(6) {
-    --petal-angle: 150deg;
-}
-
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(7) {
-    --petal-angle: 180deg;
-}
-
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(8) {
-    --petal-angle: 210deg;
-}
-
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(9) {
-    --petal-angle: 240deg;
-}
-
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(10) {
-    --petal-angle: 270deg;
-}
-
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(11) {
-    --petal-angle: 300deg;
-}
-
-.bloom-scene[data-flower="daisy"] .bloom-petal:nth-child(12) {
-    --petal-angle: 330deg;
+    background: radial-gradient(
+        circle,
+        #ffe58a,
+        #e6b94e 65%,
+        #b67b27
+    );
 }
 
 
 /* ==========================================
-   07. SUNFLOWER
+   12. SUNFLOWER
 ========================================== */
 
 .bloom-scene[data-flower="sunflower"] {
@@ -503,62 +423,31 @@
         #f1bd43 60%,
         #c98c29
     );
+
+    box-shadow:
+        inset 0 3px 9px rgba(255, 255, 255, 0.35),
+        0 3px 8px rgba(80, 55, 25, 0.1);
 }
 
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(1) {
-    --petal-angle: 0deg;
-}
+.bloom-scene[data-flower="sunflower"] .bloom-center {
+    width: 58px;
+    height: 58px;
 
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(2) {
-    --petal-angle: 30deg;
-}
-
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(3) {
-    --petal-angle: 60deg;
-}
-
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(4) {
-    --petal-angle: 90deg;
-}
-
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(5) {
-    --petal-angle: 120deg;
-}
-
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(6) {
-    --petal-angle: 150deg;
-}
-
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(7) {
-    --petal-angle: 180deg;
-}
-
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(8) {
-    --petal-angle: 210deg;
-}
-
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(9) {
-    --petal-angle: 240deg;
-}
-
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(10) {
-    --petal-angle: 270deg;
-}
-
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(11) {
-    --petal-angle: 300deg;
-}
-
-.bloom-scene[data-flower="sunflower"] .bloom-petal:nth-child(12) {
-    --petal-angle: 330deg;
+    background: radial-gradient(
+        circle,
+        #986b3c,
+        #694323 65%,
+        #422a1b
+    );
 }
 
 
 /* ==========================================
-   08. SHARED KEYFRAMES
+   13. SHARED KEYFRAMES
 ========================================== */
 
 @keyframes stem-grow {
+
     from {
         transform: translateX(-50%) scaleY(0);
     }
@@ -566,9 +455,11 @@
     to {
         transform: translateX(-50%) scaleY(1);
     }
+
 }
 
 @keyframes leaf-grow {
+
     from {
         opacity: 0;
     }
@@ -576,27 +467,33 @@
     to {
         opacity: 1;
     }
+
 }
 
 @keyframes petal-open {
+
     from {
         opacity: 0;
+
         transform:
             translate(-50%, 0)
-            rotate(var(--petal-angle))
+            rotate(var(--petal-angle, 0deg))
             scale(0.05);
     }
 
     to {
         opacity: 1;
+
         transform:
             translate(-50%, 0)
-            rotate(var(--petal-angle))
+            rotate(var(--petal-angle, 0deg))
             scale(1);
     }
+
 }
 
 @keyframes center-appear {
+
     from {
         transform: translate(-50%, -50%) scale(0);
     }
@@ -604,11 +501,12 @@
     to {
         transform: translate(-50%, -50%) scale(1);
     }
+
 }
 
 
 /* ==========================================
-   09. RESPONSIVE
+   14. RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 600px) {
@@ -624,14 +522,29 @@
 
 }
 
+@media (max-width: 380px) {
+
+    .bloom-plant {
+        transform: scale(0.68);
+    }
+
+}
+
+
+/* ==========================================
+   15. REDUCED MOTION
+========================================== */
+
 @media (prefers-reduced-motion: reduce) {
 
     .bloom-stem,
     .bloom-leaf,
     .bloom-petal,
     .bloom-center {
+
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+
     }
 
 }
