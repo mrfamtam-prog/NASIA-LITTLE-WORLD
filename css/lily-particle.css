@@ -1,0 +1,150 @@
+
+/* ==========================================
+   NASIA SECRET WORLD
+   LILY PARTICLE EXPERIENCE
+========================================== */
+
+
+/* ==========================================
+   01. LILY CANVAS
+========================================== */
+
+#flower-experience.is-dark-experience .lily-particle-canvas {
+    position: absolute;
+    inset: 0;
+
+    z-index: 5;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    transform: translateZ(0);
+
+    backface-visibility: hidden;
+
+    image-rendering: auto;
+}
+
+
+/* ==========================================
+   02. FLOWER VISUAL AREA
+========================================== */
+
+#flower-experience.is-dark-experience #flower-visual {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 440px;
+
+    overflow: hidden;
+
+    background: transparent !important;
+}
+
+
+/* ==========================================
+   03. ORIGINAL IMAGE
+========================================== */
+
+#flower-experience.is-dark-experience #flower-asset {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 100%;
+}
+
+#flower-experience.is-dark-experience #flower-asset[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   04. ANIMATION AREA
+========================================== */
+
+#flower-experience.is-dark-experience #flower-animation-area {
+    position: relative;
+
+    width: 100%;
+
+    min-height: 480px;
+
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+
+/* ==========================================
+   05. STAGE APPEARANCE
+========================================== */
+
+#flower-experience.is-dark-experience #flower-stage {
+    position: relative;
+
+    overflow: hidden;
+
+    background: #030403 !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+}
+
+
+/* ==========================================
+   06. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+    #flower-experience.is-dark-experience #flower-animation-area {
+        min-height: 430px;
+    }
+
+    #flower-experience.is-dark-experience #flower-visual {
+        min-height: 400px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    #flower-experience.is-dark-experience #flower-animation-area {
+        min-height: 390px;
+    }
+
+    #flower-experience.is-dark-experience #flower-visual {
+        min-height: 360px;
+    }
+
+}
+
+
+/* ==========================================
+   07. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #flower-experience.is-dark-experience .lily-particle-canvas {
+        transition-duration: 0.01ms !important;
+    }
+
+}
