@@ -1,0 +1,1196 @@
+
+/* ==========================================
+   NASIA SECRET WORLD
+   PHASE 01: MECHANICAL SECRET VAULT
+========================================== */
+
+
+/* ==========================================
+   01. VAULT COLOR SYSTEM
+========================================== */
+
+:root {
+    --vault-black: #111613;
+    --vault-dark: #191f1c;
+    --vault-metal: #252d29;
+    --vault-metal-light: #38423c;
+    --vault-metal-highlight: #56645a;
+
+    --vault-gold: #c5a66b;
+    --vault-gold-light: #e2c995;
+
+    --vault-green: #8da18c;
+    --vault-red: #c46d6d;
+
+    --vault-text: #e9e5da;
+    --vault-muted: #8f9990;
+}
+
+
+/* ==========================================
+   02. VAULT SECTION
+========================================== */
+
+.vault-section {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 55px 5%;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(76, 91, 78, 0.24),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #0b100e,
+            #1a211d 48%,
+            #0c110f
+        );
+
+    color: var(--vault-text);
+}
+
+
+/* ==========================================
+   03. BACKGROUND ATMOSPHERE
+========================================== */
+
+.vault-background {
+    position: absolute;
+    z-index: -1;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(197, 166, 107, 0.09),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(141, 161, 140, 0.08),
+            transparent 35%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 49px,
+            rgba(255, 255, 255, 0.018) 50px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 49px,
+            rgba(255, 255, 255, 0.018) 50px
+        );
+}
+
+.vault-background::before,
+.vault-background::after {
+    content: "";
+
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    border: 1px solid rgba(197, 166, 107, 0.07);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.vault-background::before {
+    top: -220px;
+    left: -150px;
+}
+
+.vault-background::after {
+    right: -180px;
+    bottom: -240px;
+
+    width: 520px;
+    height: 520px;
+}
+
+
+/* ==========================================
+   04. VAULT CONTAINER
+========================================== */
+
+.vault-container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 1120px;
+
+    margin: auto;
+}
+
+.vault-frame {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(300px, 0.82fr)
+        minmax(350px, 1.18fr);
+
+    align-items: center;
+
+    gap: clamp(30px, 5vw, 75px);
+
+    padding: clamp(28px, 5vw, 65px);
+
+    border: 1px solid rgba(197, 166, 107, 0.35);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(48, 58, 51, 0.94),
+            rgba(19, 25, 22, 0.98)
+        );
+
+    box-shadow:
+        0 35px 100px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.7);
+
+    border-radius: 5px;
+}
+
+.vault-frame::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 10px;
+
+    border: 1px solid rgba(197, 166, 107, 0.13);
+
+    pointer-events: none;
+}
+
+.vault-frame::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 25%,
+            rgba(255, 255, 255, 0.025) 50%,
+            transparent 75%
+        );
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   05. CONTROL PANEL
+========================================== */
+
+.vault-control-panel {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 390px;
+
+    margin: auto;
+
+    padding: 32px 25px;
+
+    border: 1px solid rgba(197, 166, 107, 0.22);
+
+    background:
+        linear-gradient(
+            160deg,
+            rgba(31, 39, 34, 0.98),
+            rgba(15, 21, 18, 0.98)
+        );
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+
+/* ==========================================
+   06. BRAND
+========================================== */
+
+.vault-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid rgba(197, 166, 107, 0.18);
+}
+
+.vault-brand > span {
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--vault-gold);
+
+    border-radius: 50%;
+
+    color: var(--vault-gold-light);
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    box-shadow:
+        0 0 20px rgba(197, 166, 107, 0.12),
+        inset 0 0 12px rgba(197, 166, 107, 0.08);
+}
+
+.vault-brand p {
+    margin-top: 13px;
+
+    color: var(--vault-text);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+
+/* ==========================================
+   07. SECURITY INDICATOR
+========================================== */
+
+.vault-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin: 24px 0;
+
+    color: var(--vault-muted);
+
+    font-size: 8px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.indicator-light {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--vault-green);
+
+    box-shadow:
+        0 0 8px rgba(141, 161, 140, 0.9);
+
+    animation: indicator-pulse 2s ease-in-out infinite;
+}
+
+@keyframes indicator-pulse {
+    0%,
+    100% {
+        opacity: 0.55;
+        box-shadow: 0 0 4px rgba(141, 161, 140, 0.4);
+    }
+
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 13px rgba(141, 161, 140, 0.9);
+    }
+}
+
+
+/* ==========================================
+   08. DISPLAY
+========================================== */
+
+.vault-display {
+    margin-bottom: 25px;
+
+    padding: 17px 10px;
+
+    text-align: center;
+
+    border: 1px solid rgba(197, 166, 107, 0.18);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(8, 14, 11, 0.9),
+            rgba(24, 33, 27, 0.9)
+        );
+
+    box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.45);
+}
+
+.vault-display p {
+    color: var(--vault-gold-light);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+}
+
+.vault-display span {
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--vault-muted);
+
+    font-size: 7px;
+    letter-spacing: 1.2px;
+}
+
+
+/* ==========================================
+   09. PASSWORD FORM
+========================================== */
+
+#vault-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vault-label {
+    color: var(--vault-muted);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+}
+
+#vault-pin {
+    width: 100%;
+    height: 49px;
+
+    padding: 0 15px;
+
+    outline: none;
+
+    border: 1px solid rgba(197, 166, 107, 0.3);
+
+    border-radius: 2px;
+
+    background: rgba(5, 10, 7, 0.65);
+
+    color: var(--vault-gold-light);
+
+    font-size: 14px;
+    letter-spacing: 3px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#vault-pin::placeholder {
+    color: #667168;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#vault-pin:focus {
+    border-color: var(--vault-gold);
+
+    box-shadow:
+        0 0 0 3px rgba(197, 166, 107, 0.1),
+        0 0 18px rgba(197, 166, 107, 0.08);
+}
+
+#vault-pin:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   10. UNLOCK BUTTON
+========================================== */
+
+#vault-unlock-btn {
+    width: 100%;
+    min-height: 49px;
+
+    margin-top: 7px;
+
+    border: 1px solid var(--vault-gold);
+
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b4935b,
+            #d2b77d
+        );
+
+    color: #191c18;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#vault-unlock-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #d3b77b,
+            #ebd49d
+        );
+
+    box-shadow:
+        0 7px 22px rgba(197, 166, 107, 0.2);
+}
+
+#vault-unlock-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+#vault-unlock-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+
+/* ==========================================
+   11. DECORATIVE KEYPAD
+========================================== */
+
+.vault-keypad {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+
+    margin-top: 25px;
+}
+
+.vault-keypad span {
+    min-height: 31px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(197, 166, 107, 0.12);
+
+    background: rgba(255, 255, 255, 0.025);
+
+    color: #818b80;
+
+    font-family: monospace;
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   12. STATUS AND ERROR
+========================================== */
+
+.vault-status {
+    margin-top: 24px;
+
+    text-align: center;
+
+    color: var(--vault-green);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.vault-error {
+    min-height: 17px;
+
+    margin-top: 8px;
+
+    text-align: center;
+
+    color: var(--vault-red);
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   13. MECHANICAL VAULT CENTER
+========================================== */
+
+.vault-center {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+
+    perspective: 1200px;
+}
+
+.vault-center::before {
+    content: "";
+
+    position: absolute;
+
+    width: 95%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(197, 166, 107, 0.11),
+            transparent 68%
+        );
+
+    filter: blur(20px);
+}
+
+
+/* ==========================================
+   14. MAIN VAULT DOOR
+========================================== */
+
+.vault-door {
+    position: relative;
+    z-index: 1;
+
+    width: min(100%, 450px);
+
+    aspect-ratio: 1;
+
+    display: grid;
+    place-items: center;
+
+    border: 9px solid #68746a;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #59665b,
+            #303b34 38%,
+            #17201b 75%,
+            #0b100d 100%
+        );
+
+    box-shadow:
+        0 0 0 4px #151c17,
+        0 0 0 7px #87917d,
+        0 0 0 11px #202923,
+        0 0 0 14px rgba(197, 166, 107, 0.45),
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        inset 0 5px 20px rgba(255, 255, 255, 0.15),
+        inset 0 -15px 30px rgba(0, 0, 0, 0.65);
+
+    transform-origin: center center;
+
+    transition:
+        transform 2.4s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 1.2s ease;
+}
+
+
+/* ==========================================
+   15. INNER DOOR
+========================================== */
+
+.vault-door-inner {
+    position: relative;
+
+    width: 84%;
+    height: 84%;
+
+    display: grid;
+    place-items: center;
+
+    border: 3px solid rgba(197, 166, 107, 0.55);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #4c5a50,
+            #263129 55%,
+            #151c17
+        );
+
+    box-shadow:
+        inset 0 0 0 5px rgba(0, 0, 0, 0.3),
+        inset 0 0 30px rgba(0, 0, 0, 0.65),
+        0 0 0 4px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ==========================================
+   16. CENTER LOCK
+========================================== */
+
+.vault-door-lock {
+    position: absolute;
+
+    width: 25%;
+    height: 25%;
+
+    border: 5px solid #9a8a67;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #d2b87e,
+            #736344 45%,
+            #343c34 75%,
+            #111713
+        );
+
+    box-shadow:
+        0 0 0 5px rgba(0, 0, 0, 0.35),
+        inset 0 3px 7px rgba(255, 255, 255, 0.2),
+        0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ==========================================
+   17. HANDLE OUTER RING
+========================================== */
+
+.vault-handle-outer {
+    position: absolute;
+
+    width: 66%;
+    height: 66%;
+
+    display: grid;
+    place-items: center;
+
+    border: 9px solid #8d987e;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #263029 45%,
+            #121914 70%
+        );
+
+    box-shadow:
+        0 0 0 4px #171f19,
+        0 0 0 7px rgba(197, 166, 107, 0.55),
+        inset 0 4px 10px rgba(255, 255, 255, 0.12),
+        inset 0 -8px 15px rgba(0, 0, 0, 0.7);
+}
+
+
+/* ==========================================
+   18. HANDLE INNER
+========================================== */
+
+.vault-handle-inner {
+    position: relative;
+
+    width: 75%;
+    height: 75%;
+
+    border: 4px solid #a5a080;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #5d6656,
+            #28332b 65%,
+            #111713
+        );
+
+    box-shadow:
+        inset 0 0 15px rgba(0, 0, 0, 0.7);
+}
+
+
+/* ==========================================
+   19. HANDLE CENTER
+========================================== */
+
+.vault-handle-center {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 23%;
+    height: 23%;
+
+    transform: translate(-50%, -50%);
+
+    border: 3px solid #c2a66f;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #e4ce9b,
+            #8c754a 55%,
+            #3a4034
+        );
+
+    box-shadow:
+        0 0 0 3px rgba(0, 0, 0, 0.45),
+        0 0 15px rgba(197, 166, 107, 0.2);
+}
+
+
+/* ==========================================
+   20. HANDLE SPOKES
+========================================== */
+
+.vault-handle-spoke {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 9%;
+    height: 48%;
+
+    transform-origin: center center;
+
+    border: 1px solid #b3a477;
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #596453,
+            #d0bd8a,
+            #596453
+        );
+
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.spoke-one {
+    transform: translate(-50%, -100%);
+}
+
+.spoke-two {
+    transform: translate(-50%, -100%) rotate(90deg);
+}
+
+.spoke-three {
+    transform: translate(-50%, -100%) rotate(180deg);
+}
+
+.spoke-four {
+    transform: translate(-50%, -100%) rotate(270deg);
+}
+
+
+/* ==========================================
+   21. DOOR BOLTS
+========================================== */
+
+.vault-door-bolts {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.vault-door-bolts span {
+    position: absolute;
+
+    width: 17px;
+    height: 17px;
+
+    border: 2px solid #9b9d87;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #d7d2b5,
+            #7d8577 45%,
+            #28312b 85%
+        );
+
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.65),
+        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+.vault-door-bolts span:nth-child(1) {
+    top: 9%;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.vault-door-bolts span:nth-child(2) {
+    right: 9%;
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+.vault-door-bolts span:nth-child(3) {
+    bottom: 9%;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.vault-door-bolts span:nth-child(4) {
+    left: 9%;
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+
+/* ==========================================
+   22. WRONG PASSWORD ANIMATION
+========================================== */
+
+.vault-section.wrong-password .vault-control-panel {
+    animation: vault-error-shake 0.45s ease;
+}
+
+.vault-section.wrong-password .vault-display {
+    border-color: rgba(196, 109, 109, 0.65);
+
+    box-shadow:
+        inset 0 0 18px rgba(196, 109, 109, 0.08);
+}
+
+.vault-section.wrong-password .indicator-light {
+    background: var(--vault-red);
+
+    box-shadow:
+        0 0 12px rgba(196, 109, 109, 0.9);
+}
+
+@keyframes vault-error-shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-7px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(7px);
+    }
+}
+
+
+/* ==========================================
+   23. VAULT UNLOCKING ANIMATION
+========================================== */
+
+.vault-section.is-unlocking .vault-control-panel {
+    animation: panel-power-down 1.5s ease forwards;
+}
+
+.vault-section.is-unlocking .indicator-light {
+    background: var(--vault-gold-light);
+
+    box-shadow:
+        0 0 20px var(--vault-gold);
+}
+
+.vault-section.is-unlocking .vault-door {
+    transform:
+        rotateY(-68deg)
+        scale(0.96);
+
+    opacity: 0.25;
+}
+
+.vault-section.is-unlocking .vault-door-inner {
+    animation: vault-inner-glow 1.5s ease forwards;
+}
+
+.vault-section.is-unlocking .vault-handle-inner {
+    animation: vault-handle-turn 1.8s ease-in-out forwards;
+}
+
+@keyframes vault-handle-turn {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(180deg);
+    }
+}
+
+@keyframes vault-inner-glow {
+    0% {
+        box-shadow:
+            inset 0 0 30px rgba(0, 0, 0, 0.65);
+    }
+
+    100% {
+        box-shadow:
+            inset 0 0 65px rgba(197, 166, 107, 0.4),
+            0 0 40px rgba(197, 166, 107, 0.35);
+    }
+}
+
+@keyframes panel-power-down {
+    0% {
+        opacity: 1;
+        filter: brightness(1);
+    }
+
+    65% {
+        opacity: 0.8;
+        filter: brightness(1.4);
+    }
+
+    100% {
+        opacity: 0.2;
+        filter: brightness(0.5);
+    }
+}
+
+
+/* ==========================================
+   24. ACCESSIBILITY
+========================================== */
+
+#vault-pin:focus-visible,
+#vault-unlock-btn:focus-visible {
+    outline: 2px solid var(--vault-gold-light);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   25. TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 850px) {
+
+    .vault-section {
+        padding: 40px 5%;
+    }
+
+    .vault-frame {
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+        max-width: 600px;
+
+        padding: 35px;
+    }
+
+    .vault-control-panel {
+        max-width: 430px;
+    }
+
+    .vault-center {
+        grid-row: 1;
+    }
+
+    .vault-door {
+        width: min(75vw, 360px);
+    }
+
+}
+
+
+/* ==========================================
+   26. MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 520px) {
+
+    .vault-section {
+        padding: 25px 16px;
+    }
+
+    .vault-frame {
+        gap: 30px;
+
+        padding: 24px 18px;
+    }
+
+    .vault-frame::before {
+        inset: 6px;
+    }
+
+    .vault-control-panel {
+        padding: 25px 18px;
+    }
+
+    .vault-brand > span {
+        width: 47px;
+        height: 47px;
+
+        font-size: 14px;
+    }
+
+    .vault-brand p {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .vault-door {
+        width: min(72vw, 290px);
+
+        border-width: 7px;
+    }
+
+    .vault-door-inner {
+        width: 84%;
+        height: 84%;
+    }
+
+    .vault-handle-outer {
+        border-width: 6px;
+    }
+
+    .vault-handle-inner {
+        border-width: 3px;
+    }
+
+    .vault-door-bolts span {
+        width: 12px;
+        height: 12px;
+    }
+
+    .vault-display p {
+        font-size: 8px;
+    }
+
+}
+
+
+/* ==========================================
+   27. SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+
+    .vault-section {
+        padding: 18px 12px;
+    }
+
+    .vault-frame {
+        padding: 20px 13px;
+    }
+
+    .vault-control-panel {
+        padding: 22px 14px;
+    }
+
+    .vault-door {
+        width: min(70vw, 245px);
+    }
+
+    .vault-indicator {
+        font-size: 7px;
+        letter-spacing: 1.4px;
+    }
+
+}
+
+
+/* ==========================================
+   28. REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .indicator-light {
+        animation: none;
+    }
+
+    .vault-section.wrong-password .vault-control-panel {
+        animation: none;
+    }
+
+    .vault-section.is-unlocking .vault-control-panel,
+    .vault-section.is-unlocking .vault-door,
+    .vault-section.is-unlocking .vault-handle-inner {
+        animation-duration: 0.01ms;
+        transition-duration: 0.01ms;
+    }
+
+}
