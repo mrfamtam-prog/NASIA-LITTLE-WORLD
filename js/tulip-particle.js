@@ -2,8 +2,7 @@
 /* ==========================================
    NASIA SECRET WORLD
    TULIP PARTICLE EXPERIENCE
-   SOFT BOTANICAL ILLUSTRATION
-   EVENT CONFLICT FIX
+   FULL IMAGE PARTICLE FIX
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -29,8 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         maxParticles: 4500,
         sampleStep: 3,
         animationDuration: 6500,
-        particleSize: 1.5,
-        backgroundThreshold: 32
+        particleSize: 1.5
     };
 
 
@@ -48,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentFlower = null;
     let isRunning = false;
+    let requestVersion = 0;
 
     let image = new Image();
 
@@ -58,16 +57,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function createCanvas() {
 
-        if (canvas && canvas.isConnected) {
-            return;
-        }
+        if (canvas && canvas.isConnected) return;
 
         canvas = document.createElement("canvas");
         canvas.className = "tulip-particle-canvas";
 
-        ctx = canvas.getContext("2d", {
-            alpha: true
-        });
+        ctx = canvas.getContext("2d");
 
         VISUAL.appendChild(canvas);
 
@@ -76,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 05. CANVAS SIZE
+    // 05. CANVAS RESIZE
     // ======================================
 
     function resizeCanvas() {
@@ -105,31 +100,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 06. BACKGROUND COLOR DETECTION
-    // ======================================
-
-    function isFlowerPixel(r, g, b, a, bg) {
-
-        if (a < 100) return false;
-
-        const distance = Math.sqrt(
-            Math.pow(r - bg.r, 2) +
-            Math.pow(g - bg.g, 2) +
-            Math.pow(b - bg.b, 2)
-        );
-
-        return distance > CONFIG.backgroundThreshold;
-    }
-
-
-    // ======================================
-    // 07. PARTICLE GENERATION
+    // 06. FULL IMAGE PARTICLE GENERATION
     // ======================================
 
     function createParticles() {
 
         if (!image.complete || !image.naturalWidth) return;
-        if (!canvas || !ctx) return;
 
         const width = VISUAL.clientWidth;
         const height = VISUAL.clientHeight;
@@ -138,12 +114,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const offscreen = document.createElement("canvas");
 
+        offscreen.width = image.naturalWidth;
+        offscreen.height = image.naturalHeight;
+
         const offCtx = offscreen.getContext("2d", {
             willReadFrequently: true
         });
-
-        offscreen.width = image.naturalWidth;
-        offscreen.height = image.naturalHeight;
 
         offCtx.drawImage(image, 0, 0);
 
@@ -156,26 +132,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const data = imageData.data;
 
-        // Original image background color
-        const bg = {
-            r: data[0],
-            g: data[1],
-            b: data[2]
-        };
+        // First pass: scan the complete image.
+        // Count all visible flower pixels.
 
-        // Fit image inside the animation area
-        const scale = Math.min(
-            (width * 0.88) / image.naturalWidth,
-            (height * 0.90) / image.naturalHeight
-        );
-
-        const renderedWidth = image.naturalWidth * scale;
-        const renderedHeight = image.naturalHeight * scale;
-
-        const offsetX = (width - renderedWidth) / 2;
-        const offsetY = (height - renderedHeight) / 2;
-
-        const newParticles = [];
+        let visiblePixelCount = 0;
 
         for (
             let y = 0;
@@ -193,18 +153,72 @@ document.addEventListener("DOMContentLoaded", () => {
                     y * image.naturalWidth + x
                 ) * 4;
 
+                const alpha = data[index + 3];
+
+                if (alpha >= 100) {
+                    visiblePixelCount++;
+                }
+            }
+        }
+
+        if (!visiblePixelCount) {
+            console.error("Tulip image has no visible pixels.");
+            return;
+        }
+
+        // Automatically adjust sampling distance.
+        // This distributes particles across the entire image.
+
+        const densityRatio = Math.sqrt(
+            visiblePixelCount / CONFIG.maxParticles
+        );
+
+        const adaptiveStep = Math.max(
+            CONFIG.sampleStep,
+            Math.ceil(CONFIG.sampleStep * densityRatio)
+        );
+
+        // Fit the complete image inside the visual area.
+
+        const scale = Math.min(
+            (width * 0.88) / image.naturalWidth,
+            (height * 0.90) / image.naturalHeight
+        );
+
+        const renderedWidth = image.naturalWidth * scale;
+        const renderedHeight = image.naturalHeight * scale;
+
+        const offsetX = (width - renderedWidth) / 2;
+        const offsetY = (height - renderedHeight) / 2;
+
+        const newParticles = [];
+
+        // Second pass: generate particles throughout the image.
+        // No early break at the top or middle of the flower.
+
+        for (
+            let y = 0;
+            y < image.naturalHeight;
+            y += adaptiveStep
+        ) {
+
+            for (
+                let x = 0;
+                x < image.naturalWidth;
+                x += adaptiveStep
+            ) {
+
+                const index = (
+                    y * image.naturalWidth + x
+                ) * 4;
+
                 const r = data[index];
                 const g = data[index + 1];
                 const b = data[index + 2];
                 const a = data[index + 3];
 
-                if (!isFlowerPixel(r, g, b, a, bg)) {
-                    continue;
-                }
-
-                if (newParticles.length >= CONFIG.maxParticles) {
-                    break;
-                }
+                // Ignore transparent background pixels.
+                if (a < 100) continue;
 
                 const targetX = offsetX + x * scale;
                 const targetY = offsetY + y * scale;
@@ -219,35 +233,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     color: `rgba(${r}, ${g}, ${b}, ${a / 255})`,
 
-                    size: CONFIG.particleSize * (
-                        0.65 + Math.random() * 0.65
-                    ),
+                    size: CONFIG.particleSize *
+                        (0.65 + Math.random() * 0.65),
 
                     delay: Math.random() * 0.35
 
                 });
             }
-
-            if (newParticles.length >= CONFIG.maxParticles) {
-                break;
-            }
         }
 
         particles = newParticles;
+
+        console.log(
+            "Tulip particles generated:",
+            particles.length
+        );
     }
 
 
     // ======================================
-    // 08. PARTICLE ANIMATION
+    // 07. PARTICLE ANIMATION
     // ======================================
 
     function animate(timestamp) {
 
         if (!isRunning || !ctx || !canvas) return;
 
-        if (!startTime) {
-            startTime = timestamp;
-        }
+        if (!startTime) startTime = timestamp;
 
         const elapsed = timestamp - startTime;
 
@@ -271,16 +283,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 )
             );
 
-            // Smooth movement toward final position
             const eased = localProgress * localProgress *
                 (3 - 2 * localProgress);
 
-            const currentX =
-                particle.x +
+            const currentX = particle.x +
                 (particle.targetX - particle.x) * eased;
 
-            const currentY =
-                particle.y +
+            const currentY = particle.y +
                 (particle.targetY - particle.y) * eased;
 
             ctx.fillStyle = particle.color;
@@ -296,7 +305,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             ctx.fill();
-
         });
 
         if (progress < 1) {
@@ -305,90 +313,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } else {
 
-            // Keep the completed illustration visible
             animationFrame = null;
-
         }
     }
 
 
     // ======================================
-    // 09. START EXPERIENCE
-    // ======================================
-
-    function startTulipExperience() {
-
-        stopAnimation();
-
-        currentFlower = "tulip";
-        isRunning = true;
-
-        EXPERIENCE.classList.add("is-dark-experience");
-
-        if (FLOWER_ASSET) {
-            FLOWER_ASSET.hidden = true;
-        }
-
-        createCanvas();
-
-        image = new Image();
-
-        image.onload = () => {
-
-            // Prevent an old image load from starting
-            // after the user has selected another flower.
-
-            if (currentFlower !== "tulip" || !isRunning) {
-                return;
-            }
-
-            resizeCanvas();
-            createParticles();
-
-            startTime = 0;
-
-            if (
-                window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                ).matches
-            ) {
-
-                particles.forEach((particle) => {
-                    particle.x = particle.targetX;
-                    particle.y = particle.targetY;
-                });
-
-                drawFinalParticles();
-
-                return;
-            }
-
-            animationFrame = requestAnimationFrame(animate);
-        };
-
-        image.onerror = () => {
-            console.error(
-                "Tulip image could not be loaded:",
-                IMAGE_PATH
-            );
-        };
-
-        image.src = IMAGE_PATH;
-    }
-
-
-    // ======================================
-    // 10. FINAL PARTICLE DISPLAY
+    // 08. FINAL PARTICLE DISPLAY
     // ======================================
 
     function drawFinalParticles() {
 
         if (!ctx || !canvas) return;
 
-        const width = VISUAL.clientWidth;
-        const height = VISUAL.clientHeight;
-
-        ctx.clearRect(0, 0, width, height);
+        ctx.clearRect(
+            0,
+            0,
+            VISUAL.clientWidth,
+            VISUAL.clientHeight
+        );
 
         particles.forEach((particle) => {
 
@@ -405,16 +348,85 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             ctx.fill();
-
         });
     }
 
 
     // ======================================
-    // 11. STOP EXPERIENCE
+    // 09. START TULIP EXPERIENCE
+    // ======================================
+
+    function startTulipExperience() {
+
+        stopAnimation();
+
+        const thisRequest = requestVersion;
+
+        currentFlower = "tulip";
+        isRunning = true;
+
+        EXPERIENCE.classList.add("is-dark-experience");
+
+        if (FLOWER_ASSET) {
+            FLOWER_ASSET.hidden = true;
+        }
+
+        createCanvas();
+
+        image = new Image();
+
+        image.onload = () => {
+
+            if (
+                thisRequest !== requestVersion ||
+                currentFlower !== "tulip" ||
+                !isRunning ||
+                EXPERIENCE.hidden ||
+                !canvas ||
+                !canvas.isConnected
+            ) {
+                return;
+            }
+
+            resizeCanvas();
+            createParticles();
+
+            startTime = 0;
+
+            if (
+                window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches
+            ) {
+
+                drawFinalParticles();
+                return;
+            }
+
+            animationFrame = requestAnimationFrame(animate);
+        };
+
+        image.onerror = () => {
+
+            if (thisRequest !== requestVersion) return;
+
+            console.error(
+                "Tulip image could not be loaded:",
+                IMAGE_PATH
+            );
+        };
+
+        image.src = IMAGE_PATH;
+    }
+
+
+    // ======================================
+    // 10. STOP ANIMATION
     // ======================================
 
     function stopAnimation() {
+
+        requestVersion++;
 
         isRunning = false;
 
@@ -441,7 +453,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 12. FLOWER OPEN EVENT
+    // 11. FLOWER OPEN EVENT
     // ======================================
 
     document.addEventListener(
@@ -456,21 +468,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else {
 
-                // Stop Tulip only.
-                // Do not change the shared flower image
-                // or dark theme used by another flower.
-
                 stopAnimation();
 
                 currentFlower = flowerName || null;
-
             }
         }
     );
 
 
     // ======================================
-    // 13. RETURN TO FLOWER COLLECTION
+    // 12. RETURN TO FLOWER COLLECTION
     // ======================================
 
     document.addEventListener(
@@ -493,7 +500,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 14. RESIZE EVENT
+    // 13. WINDOW RESIZE
     // ======================================
 
     window.addEventListener("resize", () => {
@@ -511,11 +518,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 15. SYSTEM READY
+    // 14. SYSTEM READY
     // ======================================
 
-    console.log(
-        "NASIA SECRET WORLD: Tulip Particle Engine ready."
-    );
+    console.log("Tulip Particle Engine ready.");
 
 });
