@@ -91,8 +91,12 @@ img {
 ========================================== */
 
 #site-content {
+    position: relative;
+    isolation: isolate;
+
     width: 100%;
     min-height: 100vh;
+
     background: var(--ivory);
 }
 
@@ -108,12 +112,15 @@ img {
 
 .welcome-section {
     position: relative;
+
     min-height: 100vh;
     min-height: 100svh;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     overflow: hidden;
 
     background:
@@ -138,6 +145,7 @@ img {
 .welcome-background {
     position: absolute;
     inset: 0;
+
     pointer-events: none;
 
     background-image:
@@ -170,8 +178,11 @@ img {
     align-items: center;
 
     border-bottom: 1px solid rgba(73, 55, 68, 0.08);
+
     background: rgba(248, 245, 239, 0.35);
+
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .nav-logo {
@@ -189,6 +200,7 @@ img {
     font-family: var(--font-body);
     font-size: 9px;
     letter-spacing: 4px;
+
     color: var(--deep-sage);
 }
 
@@ -200,15 +212,19 @@ img {
 
 .nav-links a {
     position: relative;
+
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1px;
+
     color: var(--deep-plum);
+
     transition: color 0.3s ease;
 }
 
 .nav-links a::after {
     content: "";
+
     position: absolute;
     left: 0;
     bottom: -7px;
@@ -217,6 +233,7 @@ img {
     height: 1px;
 
     background: var(--dusty-rose);
+
     transition: width 0.3s ease;
 }
 
@@ -238,6 +255,7 @@ img {
     z-index: 2;
 
     width: min(850px, 90%);
+
     text-align: center;
 
     animation: welcomeAppear 1.2s ease both;
@@ -246,8 +264,10 @@ img {
 .welcome-eyebrow,
 .section-eyebrow {
     color: var(--deep-sage);
+
     font-size: 10px;
     font-weight: 700;
+
     letter-spacing: 4px;
     line-height: 1.8;
 }
@@ -257,23 +277,28 @@ img {
 
     font-family: var(--font-heading);
     font-size: clamp(55px, 8vw, 105px);
+
     line-height: 0.98;
     font-weight: 500;
+
     color: var(--deep-plum);
 }
 
 .welcome-content h1 span {
     display: inline-block;
+
     color: var(--dusty-rose);
     font-style: italic;
 }
 
 .welcome-description {
     max-width: 530px;
+
     margin: 30px auto 38px;
 
     font-size: 14px;
     line-height: 2;
+
     color: var(--muted);
 }
 
@@ -286,6 +311,7 @@ img {
     padding: 0 35px;
 
     border: 1px solid var(--deep-sage);
+
     background: var(--deep-sage);
     color: white;
 
@@ -302,6 +328,7 @@ img {
 .explore-button:hover {
     background: transparent;
     color: var(--deep-sage);
+
     transform: translateY(-4px);
 }
 
@@ -311,10 +338,12 @@ img {
     left: 0;
 
     width: 100%;
+
     text-align: center;
 
     font-size: 9px;
     letter-spacing: 4px;
+
     color: rgba(73, 55, 68, 0.5);
 }
 
@@ -325,13 +354,17 @@ img {
 
 .flower-collection {
     position: relative;
+
     padding: var(--section-padding);
+
     background: var(--warm-white);
 }
 
 .section-heading {
     max-width: 700px;
+
     margin: 0 auto 65px;
+
     text-align: center;
 }
 
@@ -341,8 +374,10 @@ img {
 
     font-family: var(--font-heading);
     font-size: clamp(45px, 6vw, 70px);
+
     font-weight: 500;
     line-height: 1.05;
+
     color: var(--deep-plum);
 }
 
@@ -353,8 +388,10 @@ img {
 
 .section-heading > p:last-child {
     margin-top: 15px;
+
     font-size: 13px;
     line-height: 1.9;
+
     color: var(--muted);
 }
 
@@ -365,7 +402,9 @@ img {
 
 .flower-grid {
     display: grid;
+
     grid-template-columns: repeat(3, minmax(0, 1fr));
+
     gap: 35px 28px;
 
     max-width: 1250px;
@@ -374,6 +413,7 @@ img {
 
 .flower-card {
     position: relative;
+
     display: block;
     width: 100%;
 
@@ -381,7 +421,9 @@ img {
     overflow: hidden;
 
     text-align: left;
+
     border: 1px solid rgba(73, 55, 68, 0.08);
+
     background: var(--ivory);
 
     transition:
@@ -391,13 +433,22 @@ img {
 
 .flower-card:hover {
     transform: translateY(-9px);
-    box-shadow: 0 20px 45px rgba(73, 55, 68, 0.12);
+
+    box-shadow:
+        0 20px 45px rgba(73, 55, 68, 0.12);
+}
+
+.flower-card:focus-visible {
+    outline: 3px solid var(--dusty-rose);
+    outline-offset: 4px;
 }
 
 .flower-card-image {
     position: relative;
+
     width: 100%;
     aspect-ratio: 4 / 4.5;
+
     overflow: hidden;
 
     transition: transform 0.5s ease;
@@ -423,15 +474,20 @@ img {
     border-radius: 50%;
 
     background: rgba(255, 255, 255, 0.35);
+
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 
     color: var(--deep-plum);
+
     font-size: 10px;
     font-weight: 700;
 }
 
 
-/* Individual flower card backgrounds */
+/* ==========================================
+   09. INDIVIDUAL FLOWER CARD BACKGROUNDS
+========================================== */
 
 .rose-image {
     background:
@@ -500,7 +556,9 @@ img {
 }
 
 
-/* Flower card text */
+/* ==========================================
+   10. FLOWER CARD TEXT
+========================================== */
 
 .flower-card-info {
     padding: 24px 23px 27px;
@@ -510,382 +568,34 @@ img {
     font-family: var(--font-heading);
     font-size: 29px;
     font-weight: 600;
+
     color: var(--deep-plum);
 }
 
 .flower-card-info p {
     margin-top: 5px;
+
     font-size: 11px;
+
     color: var(--muted);
 }
 
 .flower-card-link {
     display: inline-block;
+
     margin-top: 22px;
 
     font-size: 9px;
     font-weight: 700;
+
     letter-spacing: 1.5px;
-    color: var(--deep-sage);
-}
-
-
-/* ==========================================
-   09. FLOWER EXPERIENCE
-========================================== */
-
-.flower-experience {
-    position: relative;
-    min-height: 100vh;
-    padding: 100px 8%;
-
-    background:
-        radial-gradient(
-            circle at 50% 50%,
-            #f4e9e5,
-            #f8f5ef 75%
-        );
-}
-
-.back-to-flowers {
-    position: absolute;
-    top: 35px;
-    left: 8%;
-
-    padding: 12px 18px;
-
-    border: 1px solid rgba(73, 55, 68, 0.2);
-    background: transparent;
-
-    color: var(--deep-plum);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-
-    transition: all 0.3s ease;
-}
-
-.back-to-flowers:hover {
-    background: var(--deep-plum);
-    color: white;
-}
-
-.flower-experience-heading {
-    max-width: 700px;
-    margin: 25px auto 45px;
-    text-align: center;
-}
-
-.flower-experience-heading h2 {
-    font-size: clamp(45px, 6vw, 75px);
-}
-
-.flower-experience-heading > p:last-child {
-    font-size: 13px;
-    line-height: 1.8;
-    color: var(--muted);
-}
-
-
-/* ==========================================
-   10. FLOWER STAGE
-========================================== */
-
-.flower-stage {
-    position: relative;
-
-    max-width: 1100px;
-    min-height: 520px;
-    margin: 0 auto;
-
-    overflow: hidden;
-
-    border: 1px solid rgba(73, 55, 68, 0.1);
-
-    background:
-        radial-gradient(
-            ellipse at 50% 80%,
-            rgba(137, 155, 131, 0.35),
-            transparent 60%
-        ),
-        linear-gradient(
-            145deg,
-            #eee7df,
-            #f8f1ec,
-            #e6e9dc
-        );
-}
-
-.flower-animation-area {
-    position: relative;
-    width: 100%;
-    min-height: 470px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.flower-visual {
-    position: relative;
-    z-index: 1;
-
-    width: 70%;
-    height: 380px;
-
-    display: grid;
-    place-items: center;
-}
-
-.flower-asset {
-    display: grid;
-    place-items: center;
-
-    width: 100%;
-    height: 100%;
-}
-
-.flower-placeholder {
-    padding: 15px 22px;
-
-    border: 1px dashed rgba(73, 55, 68, 0.35);
 
     color: var(--deep-sage);
-    font-size: 10px;
-    letter-spacing: 3px;
 }
 
 
 /* ==========================================
-   11. CAT COMPANION
-========================================== */
-
-.cat-companion {
-    position: absolute;
-    z-index: 3;
-
-    bottom: 25px;
-    left: 12%;
-
-    width: 95px;
-    height: 110px;
-
-    display: grid;
-    place-items: center;
-}
-
-.cat-visual {
-    font-size: 65px;
-    filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.12));
-}
-
-.cat-placeholder {
-    display: inline-block;
-    animation: catIdle 2.5s ease-in-out infinite;
-}
-
-
-/* ==========================================
-   12. FLOWER CAPTION
-========================================== */
-
-.flower-stage-caption {
-    padding: 18px 20px;
-    text-align: center;
-
-    background: rgba(255, 255, 255, 0.5);
-}
-
-.flower-stage-caption p {
-    font-family: var(--font-heading);
-    font-size: 21px;
-    font-style: italic;
-    color: var(--deep-plum);
-}
-
-
-/* ==========================================
-   13. PHOTO REVEAL SECTION
-========================================== */
-
-.photo-reveal {
-    position: relative;
-    padding: 130px 8%;
-
-    overflow: hidden;
-
-    text-align: center;
-
-    background:
-        radial-gradient(
-            circle at 15% 20%,
-            rgba(201, 143, 145, 0.2),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 85% 80%,
-            rgba(137, 155, 131, 0.2),
-            transparent 35%
-        ),
-        #f2e9e5;
-}
-
-.photo-reveal-content {
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-.photo-reveal-content h2 {
-    margin: 20px 0;
-
-    font-family: var(--font-heading);
-    font-size: clamp(50px, 7vw, 85px);
-    line-height: 1;
-    font-weight: 500;
-    color: var(--deep-plum);
-}
-
-.photo-reveal-content h2 span {
-    color: var(--dusty-rose);
-    font-style: italic;
-}
-
-.photo-reveal-content > p:last-of-type {
-    margin: 20px 0 30px;
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.9;
-}
-
-.photo-reveal-button {
-    min-height: 52px;
-    padding: 0 32px;
-
-    border: 1px solid var(--deep-plum);
-    background: var(--deep-plum);
-    color: white;
-
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-
-    transition: all 0.3s ease;
-}
-
-.photo-reveal-button:hover {
-    background: transparent;
-    color: var(--deep-plum);
-    transform: translateY(-4px);
-}
-
-
-/* ==========================================
-   14. PHOTO REVEAL VIEW
-========================================== */
-
-.photo-reveal-view {
-    max-width: 900px;
-    margin: 65px auto 0;
-
-    animation: welcomeAppear 1s ease both;
-}
-
-.photo-frame {
-    position: relative;
-
-    width: min(450px, 100%);
-    aspect-ratio: 4 / 5;
-
-    margin: 0 auto;
-    padding: 12px;
-
-    background: var(--warm-white);
-    box-shadow: 0 25px 70px rgba(73, 55, 68, 0.15);
-}
-
-.photo-placeholder {
-    width: 100%;
-    height: 100%;
-
-    display: grid;
-    place-items: center;
-
-    background:
-        linear-gradient(
-            145deg,
-            #e8d5d1,
-            #d7e0d1
-        );
-
-    color: var(--deep-plum);
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-.photo-message {
-    max-width: 600px;
-    margin: 35px auto 0;
-}
-
-.photo-message-eyebrow {
-    font-size: 9px;
-    letter-spacing: 3px;
-    font-weight: 700;
-    color: var(--deep-sage);
-}
-
-.photo-message h3 {
-    margin: 15px 0;
-
-    font-family: var(--font-heading);
-    font-size: clamp(28px, 4vw, 42px);
-    font-weight: 500;
-    color: var(--deep-plum);
-}
-
-.photo-message > p:last-child {
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--muted);
-}
-
-
-/* ==========================================
-   15. FOOTER
-========================================== */
-
-.site-footer {
-    padding: 55px 20px;
-    text-align: center;
-
-    background: var(--deep-plum);
-    color: var(--ivory);
-}
-
-.site-footer p {
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: #d8b9ad;
-}
-
-.site-footer h3 {
-    margin: 13px 0;
-
-    font-family: var(--font-heading);
-    font-size: 35px;
-    font-weight: 500;
-    letter-spacing: 2px;
-}
-
-.site-footer span {
-    font-size: 8px;
-    letter-spacing: 3px;
-    color: rgba(255, 255, 255, 0.6);
-}
-
-
-/* ==========================================
-   16. ANIMATIONS
+   11. SHARED ANIMATIONS
 ========================================== */
 
 @keyframes welcomeAppear {
@@ -900,19 +610,9 @@ img {
     }
 }
 
-@keyframes catIdle {
-    0%, 100% {
-        transform: translateY(0) rotate(0deg);
-    }
-
-    50% {
-        transform: translateY(-7px) rotate(-3deg);
-    }
-}
-
 
 /* ==========================================
-   17. TABLET RESPONSIVE
+   12. TABLET RESPONSIVE
 ========================================== */
 
 @media (max-width: 1000px) {
@@ -934,15 +634,11 @@ img {
         gap: 22px;
     }
 
-    .flower-stage {
-        min-height: 450px;
-    }
-
 }
 
 
 /* ==========================================
-   18. MOBILE RESPONSIVE
+   13. MOBILE RESPONSIVE
 ========================================== */
 
 @media (max-width: 650px) {
@@ -953,6 +649,7 @@ img {
 
     .main-navigation {
         padding: 18px 6%;
+
         flex-direction: column;
         gap: 16px;
     }
@@ -963,6 +660,7 @@ img {
 
     .nav-links {
         width: 100%;
+
         justify-content: center;
         gap: 22px;
     }
@@ -999,7 +697,9 @@ img {
 
     .flower-grid {
         grid-template-columns: 1fr;
+
         gap: 25px;
+
         max-width: 430px;
     }
 
@@ -1015,64 +715,11 @@ img {
         font-size: 27px;
     }
 
-    .flower-experience {
-        padding: 100px 6% 70px;
-    }
-
-    .back-to-flowers {
-        top: 25px;
-        left: 6%;
-    }
-
-    .flower-experience-heading {
-        margin-top: 20px;
-    }
-
-    .flower-stage {
-        min-height: 390px;
-    }
-
-    .flower-animation-area {
-        min-height: 345px;
-    }
-
-    .flower-visual {
-        width: 90%;
-        height: 280px;
-    }
-
-    .cat-companion {
-        left: 5%;
-        bottom: 10px;
-        transform: scale(0.8);
-        transform-origin: bottom left;
-    }
-
-    .flower-stage-caption p {
-        font-size: 18px;
-    }
-
-    .photo-reveal {
-        padding: 90px 6%;
-    }
-
-    .photo-reveal-content h2 {
-        font-size: 55px;
-    }
-
-    .photo-frame {
-        width: min(330px, 100%);
-    }
-
-    .site-footer h3 {
-        font-size: 29px;
-    }
-
 }
 
 
 /* ==========================================
-   19. SMALL MOBILE
+   14. SMALL MOBILE
 ========================================== */
 
 @media (max-width: 380px) {
@@ -1093,15 +740,11 @@ img {
         font-size: 42px;
     }
 
-    .photo-reveal-content h2 {
-        font-size: 45px;
-    }
-
 }
 
 
 /* ==========================================
-   20. REDUCED MOTION ACCESSIBILITY
+   15. REDUCED MOTION ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1110,8 +753,10 @@ img {
     *::before,
     *::after {
         scroll-behavior: auto !important;
+
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+
         transition-duration: 0.01ms !important;
     }
 
