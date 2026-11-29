@@ -12,27 +12,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const flowerCards = document.querySelectorAll(".flower-card");
 
-    const flowerCollection = document.getElementById("flower-collection");
+    const flowerCollection = document.getElementById(
+        "flower-collection"
+    );
 
-    const flowerExperience = document.getElementById("flower-experience");
+    const flowerExperience = document.getElementById(
+        "flower-experience"
+    );
 
-    const backButton = document.getElementById("back-to-flowers");
+    const backButton = document.getElementById(
+        "back-to-flowers"
+    );
 
-    const activeFlowerTitle = document.getElementById("active-flower-title");
+    const activeFlowerTitle = document.getElementById(
+        "active-flower-title"
+    );
 
-    const activeFlowerDescription = document.getElementById("active-flower-description");
+    const activeFlowerDescription = document.getElementById(
+        "active-flower-description"
+    );
 
-    const flowerStageCaption = document.getElementById("flower-stage-caption");
+    const flowerStageCaption = document.getElementById(
+        "flower-stage-caption"
+    );
 
-    const catVisual = document.getElementById("cat-visual");
-
-    const photoRevealButton = document.getElementById("photo-reveal-button");
-
-    const photoRevealView = document.getElementById("photo-reveal-view");
+    const catVisual = document.getElementById(
+        "cat-visual"
+    );
 
 
     // ======================================
-    // 02. FLOWER INFORMATION
+    // 02. CHECK REQUIRED ELEMENTS
+    // ======================================
+
+    if (!flowerCollection || !flowerExperience) {
+
+        console.error(
+            "Main Navigation: Required flower sections not found."
+        );
+
+        return;
+    }
+
+
+    // ======================================
+    // 03. FLOWER INFORMATION
     // ======================================
 
     const flowerData = {
@@ -77,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 03. OPEN FLOWER EXPERIENCE
+    // 04. OPEN FLOWER EXPERIENCE
     // ======================================
 
     function openFlowerExperience(flowerName) {
@@ -85,59 +109,95 @@ document.addEventListener("DOMContentLoaded", () => {
         const flower = flowerData[flowerName];
 
         if (!flower) {
-            console.error("Flower not found:", flowerName);
+
+            console.error(
+                "Flower not found:",
+                flowerName
+            );
+
             return;
         }
 
-        // Update flower information
 
-        activeFlowerTitle.textContent = flower.title;
+        // Update flower title
 
-        activeFlowerDescription.textContent = flower.description;
+        if (activeFlowerTitle) {
 
-        flowerStageCaption.textContent = flower.catMessage;
+            activeFlowerTitle.textContent = flower.title;
+
+        }
+
+
+        // Update flower description
+
+        if (activeFlowerDescription) {
+
+            activeFlowerDescription.textContent = flower.description;
+
+        }
+
+
+        // Update stage caption
+
+        if (flowerStageCaption) {
+
+            flowerStageCaption.textContent = flower.catMessage;
+
+        }
 
 
         // Show cat companion
 
         if (catVisual) {
-            catVisual.innerHTML = '<span class="cat-placeholder">🐈</span>';
+
+            catVisual.innerHTML =
+                '<span class="cat-placeholder" aria-hidden="true">🐈</span>';
+
         }
 
 
-        // Hide collection
+        // Hide flower collection
 
         flowerCollection.hidden = true;
 
 
-        // Show experience
+        // Show flower experience
 
         flowerExperience.hidden = false;
 
 
-        // Scroll to experience
+        // Scroll to flower experience
 
         window.scrollTo({
+
             top: flowerExperience.offsetTop,
+
             behavior: "smooth"
+
         });
 
 
-        // Notify other scripts
+        // Notify other JavaScript systems
 
         document.dispatchEvent(
+
             new CustomEvent("flowerExperienceOpened", {
+
                 detail: {
+
                     flower: flowerName
+
                 }
+
             })
+
         );
 
     }
 
 
     // ======================================
-    // 04. FLOWER CARD CLICK EVENTS
+    // 05. FLOWER CARD CLICK EVENTS
     // ======================================
 
     flowerCards.forEach((card) => {
@@ -154,64 +214,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 05. BACK TO FLOWER COLLECTION
+    // 06. BACK TO FLOWER COLLECTION
     // ======================================
 
     if (backButton) {
 
         backButton.addEventListener("click", () => {
 
+
+            // Hide flower experience
+
             flowerExperience.hidden = true;
+
+
+            // Show flower collection
 
             flowerCollection.hidden = false;
 
+
+            // Scroll back to collection
+
             window.scrollTo({
+
                 top: flowerCollection.offsetTop,
+
                 behavior: "smooth"
+
             });
 
+
+            // Notify other JavaScript systems
+
             document.dispatchEvent(
+
                 new CustomEvent("flowerCollectionReturned")
+
             );
-
-        });
-
-    }
-
-
-    // ======================================
-    // 06. PHOTO REVEAL
-    // ======================================
-
-    if (photoRevealButton && photoRevealView) {
-
-        photoRevealButton.addEventListener("click", () => {
-
-            const isHidden = photoRevealView.hidden;
-
-            photoRevealView.hidden = !isHidden;
-
-            photoRevealButton.textContent = isHidden
-                ? "HIDE THE SURPRISE"
-                : "REVEAL THE SURPRISE";
-
-            photoRevealButton.setAttribute(
-                "aria-expanded",
-                String(isHidden)
-            );
-
-            if (isHidden) {
-
-                setTimeout(() => {
-
-                    photoRevealView.scrollIntoView({
-                        behavior: "smooth",
-                        block: "center"
-                    });
-
-                }, 100);
-
-            }
 
         });
 
@@ -222,14 +260,15 @@ document.addEventListener("DOMContentLoaded", () => {
     // 07. INITIAL STATE
     // ======================================
 
-    if (flowerExperience) {
-        flowerExperience.hidden = true;
-    }
+    flowerExperience.hidden = true;
 
-    if (photoRevealView) {
-        photoRevealView.hidden = true;
-    }
 
-    console.log("NASIA SECRET WORLD: Main JS Loaded Successfully");
+    // ======================================
+    // 08. INITIALIZATION MESSAGE
+    // ======================================
+
+    console.log(
+        "NASIA SECRET WORLD: Main Navigation Loaded Successfully."
+    );
 
 });
