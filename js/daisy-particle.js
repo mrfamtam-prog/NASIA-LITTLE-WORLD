@@ -2,7 +2,7 @@
 /* ==========================================
    NASIA SECRET WORLD
    DAISY PARTICLE GROWTH ENGINE
-   VERSION 02 — OLD BLOOM REMOVED
+   VERSION 03 — EVENT CONFLICT FIX
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -74,9 +74,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function createCanvas() {
 
-        // Reuse the canvas only if it is
-        // still connected to the flower visual.
-
         if (canvas && canvas.isConnected) {
             return;
         }
@@ -102,9 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
             resizeObserver = new ResizeObserver(() => {
 
                 if (isRunning && image && canvas.isConnected) {
-
                     prepareParticles();
-
                 }
 
             });
@@ -125,10 +120,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return new Promise((resolve, reject) => {
 
             if (image && image.complete && image.naturalWidth) {
-
                 resolve(image);
                 return;
-
             }
 
             image = new Image();
@@ -247,9 +240,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         particles = [];
 
-        // Sample image from top to bottom.
-        // Lower parts receive earlier animation delays.
-
         for (
             let y = 0;
             y < offscreen.height;
@@ -299,8 +289,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         }
-
-        // Limit particle count for performance.
 
         if (particles.length > MAX_PARTICLES) {
 
@@ -506,9 +494,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
-        // Gradually reveal the original
-        // high-quality flower image.
-
         if (progress > 0.82) {
 
             const imageOpacity = Math.min(
@@ -606,9 +591,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // Remove the old CSS Daisy bloom.
-        // This is the main fix.
-
         removeOldDaisyAnimation();
 
         EXPERIENCE.classList.add("is-dark-experience");
@@ -622,9 +604,6 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
 
             await loadDaisyImage();
-
-            // Prevent an old loading request
-            // from restarting after leaving Daisy.
 
             if (currentRequest !== requestVersion) {
                 return;
@@ -669,19 +648,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!flowerName) return;
 
-            EXPERIENCE.classList.add("is-dark-experience");
-
             if (flowerName === "daisy") {
 
                 startDaisyExperience();
 
             } else {
 
-                stopAnimation();
+                // Stop Daisy only.
+                // Do not change shared flower image
+                // or shared dark experience class.
 
-                if (FLOWER_ASSET) {
-                    FLOWER_ASSET.hidden = false;
-                }
+                stopAnimation();
 
             }
 
@@ -714,7 +691,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ======================================
 
     console.log(
-        "NASIA SECRET WORLD: Daisy Particle Engine V02 ready."
+        "NASIA SECRET WORLD: Daisy Particle Engine V03 ready."
     );
 
 });
