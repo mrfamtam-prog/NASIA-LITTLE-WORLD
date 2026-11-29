@@ -1,0 +1,315 @@
+/* ==========================================
+   NASIA SECRET WORLD
+   FLOWER COLLECTION CARD ENHANCEMENTS
+   VERSION 01 — BOTANICAL IMAGE PREVIEWS
+========================================== */
+
+/*
+   This stylesheet is designed to work with the
+   existing flower-card HTML structure.
+
+   Required existing classes:
+   .flower-card
+   .flower-card-image
+   .flower-number
+   .rose-image, .tulip-image, .lily-image,
+   .cherry-image, .daisy-image, .sunflower-image
+
+   Image files are loaded from ../assets/images/
+*/
+
+
+/* ==========================================
+   01. CARD FINISH
+========================================== */
+
+.flower-card {
+    border: 1px solid rgba(73, 55, 68, 0.10);
+    border-radius: 3px;
+    background: #fffdf9;
+    box-shadow: 0 8px 24px rgba(73, 55, 68, 0.045);
+
+    transition:
+        transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
+}
+
+.flower-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(201, 143, 145, 0.30);
+
+    box-shadow:
+        0 22px 48px rgba(73, 55, 68, 0.13),
+        0 5px 16px rgba(201, 143, 145, 0.10);
+}
+
+.flower-card:focus-visible {
+    outline: 3px solid #c98f91;
+    outline-offset: 5px;
+}
+
+
+/* ==========================================
+   02. FLOWER IMAGE AREA
+========================================== */
+
+.flower-card-image {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    aspect-ratio: 4 / 4.5;
+
+    overflow: hidden;
+
+    background-repeat: no-repeat;
+}
+
+/* Soft light behind each flower */
+.flower-card-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 48%,
+            rgba(255, 255, 255, 0.20) 0%,
+            rgba(255, 255, 255, 0.07) 35%,
+            transparent 68%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.04),
+            transparent 48%,
+            rgba(35, 43, 37, 0.10)
+        );
+
+    opacity: 0.9;
+    transition: opacity 0.45s ease;
+}
+
+/* Actual transparent PNG flower preview */
+.flower-card-image::before {
+    content: "";
+    position: absolute;
+    inset: 5% 4% 2%;
+    z-index: 0;
+
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: contain;
+
+    filter: drop-shadow(0 12px 12px rgba(40, 35, 32, 0.16));
+
+    transform: translateY(5px) scale(0.96);
+    transform-origin: center bottom;
+
+    transition:
+        transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+        filter 0.65s ease;
+}
+
+.flower-card:hover .flower-card-image::before {
+    transform: translateY(-3px) scale(1.035);
+    filter: drop-shadow(0 17px 17px rgba(40, 35, 32, 0.20));
+}
+
+.flower-card:hover .flower-card-image::after {
+    opacity: 1;
+}
+
+
+/* ==========================================
+   03. INDIVIDUAL FLOWER PNG FILES
+========================================== */
+
+.rose-image::before {
+    background-image: url("../assets/images/rose-plant.png");
+    background-size: 88% 94%;
+}
+
+.tulip-image::before {
+    background-image: url("../assets/images/tulip-plant.png");
+    background-size: 96% 94%;
+}
+
+.lily-image::before {
+    background-image: url("../assets/images/lily-plant.png");
+    background-size: 94% 94%;
+}
+
+.cherry-image::before {
+    background-image: url("../assets/images/cherry-blossom-plant.png");
+    background-size: 96% 94%;
+}
+
+.daisy-image::before {
+    background-image: url("../assets/images/daisy-plant.png");
+    background-size: 88% 94%;
+}
+
+.sunflower-image::before {
+    background-image: url("../assets/images/sunflower-plant.png");
+    background-size: 88% 96%;
+}
+
+
+/* ==========================================
+   04. FLOWER NUMBER BADGE
+========================================== */
+
+.flower-number {
+    z-index: 3;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(255, 253, 249, 0.42);
+
+    color: #493744;
+
+    box-shadow: 0 3px 12px rgba(50, 40, 45, 0.08);
+
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease;
+}
+
+.flower-card:hover .flower-number {
+    transform: rotate(-8deg) scale(1.06);
+    background: rgba(255, 253, 249, 0.72);
+}
+
+
+/* ==========================================
+   05. CARD INFORMATION
+========================================== */
+
+.flower-card-info {
+    position: relative;
+    padding: 25px 24px 28px;
+    background: #fffdf9;
+}
+
+.flower-card-info h3 {
+    transition: color 0.3s ease;
+}
+
+.flower-card:hover .flower-card-info h3 {
+    color: #a96f78;
+}
+
+.flower-card-info p {
+    line-height: 1.7;
+}
+
+.flower-card-link {
+    position: relative;
+    padding-bottom: 4px;
+    transition:
+        letter-spacing 0.3s ease,
+        color 0.3s ease;
+}
+
+.flower-card-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 1px;
+
+    background: currentColor;
+    transition: width 0.3s ease;
+}
+
+.flower-card:hover .flower-card-link {
+    letter-spacing: 1.8px;
+    color: #a96f78;
+}
+
+.flower-card:hover .flower-card-link::after {
+    width: 100%;
+}
+
+
+/* ==========================================
+   06. TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+    .flower-card-image {
+        aspect-ratio: 4 / 4.6;
+    }
+}
+
+
+/* ==========================================
+   07. MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+    .flower-card-image {
+        aspect-ratio: 4 / 3.5;
+    }
+
+    .flower-card-image::before {
+        inset: 3% 5% 1%;
+    }
+
+    .rose-image::before {
+        background-size: 66% 96%;
+    }
+
+    .tulip-image::before {
+        background-size: 86% 96%;
+    }
+
+    .lily-image::before {
+        background-size: 80% 96%;
+    }
+
+    .cherry-image::before {
+        background-size: 88% 96%;
+    }
+
+    .daisy-image::before {
+        background-size: 68% 96%;
+    }
+
+    .sunflower-image::before {
+        background-size: 70% 98%;
+    }
+}
+
+
+/* ==========================================
+   08. REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .flower-card,
+    .flower-card-image::before,
+    .flower-card-image::after,
+    .flower-number,
+    .flower-card-info h3,
+    .flower-card-link,
+    .flower-card-link::after {
+        transition: none !important;
+    }
+
+    .flower-card:hover {
+        transform: none;
+    }
+
+    .flower-card:hover .flower-card-image::before {
+        transform: none;
+    }
+}
