@@ -1,54 +1,51 @@
 
 /* ==========================================
    NASIA SECRET WORLD
-   CHERRY BLOSSOM PARTICLE EXPERIENCE
-   EVENT CONFLICT FIX
+   CHERRY BLOSSOM PARTICLE GROWTH ENGINE
+   VERSION 02 — ROSE ENGINE ADAPTATION
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    "use strict";
+
     // ======================================
-    // 01. ELEMENTS
+    // 01. GET WEBSITE ELEMENTS
     // ======================================
 
     const EXPERIENCE = document.getElementById("flower-experience");
-    const VISUAL = document.getElementById("flower-visual");
+    const FLOWER_VISUAL = document.getElementById("flower-visual");
     const FLOWER_ASSET = document.getElementById("flower-asset");
 
-    if (!EXPERIENCE || !VISUAL) return;
+    const CHERRY_BLOSSOM_IMAGE_PATH =
+        "../assets/images/cherry-blossom-plant.png";
 
-    // ======================================
-    // 02. CONFIGURATION
-    // ======================================
-
-    const IMAGE_PATH = "../assets/images/cherry-blossom-plant.png";
-
-    const CONFIG = {
-        maxParticles: 6000,
-        sampleStep: 3,
-        animationDuration: 7000,
-        particleSize: 1.5
-    };
-
-    // ======================================
-    // 03. STATE
-    // ======================================
+    if (!EXPERIENCE || !FLOWER_VISUAL) return;
 
     let canvas = null;
     let ctx = null;
+    let image = null;
 
     let particles = [];
+    let sparkles = [];
+
     let animationFrame = null;
     let startTime = 0;
 
-    let currentFlower = null;
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+
     let isRunning = false;
+    let resizeObserver = null;
     let requestVersion = 0;
 
-    let image = new Image();
+    const ANIMATION_DURATION = 8500;
+    const MAX_PARTICLES = 8500;
+    const SAMPLE_STEP = 4;
+
 
     // ======================================
-    // 04. CANVAS CREATION
+    // 02. CREATE PARTICLE CANVAS
     // ======================================
 
     function createCanvas() {
@@ -56,164 +53,338 @@ document.addEventListener("DOMContentLoaded", () => {
         if (canvas && canvas.isConnected) return;
 
         canvas = document.createElement("canvas");
+
         canvas.className = "cherry-blossom-particle-canvas";
+        canvas.setAttribute("aria-hidden", "true");
 
-        ctx = canvas.getContext("2d");
+        FLOWER_VISUAL.appendChild(canvas);
 
-        VISUAL.appendChild(canvas);
+        ctx = canvas.getContext("2d", {
+            alpha: true
+        });
 
-        resizeCanvas();
+        if ("ResizeObserver" in window) {
+
+            if (resizeObserver) {
+                resizeObserver.disconnect();
+            }
+
+            resizeObserver = new ResizeObserver(() => {
+
+                if (isRunning && image && canvas.isConnected) {
+                    prepareParticles();
+                }
+
+            });
+
+            resizeObserver.observe(FLOWER_VISUAL);
+        }
+
     }
 
+
     // ======================================
-    // 05. CANVAS RESIZE
+    // 03. LOAD CHERRY BLOSSOM IMAGE
+    // ======================================
+
+    function loadCherryBlossomImage() {
+
+        return new Promise((resolve, reject) => {
+
+            if (image && image.complete && image.naturalWidth) {
+                resolve(image);
+                return;
+            }
+
+            image = new Image();
+
+            image.onload = () => resolve(image);
+
+            image.onerror = () => {
+
+                console.error(
+                    "Cherry Blossom Particle: Could not load cherry-blossom-plant.png"
+                );
+
+                reject(
+                    new Error("Cherry Blossom image not found.")
+                );
+
+            };
+
+            image.src = CHERRY_BLOSSOM_IMAGE_PATH;
+
+        });
+
+    }
+
+
+    // ======================================
+    // 04. RESIZE CANVAS
     // ======================================
 
     function resizeCanvas() {
 
-        if (!canvas || !ctx) return;
+        const bounds = FLOWER_VISUAL.getBoundingClientRect();
 
-        const rect = VISUAL.getBoundingClientRect();
-
-        const dpr = Math.min(
+        const ratio = Math.min(
             window.devicePixelRatio || 1,
-            2
+            1.5
         );
 
-        canvas.width = Math.max(1, rect.width * dpr);
-        canvas.height = Math.max(1, rect.height * dpr);
+        canvasWidth = Math.max(1, bounds.width);
+        canvasHeight = Math.max(1, bounds.height);
 
-        canvas.style.width = rect.width + "px";
-        canvas.style.height = rect.height + "px";
+        canvas.width = Math.round(canvasWidth * ratio);
+        canvas.height = Math.round(canvasHeight * ratio);
 
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        canvas.style.width = canvasWidth + "px";
+        canvas.style.height = canvasHeight + "px";
 
-        if (image.complete && image.naturalWidth) {
-            createParticles();
-        }
+        ctx.setTransform(
+            ratio,
+            0,
+            0,
+            ratio,
+            0,
+            0
+        );
+
     }
 
+
     // ======================================
-    // 06. PARTICLE GENERATION
+    // 05. CREATE PARTICLES FROM IMAGE
     // ======================================
 
-    function createParticles() {
+    function prepareParticles() {
 
-        if (!image.complete || !image.naturalWidth) return;
+        if (!image || !canvas || !ctx) return;
 
-        const width = VISUAL.clientWidth;
-        const height = VISUAL.clientHeight;
-
-        if (!width || !height) return;
+        resizeCanvas();
 
         const offscreen = document.createElement("canvas");
-
-        offscreen.width = image.naturalWidth;
-        offscreen.height = image.naturalHeight;
 
         const offCtx = offscreen.getContext("2d", {
             willReadFrequently: true
         });
 
-        offCtx.drawImage(image, 0, 0);
+        const maxWidth = canvasWidth * 0.88;
+        const maxHeight = canvasHeight * 0.94;
 
-        const imageData = offCtx.getImageData(
+        const scale = Math.min(
+            maxWidth / image.naturalWidth,
+            maxHeight / image.naturalHeight
+        );
+
+        const imageWidth = image.naturalWidth * scale;
+        const imageHeight = image.naturalHeight * scale;
+
+        const offsetX = (canvasWidth - imageWidth) / 2;
+        const offsetY = (canvasHeight - imageHeight) / 2;
+
+        offscreen.width = Math.ceil(imageWidth);
+        offscreen.height = Math.ceil(imageHeight);
+
+        offCtx.clearRect(
             0,
             0,
             offscreen.width,
             offscreen.height
         );
 
-        const data = imageData.data;
-
-        const scale = Math.min(
-            (width * 0.88) / image.naturalWidth,
-            (height * 0.90) / image.naturalHeight
+        offCtx.drawImage(
+            image,
+            0,
+            0,
+            imageWidth,
+            imageHeight
         );
 
-        const renderedWidth = image.naturalWidth * scale;
-        const renderedHeight = image.naturalHeight * scale;
+        const pixels = offCtx.getImageData(
+            0,
+            0,
+            offscreen.width,
+            offscreen.height
+        ).data;
 
-        const offsetX = (width - renderedWidth) / 2;
-        const offsetY = (height - renderedHeight) / 2;
-
-        const newParticles = [];
+        particles = [];
 
         for (
             let y = 0;
-            y < image.naturalHeight;
-            y += CONFIG.sampleStep
+            y < offscreen.height;
+            y += SAMPLE_STEP
         ) {
 
             for (
                 let x = 0;
-                x < image.naturalWidth;
-                x += CONFIG.sampleStep
+                x < offscreen.width;
+                x += SAMPLE_STEP
             ) {
 
                 const index = (
-                    y * image.naturalWidth + x
+                    y * offscreen.width + x
                 ) * 4;
 
-                const r = data[index];
-                const g = data[index + 1];
-                const b = data[index + 2];
-                const a = data[index + 3];
+                const red = pixels[index];
+                const green = pixels[index + 1];
+                const blue = pixels[index + 2];
+                const alpha = pixels[index + 3];
 
-                // Ignore transparent background pixels.
-                if (a < 100) continue;
+                if (alpha < 75) continue;
 
-                if (newParticles.length >= CONFIG.maxParticles) {
-                    break;
-                }
+                const brightness = red + green + blue;
 
-                newParticles.push({
+                if (brightness < 65) continue;
 
-                    x: Math.random() * width,
-                    y: Math.random() * height,
+                particles.push({
 
-                    targetX: offsetX + x * scale,
-                    targetY: offsetY + y * scale,
+                    x: offsetX + x,
+                    y: offsetY + y,
 
-                    color: `rgba(${r}, ${g}, ${b}, ${a / 255})`,
+                    color: `rgba(
+                        ${red},
+                        ${green},
+                        ${blue},
+                        ${alpha / 255}
+                    )`,
 
-                    size: CONFIG.particleSize *
-                        (0.65 + Math.random() * 0.65),
+                    size: 0.8 + Math.random() * 1.3,
 
-                    delay: Math.random() * 0.35
+                    driftX: (Math.random() - 0.5) * 65,
+                    driftY: 35 + Math.random() * 140,
+
+                    delay: (
+                        1 - y / offscreen.height
+                    ) * 0.66
 
                 });
+
             }
 
-            if (newParticles.length >= CONFIG.maxParticles) {
-                break;
-            }
         }
 
-        particles = newParticles;
+        if (particles.length > MAX_PARTICLES) {
+
+            const stride = Math.ceil(
+                particles.length / MAX_PARTICLES
+            );
+
+            particles = particles.filter(
+                (_, index) => index % stride === 0
+            );
+
+        }
+
+        createAmbientSparkles();
+
     }
 
+
     // ======================================
-    // 07. PARTICLE ANIMATION
+    // 06. CREATE AMBIENT SPARKLES
+    // ======================================
+
+    function createAmbientSparkles() {
+
+        sparkles = [];
+
+        for (let i = 0; i < 65; i++) {
+
+            sparkles.push({
+
+                x: Math.random() * canvasWidth,
+                y: Math.random() * canvasHeight,
+
+                size: 0.5 + Math.random() * 2,
+
+                speed: 0.15 + Math.random() * 0.55,
+
+                opacity: 0.2 + Math.random() * 0.65,
+
+                phase: Math.random() * Math.PI * 2
+
+            });
+
+        }
+
+    }
+
+
+    // ======================================
+    // 07. DRAW AMBIENT SPARKLES
+    // ======================================
+
+    function drawAmbientSparkles(time) {
+
+        sparkles.forEach((spark) => {
+
+            const pulse = (
+                Math.sin(time * 0.002 + spark.phase) + 1
+            ) / 2;
+
+            const opacity = spark.opacity * pulse;
+
+            ctx.beginPath();
+
+            ctx.fillStyle = `rgba(
+                255,
+                211,
+                120,
+                ${opacity}
+            )`;
+
+            ctx.arc(
+                spark.x,
+                spark.y,
+                spark.size,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+            spark.y -= spark.speed;
+
+            if (spark.y < -5) {
+
+                spark.y = canvasHeight + 5;
+                spark.x = Math.random() * canvasWidth;
+
+            }
+
+        });
+
+    }
+
+
+    // ======================================
+    // 08. PARTICLE GROWTH ANIMATION
     // ======================================
 
     function animate(timestamp) {
 
-        if (!isRunning || !ctx || !canvas) return;
+        if (!isRunning || !canvas || !canvas.isConnected) return;
 
-        if (!startTime) startTime = timestamp;
+        if (!startTime) {
+            startTime = timestamp;
+        }
 
         const elapsed = timestamp - startTime;
 
         const progress = Math.min(
-            elapsed / CONFIG.animationDuration,
+            elapsed / ANIMATION_DURATION,
             1
         );
 
-        const width = VISUAL.clientWidth;
-        const height = VISUAL.clientHeight;
+        ctx.clearRect(
+            0,
+            0,
+            canvasWidth,
+            canvasHeight
+        );
 
-        ctx.clearRect(0, 0, width, height);
+        drawAmbientSparkles(timestamp);
 
         particles.forEach((particle) => {
 
@@ -221,22 +392,35 @@ document.addEventListener("DOMContentLoaded", () => {
                 0,
                 Math.min(
                     1,
-                    (progress - particle.delay * 0.45) / 0.75
+                    (progress - particle.delay) / 0.34
                 )
             );
 
-            const eased = localProgress * localProgress *
-                (3 - 2 * localProgress);
+            const eased = (
+                1 - Math.pow(1 - localProgress, 3)
+            );
 
-            const currentX = particle.x +
-                (particle.targetX - particle.x) * eased;
+            const startX = (
+                particle.x + particle.driftX
+            );
 
-            const currentY = particle.y +
-                (particle.targetY - particle.y) * eased;
+            const startY = (
+                canvasHeight + particle.driftY
+            );
 
-            ctx.fillStyle = particle.color;
+            const currentX = (
+                startX +
+                (particle.x - startX) * eased
+            );
+
+            const currentY = (
+                startY +
+                (particle.y - startY) * eased
+            );
 
             ctx.beginPath();
+
+            ctx.fillStyle = particle.color;
 
             ctx.arc(
                 currentX,
@@ -247,7 +431,46 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             ctx.fill();
+
         });
+
+
+        // GRADUALLY REVEAL THE COMPLETE CHERRY BLOSSOM IMAGE
+
+        if (progress > 0.82) {
+
+            const imageOpacity = Math.min(
+                1,
+                (progress - 0.82) / 0.18
+            );
+
+            ctx.save();
+
+            ctx.globalAlpha = imageOpacity * 0.96;
+
+            const maxWidth = canvasWidth * 0.88;
+            const maxHeight = canvasHeight * 0.94;
+
+            const scale = Math.min(
+                maxWidth / image.naturalWidth,
+                maxHeight / image.naturalHeight
+            );
+
+            const width = image.naturalWidth * scale;
+            const height = image.naturalHeight * scale;
+
+            ctx.drawImage(
+                image,
+                (canvasWidth - width) / 2,
+                (canvasHeight - height) / 2,
+                width,
+                height
+            );
+
+            ctx.restore();
+
+        }
+
 
         if (progress < 1) {
 
@@ -255,55 +478,94 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } else {
 
+            drawFinalImage();
+
             animationFrame = null;
+
         }
+
     }
 
+
     // ======================================
-    // 08. FINAL PARTICLE DISPLAY
+    // 09. FINAL CHERRY BLOSSOM IMAGE
     // ======================================
 
-    function drawFinalParticles() {
+    function drawFinalImage() {
 
-        if (!ctx || !canvas) return;
+        if (!ctx || !image || !canvas || !canvas.isConnected) return;
 
         ctx.clearRect(
             0,
             0,
-            VISUAL.clientWidth,
-            VISUAL.clientHeight
+            canvasWidth,
+            canvasHeight
         );
 
-        particles.forEach((particle) => {
+        const maxWidth = canvasWidth * 0.88;
+        const maxHeight = canvasHeight * 0.94;
 
-            ctx.fillStyle = particle.color;
+        const scale = Math.min(
+            maxWidth / image.naturalWidth,
+            maxHeight / image.naturalHeight
+        );
 
-            ctx.beginPath();
+        const width = image.naturalWidth * scale;
+        const height = image.naturalHeight * scale;
 
-            ctx.arc(
-                particle.targetX,
-                particle.targetY,
-                particle.size,
-                0,
-                Math.PI * 2
-            );
+        ctx.drawImage(
+            image,
+            (canvasWidth - width) / 2,
+            (canvasHeight - height) / 2,
+            width,
+            height
+        );
 
-            ctx.fill();
-        });
     }
 
+
     // ======================================
-    // 09. START CHERRY BLOSSOM
+    // 10. STOP ANIMATION
     // ======================================
 
-    function startCherryBlossomExperience() {
+    function stopAnimation() {
+
+        isRunning = false;
+        startTime = 0;
+
+        requestVersion++;
+
+        if (animationFrame !== null) {
+
+            cancelAnimationFrame(animationFrame);
+
+            animationFrame = null;
+
+        }
+
+        if (ctx && canvas && canvas.isConnected) {
+
+            ctx.clearRect(
+                0,
+                0,
+                canvasWidth,
+                canvasHeight
+            );
+
+        }
+
+    }
+
+
+    // ======================================
+    // 11. START CHERRY BLOSSOM EXPERIENCE
+    // ======================================
+
+    async function startCherryBlossomExperience() {
 
         stopAnimation();
 
-        const thisRequest = requestVersion;
-
-        currentFlower = "cherry-blossom";
-        isRunning = true;
+        const currentRequest = requestVersion;
 
         EXPERIENCE.classList.add("is-dark-experience");
 
@@ -313,14 +575,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         createCanvas();
 
-        image = new Image();
+        try {
 
-        image.onload = () => {
+            await loadCherryBlossomImage();
+
+            if (currentRequest !== requestVersion) {
+                return;
+            }
 
             if (
-                thisRequest !== requestVersion ||
-                currentFlower !== "cherry-blossom" ||
-                !isRunning ||
                 EXPERIENCE.hidden ||
                 !canvas ||
                 !canvas.isConnected
@@ -328,69 +591,31 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            resizeCanvas();
-            createParticles();
+            prepareParticles();
 
+            isRunning = true;
             startTime = 0;
 
-            if (
-                window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                ).matches
-            ) {
-
-                drawFinalParticles();
-                return;
-            }
-
             animationFrame = requestAnimationFrame(animate);
-        };
 
-        image.onerror = () => {
-
-            if (thisRequest !== requestVersion) return;
+        } catch (error) {
 
             console.error(
-                "Cherry Blossom image could not be loaded:",
-                IMAGE_PATH
+                "Cherry Blossom Particle Engine Error:",
+                error
             );
-        };
 
-        image.src = IMAGE_PATH;
-    }
+            if (currentRequest === requestVersion && FLOWER_ASSET) {
+                FLOWER_ASSET.hidden = false;
+            }
 
-    // ======================================
-    // 10. STOP ANIMATION
-    // ======================================
-
-    function stopAnimation() {
-
-        requestVersion++;
-        isRunning = false;
-
-        if (animationFrame !== null) {
-
-            cancelAnimationFrame(animationFrame);
-
-            animationFrame = null;
         }
 
-        startTime = 0;
-        particles = [];
-
-        if (ctx && canvas) {
-
-            ctx.clearRect(
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
-        }
     }
 
+
     // ======================================
-    // 11. FLOWER OPEN EVENT
+    // 12. FLOWER EXPERIENCE EVENTS
     // ======================================
 
     document.addEventListener(
@@ -399,25 +624,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const flowerName = event.detail?.flower;
 
+            if (!flowerName) return;
+
             if (flowerName === "cherry-blossom") {
 
                 startCherryBlossomExperience();
 
             } else {
 
-                // Stop Cherry Blossom only.
-                // Other flower systems manage their
-                // own shared image and dark theme.
-
                 stopAnimation();
 
-                currentFlower = flowerName || null;
             }
+
         }
     );
 
+
     // ======================================
-    // 12. RETURN TO FLOWER COLLECTION
+    // 13. RETURN TO FLOWER COLLECTION
     // ======================================
 
     document.addEventListener(
@@ -426,8 +650,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             stopAnimation();
 
-            currentFlower = null;
-
             EXPERIENCE.classList.remove(
                 "is-dark-experience"
             );
@@ -435,27 +657,17 @@ document.addEventListener("DOMContentLoaded", () => {
             if (FLOWER_ASSET) {
                 FLOWER_ASSET.hidden = false;
             }
+
         }
     );
 
+
     // ======================================
-    // 13. WINDOW RESIZE
+    // 14. SYSTEM READY
     // ======================================
 
-    window.addEventListener("resize", () => {
-
-        if (
-            currentFlower !== "cherry-blossom" ||
-            !isRunning
-        ) {
-            return;
-        }
-
-        resizeCanvas();
-
-        if (animationFrame === null && particles.length) {
-            drawFinalParticles();
-        }
-    });
+    console.log(
+        "NASIA SECRET WORLD: Cherry Blossom Particle Engine ready."
+    );
 
 });
