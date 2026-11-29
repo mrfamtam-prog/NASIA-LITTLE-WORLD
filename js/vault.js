@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const siteContent = document.getElementById("site-content");
 
+
     // ======================================
     // 02. CHECK REQUIRED ELEMENTS
     // ======================================
@@ -38,17 +39,20 @@ document.addEventListener("DOMContentLoaded", () => {
         !vaultError ||
         !siteContent
     ) {
-        console.error("Vault initialization failed: HTML elements missing.");
+        console.error(
+            "Vault initialization failed: HTML elements missing."
+        );
+
         return;
     }
+
 
     // ======================================
     // 03. VAULT CONFIGURATION
     // ======================================
 
-    // Demo PIN
-    // This is a front-end demonstration, not
-    // secure authentication.
+    // Front-end demonstration only.
+    // This is not secure authentication.
 
     const CORRECT_PIN = "tolomolo";
 
@@ -86,9 +90,12 @@ document.addEventListener("DOMContentLoaded", () => {
         void vaultSection.offsetWidth;
 
         vaultSection.classList.add("wrong-password");
-        vaultError.textContent = "Incorrect password. Try again!";
+
+        vaultError.textContent =
+            "Incorrect password. Try again!";
 
         updateVaultStatus("ACCESS DENIED");
+
 
         errorTimeout = setTimeout(() => {
 
@@ -99,6 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
             updateVaultStatus("ENTER ACCESS CODE");
 
         }, 1800);
+
 
         vaultInput.value = "";
 
@@ -153,17 +161,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 behavior: "instant"
             });
 
+
             // Focus welcome section
             const welcomeSection = document.getElementById(
                 "welcome-section"
             );
 
             if (welcomeSection) {
+
                 welcomeSection.setAttribute("tabindex", "-1");
-                welcomeSection.focus({ preventScroll: true });
+
+                welcomeSection.focus({
+                    preventScroll: true
+                });
+
             }
 
-            // Dispatch custom event for other scripts
+
+            // Notify other scripts
             document.dispatchEvent(
                 new CustomEvent("nasiaVaultUnlocked")
             );
@@ -185,10 +200,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const enteredPIN = vaultInput.value.trim();
 
+
         // Empty password
         if (!enteredPIN) {
 
-            vaultError.textContent = "Please enter the password.";
+            vaultError.textContent =
+                "Please enter the password.";
 
             updateVaultStatus("PASSWORD REQUIRED");
 
@@ -197,6 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
 
         }
+
 
         // Verify password
         if (enteredPIN === CORRECT_PIN) {
@@ -239,6 +257,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     vaultInput.value = "";
 
-    console.log("Nasia Secret World: Vault initialized successfully.");
+    console.log(
+        "Nasia Secret World: Vault initialized successfully."
+    );
 
 });
