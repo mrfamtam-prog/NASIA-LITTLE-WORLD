@@ -1,67 +1,60 @@
 
 /* ==========================================
    NASIA SECRET WORLD
-   PHASE 01: MECHANICAL SECRET VAULT
+   PHASE 05: MECHANICAL SECRET VAULT DESIGN
 ========================================== */
 
 
 /* ==========================================
-   01. VAULT COLOR SYSTEM
+   01. ROOT VARIABLES
 ========================================== */
 
 :root {
-    --vault-black: #111613;
-    --vault-dark: #191f1c;
-    --vault-metal: #252d29;
-    --vault-metal-light: #38423c;
-    --vault-metal-highlight: #56645a;
-
-    --vault-gold: #c5a66b;
+    --vault-black: #111512;
+    --vault-dark: #191e1a;
+    --vault-metal: #303832;
+    --vault-metal-light: #566057;
+    --vault-gold: #b99a63;
     --vault-gold-light: #e2c995;
-
-    --vault-green: #8da18c;
-    --vault-red: #c46d6d;
-
-    --vault-text: #e9e5da;
-    --vault-muted: #8f9990;
+    --vault-text: #e8e3d7;
+    --vault-muted: #92988f;
+    --vault-red: #c45b55;
+    --vault-green: #8da889;
 }
 
 
 /* ==========================================
-   02. VAULT SECTION
+   02. GLOBAL VAULT SETTINGS
 ========================================== */
+
+.vault-section,
+.vault-section * {
+    box-sizing: border-box;
+}
 
 .vault-section {
     position: relative;
     isolation: isolate;
-
     min-height: 100vh;
-    min-height: 100svh;
-
     width: 100%;
-
     display: flex;
-    justify-content: center;
     align-items: center;
-
-    padding: 55px 5%;
-
+    justify-content: center;
     overflow: hidden;
-
+    padding: 55px 20px;
+    color: var(--vault-text);
     background:
         radial-gradient(
-            ellipse at 50% 45%,
-            rgba(76, 91, 78, 0.24),
-            transparent 55%
-        ),
-        linear-gradient(
-            135deg,
-            #0b100e,
-            #1a211d 48%,
-            #0c110f
+            ellipse at center,
+            #303a32 0%,
+            #1b211d 48%,
+            #0d100e 100%
         );
+    font-family: "DM Sans", sans-serif;
+}
 
-    color: var(--vault-text);
+.vault-section[hidden] {
+    display: none !important;
 }
 
 
@@ -71,63 +64,38 @@
 
 .vault-background {
     position: absolute;
-    z-index: -1;
-
     inset: 0;
-
+    z-index: -1;
     pointer-events: none;
-
     background:
         radial-gradient(
-            circle at 15% 20%,
-            rgba(197, 166, 107, 0.09),
-            transparent 30%
+            circle at 50% 45%,
+            rgba(190, 160, 103, 0.10),
+            transparent 38%
         ),
-        radial-gradient(
-            circle at 85% 80%,
-            rgba(141, 161, 140, 0.08),
-            transparent 35%
-        ),
-        repeating-linear-gradient(
-            0deg,
-            transparent 0,
-            transparent 49px,
-            rgba(255, 255, 255, 0.018) 50px
-        ),
-        repeating-linear-gradient(
-            90deg,
-            transparent 0,
-            transparent 49px,
-            rgba(255, 255, 255, 0.018) 50px
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.025),
+            transparent 45%
         );
 }
 
-.vault-background::before,
-.vault-background::after {
-    content: "";
-
-    position: absolute;
-
-    width: 420px;
-    height: 420px;
-
-    border: 1px solid rgba(197, 166, 107, 0.07);
-    border-radius: 50%;
-
-    pointer-events: none;
-}
-
 .vault-background::before {
-    top: -220px;
-    left: -150px;
-}
-
-.vault-background::after {
-    right: -180px;
-    bottom: -240px;
-
-    width: 520px;
-    height: 520px;
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        );
+    background-size: 45px 45px;
 }
 
 
@@ -138,72 +106,40 @@
 .vault-container {
     position: relative;
     z-index: 1;
-
     width: 100%;
     max-width: 1120px;
-
     margin: auto;
 }
 
 .vault-frame {
     position: relative;
-
     display: grid;
-
-    grid-template-columns:
-        minmax(300px, 0.82fr)
-        minmax(350px, 1.18fr);
-
+    grid-template-columns: minmax(280px, 0.85fr) minmax(320px, 1.15fr);
     align-items: center;
-
-    gap: clamp(30px, 5vw, 75px);
-
-    padding: clamp(28px, 5vw, 65px);
-
-    border: 1px solid rgba(197, 166, 107, 0.35);
-
+    gap: clamp(25px, 5vw, 75px);
+    width: 100%;
+    padding: clamp(25px, 5vw, 65px);
+    border: 1px solid rgba(197, 172, 119, 0.35);
+    border-radius: 10px;
     background:
         linear-gradient(
             145deg,
-            rgba(48, 58, 51, 0.94),
-            rgba(19, 25, 22, 0.98)
+            #343c35,
+            #1a201b 45%,
+            #101411
         );
-
     box-shadow:
-        0 35px 100px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.09),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.7);
-
-    border-radius: 5px;
+        0 35px 100px rgba(0,0,0,0.65),
+        inset 0 1px 1px rgba(255,255,255,0.12),
+        inset 0 0 35px rgba(0,0,0,0.35);
 }
 
 .vault-frame::before {
     content: "";
-
     position: absolute;
-
-    inset: 10px;
-
-    border: 1px solid rgba(197, 166, 107, 0.13);
-
-    pointer-events: none;
-}
-
-.vault-frame::after {
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
-
-    background:
-        linear-gradient(
-            115deg,
-            transparent 25%,
-            rgba(255, 255, 255, 0.025) 50%,
-            transparent 75%
-        );
-
+    inset: 9px;
+    border: 1px solid rgba(211, 185, 132, 0.13);
+    border-radius: 5px;
     pointer-events: none;
 }
 
@@ -215,77 +151,46 @@
 .vault-control-panel {
     position: relative;
     z-index: 2;
-
     width: 100%;
-    max-width: 390px;
-
+    max-width: 420px;
     margin: auto;
-
-    padding: 32px 25px;
-
-    border: 1px solid rgba(197, 166, 107, 0.22);
-
+    padding: 30px 24px;
+    border: 1px solid rgba(201, 176, 124, 0.35);
     background:
         linear-gradient(
-            160deg,
-            rgba(31, 39, 34, 0.98),
-            rgba(15, 21, 18, 0.98)
+            150deg,
+            #252d27,
+            #151a16
         );
-
     box-shadow:
-        0 15px 40px rgba(0, 0, 0, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        0 15px 35px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.08);
 }
 
 
 /* ==========================================
-   06. BRAND
+   06. VAULT BRAND
 ========================================== */
 
 .vault-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    padding-bottom: 25px;
-
-    border-bottom: 1px solid rgba(197, 166, 107, 0.18);
+    text-align: center;
+    margin-bottom: 25px;
 }
 
 .vault-brand > span {
-    width: 54px;
-    height: 54px;
-
-    display: grid;
-    place-items: center;
-
-    border: 1px solid var(--vault-gold);
-
-    border-radius: 50%;
-
+    display: block;
     color: var(--vault-gold-light);
-
-    font-family: Georgia, serif;
-    font-size: 16px;
-    font-weight: bold;
-
-    letter-spacing: 2px;
-
-    box-shadow:
-        0 0 20px rgba(197, 166, 107, 0.12),
-        inset 0 0 12px rgba(197, 166, 107, 0.08);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: 8px;
 }
 
 .vault-brand p {
-    margin-top: 13px;
-
-    color: var(--vault-text);
-
-    font-size: 10px;
-    font-weight: 700;
-
-    letter-spacing: 3px;
-    text-align: center;
+    margin: 5px 0 0;
+    color: var(--vault-muted);
+    font-size: 9px;
+    letter-spacing: 4px;
 }
 
 
@@ -297,89 +202,55 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
-    gap: 10px;
-
-    margin: 24px 0;
-
+    gap: 9px;
+    padding: 12px 5px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
     color: var(--vault-muted);
-
-    font-size: 8px;
-    font-weight: 700;
-
+    font-size: 9px;
     letter-spacing: 2px;
 }
 
 .indicator-light {
     width: 7px;
     height: 7px;
-
     border-radius: 50%;
-
     background: var(--vault-green);
-
-    box-shadow:
-        0 0 8px rgba(141, 161, 140, 0.9);
-
-    animation: indicator-pulse 2s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(141,168,137,0.8);
+    animation: indicatorPulse 2s ease-in-out infinite;
 }
 
-@keyframes indicator-pulse {
-    0%,
-    100% {
-        opacity: 0.55;
-        box-shadow: 0 0 4px rgba(141, 161, 140, 0.4);
-    }
-
+@keyframes indicatorPulse {
     50% {
-        opacity: 1;
-        box-shadow: 0 0 13px rgba(141, 161, 140, 0.9);
+        opacity: 0.45;
+        box-shadow: 0 0 3px rgba(141,168,137,0.3);
     }
 }
 
 
 /* ==========================================
-   08. DISPLAY
+   08. VAULT DISPLAY
 ========================================== */
 
 .vault-display {
-    margin-bottom: 25px;
-
-    padding: 17px 10px;
-
+    margin: 28px 0;
+    padding: 18px 10px;
     text-align: center;
-
-    border: 1px solid rgba(197, 166, 107, 0.18);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(8, 14, 11, 0.9),
-            rgba(24, 33, 27, 0.9)
-        );
-
-    box-shadow:
-        inset 0 0 18px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(185,154,99,0.2);
+    background: rgba(0,0,0,0.25);
 }
 
 .vault-display p {
+    margin: 0 0 7px;
     color: var(--vault-gold-light);
-
-    font-size: 9px;
-    font-weight: 700;
-
-    letter-spacing: 1.8px;
+    font-size: 11px;
+    letter-spacing: 2px;
 }
 
 .vault-display span {
-    display: block;
-
-    margin-top: 8px;
-
     color: var(--vault-muted);
-
-    font-size: 7px;
-    letter-spacing: 1.2px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
 }
 
 
@@ -394,55 +265,42 @@
 }
 
 .vault-label {
-    color: var(--vault-muted);
-
-    font-size: 9px;
-    font-weight: 700;
-
-    letter-spacing: 1.8px;
+    color: var(--vault-gold-light);
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
 #vault-pin {
     width: 100%;
-    height: 49px;
-
-    padding: 0 15px;
-
+    min-height: 49px;
+    padding: 12px 15px;
     outline: none;
-
-    border: 1px solid rgba(197, 166, 107, 0.3);
-
+    border: 1px solid rgba(185,154,99,0.4);
     border-radius: 2px;
-
-    background: rgba(5, 10, 7, 0.65);
-
-    color: var(--vault-gold-light);
-
-    font-size: 14px;
+    background: #0e120f;
+    color: #f5eddf;
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
     letter-spacing: 3px;
-
+    text-align: center;
     transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 #vault-pin::placeholder {
-    color: #667168;
-
+    color: #737b72;
     font-size: 11px;
     letter-spacing: 1px;
 }
 
 #vault-pin:focus {
     border-color: var(--vault-gold);
-
-    box-shadow:
-        0 0 0 3px rgba(197, 166, 107, 0.1),
-        0 0 18px rgba(197, 166, 107, 0.08);
+    box-shadow: 0 0 0 3px rgba(185,154,99,0.12);
 }
 
 #vault-pin:disabled {
-    opacity: 0.5;
+    opacity: 0.55;
     cursor: not-allowed;
 }
 
@@ -452,47 +310,39 @@
 ========================================== */
 
 #vault-unlock-btn {
-    width: 100%;
-    min-height: 49px;
-
-    margin-top: 7px;
-
+    position: relative;
+    min-height: 48px;
+    padding: 13px 15px;
+    overflow: hidden;
     border: 1px solid var(--vault-gold);
-
     border-radius: 2px;
-
     background:
         linear-gradient(
             135deg,
-            #b4935b,
-            #d2b77d
+            #b99a63,
+            #8c7045
         );
-
-    color: #191c18;
-
-    font-size: 9px;
-    font-weight: 800;
-
+    color: #171a15;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
     letter-spacing: 2px;
-
+    cursor: pointer;
     transition:
-        transform 0.3s ease,
-        background 0.3s ease,
-        box-shadow 0.3s ease;
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
 }
 
 #vault-unlock-btn:hover:not(:disabled) {
     transform: translateY(-2px);
-
     background:
         linear-gradient(
             135deg,
-            #d3b77b,
-            #ebd49d
+            #e0c58e,
+            #b99a63
         );
-
-    box-shadow:
-        0 7px 22px rgba(197, 166, 107, 0.2);
+    box-shadow: 0 7px 20px rgba(185,154,99,0.22);
 }
 
 #vault-unlock-btn:active:not(:disabled) {
@@ -511,333 +361,218 @@
 
 .vault-keypad {
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
-    gap: 8px;
-
-    margin-top: 25px;
+    gap: 7px;
+    margin-top: 23px;
 }
 
 .vault-keypad span {
-    min-height: 31px;
-
-    display: grid;
-    place-items: center;
-
-    border: 1px solid rgba(197, 166, 107, 0.12);
-
-    background: rgba(255, 255, 255, 0.025);
-
-    color: #818b80;
-
-    font-family: monospace;
-    font-size: 9px;
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(0,0,0,0.18);
+    color: #8e958b;
+    font-size: 10px;
     letter-spacing: 1px;
 }
 
 
 /* ==========================================
-   12. STATUS AND ERROR
+   12. STATUS AND ERROR MESSAGES
 ========================================== */
 
 .vault-status {
-    margin-top: 24px;
-
-    text-align: center;
-
+    min-height: 18px;
+    margin: 20px 0 5px;
     color: var(--vault-green);
-
     font-size: 9px;
-    font-weight: 700;
-
+    font-weight: 600;
     letter-spacing: 2px;
+    text-align: center;
 }
 
 .vault-error {
-    min-height: 17px;
-
-    margin-top: 8px;
-
-    text-align: center;
-
+    min-height: 18px;
+    margin: 0;
     color: var(--vault-red);
-
-    font-size: 10px;
-    line-height: 1.5;
+    font-size: 11px;
+    text-align: center;
 }
 
 
 /* ==========================================
-   13. MECHANICAL VAULT CENTER
+   13. MECHANICAL VAULT DOOR
 ========================================== */
 
 .vault-center {
     position: relative;
-
     display: flex;
-    justify-content: center;
     align-items: center;
-
-    min-width: 0;
-
-    perspective: 1200px;
-}
-
-.vault-center::before {
-    content: "";
-
-    position: absolute;
-
-    width: 95%;
+    justify-content: center;
+    width: 100%;
     aspect-ratio: 1;
-
+    max-width: 490px;
+    margin: auto;
     border-radius: 50%;
-
     background:
         radial-gradient(
             circle,
-            rgba(197, 166, 107, 0.11),
-            transparent 68%
+            #202821 0%,
+            #111612 68%,
+            #080b09 100%
         );
-
-    filter: blur(20px);
+    box-shadow:
+        inset 0 0 45px rgba(0,0,0,0.85),
+        0 0 45px rgba(0,0,0,0.4);
 }
-
-
-/* ==========================================
-   14. MAIN VAULT DOOR
-========================================== */
 
 .vault-door {
     position: relative;
-    z-index: 1;
-
-    width: min(100%, 450px);
-
-    aspect-ratio: 1;
-
-    display: grid;
-    place-items: center;
-
-    border: 9px solid #68746a;
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88%;
+    height: 88%;
+    border: 10px solid #697168;
     border-radius: 50%;
-
     background:
-        radial-gradient(
-            circle at 35% 25%,
-            #59665b,
-            #303b34 38%,
-            #17201b 75%,
-            #0b100d 100%
+        conic-gradient(
+            from 20deg,
+            #788177,
+            #252d27,
+            #8b9386,
+            #333c34,
+            #788177
         );
-
     box-shadow:
-        0 0 0 4px #151c17,
-        0 0 0 7px #87917d,
-        0 0 0 11px #202923,
-        0 0 0 14px rgba(197, 166, 107, 0.45),
-        0 25px 60px rgba(0, 0, 0, 0.65),
-        inset 0 5px 20px rgba(255, 255, 255, 0.15),
-        inset 0 -15px 30px rgba(0, 0, 0, 0.65);
-
-    transform-origin: center center;
-
-    transition:
-        transform 2.4s cubic-bezier(0.65, 0, 0.35, 1),
-        opacity 1.2s ease;
+        0 0 0 5px #161c17,
+        0 0 0 8px #8c7955,
+        inset 0 0 25px rgba(0,0,0,0.9),
+        0 15px 40px rgba(0,0,0,0.65);
+    transform-origin: center;
 }
-
-
-/* ==========================================
-   15. INNER DOOR
-========================================== */
 
 .vault-door-inner {
     position: relative;
-
-    width: 84%;
-    height: 84%;
-
-    display: grid;
-    place-items: center;
-
-    border: 3px solid rgba(197, 166, 107, 0.55);
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 86%;
+    height: 86%;
+    border: 5px solid #6c756b;
     border-radius: 50%;
-
     background:
         radial-gradient(
             circle at 35% 30%,
-            #4c5a50,
-            #263129 55%,
-            #151c17
+            #586257,
+            #283129 48%,
+            #151b16 100%
         );
-
     box-shadow:
-        inset 0 0 0 5px rgba(0, 0, 0, 0.3),
-        inset 0 0 30px rgba(0, 0, 0, 0.65),
-        0 0 0 4px rgba(0, 0, 0, 0.35);
+        inset 0 0 30px rgba(0,0,0,0.75),
+        inset 0 0 5px rgba(255,255,255,0.2);
 }
 
 
 /* ==========================================
-   16. CENTER LOCK
+   14. CENTRAL LOCK
 ========================================== */
 
 .vault-door-lock {
     position: absolute;
-
-    width: 25%;
-    height: 25%;
-
-    border: 5px solid #9a8a67;
-
+    top: 12%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    border: 3px solid #b89a65;
     border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle at 35% 30%,
-            #d2b87e,
-            #736344 45%,
-            #343c34 75%,
-            #111713
-        );
-
-    box-shadow:
-        0 0 0 5px rgba(0, 0, 0, 0.35),
-        inset 0 3px 7px rgba(255, 255, 255, 0.2),
-        0 5px 15px rgba(0, 0, 0, 0.5);
+    background: #202720;
+    box-shadow: 0 0 10px rgba(185,154,99,0.25);
+    transform: translateX(-50%);
 }
 
 
 /* ==========================================
-   17. HANDLE OUTER RING
+   15. HANDLE ASSEMBLY
 ========================================== */
 
 .vault-handle-outer {
-    position: absolute;
-
-    width: 66%;
-    height: 66%;
-
-    display: grid;
-    place-items: center;
-
-    border: 9px solid #8d987e;
-
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 57%;
+    aspect-ratio: 1;
+    border: 8px solid #a18b60;
     border-radius: 50%;
-
     background:
-        radial-gradient(
-            circle,
-            #263029 45%,
-            #121914 70%
+        linear-gradient(
+            145deg,
+            #92998b,
+            #323a32 55%,
+            #171d18
         );
-
     box-shadow:
-        0 0 0 4px #171f19,
-        0 0 0 7px rgba(197, 166, 107, 0.55),
-        inset 0 4px 10px rgba(255, 255, 255, 0.12),
-        inset 0 -8px 15px rgba(0, 0, 0, 0.7);
+        0 0 0 5px rgba(0,0,0,0.4),
+        inset 0 0 15px rgba(0,0,0,0.7),
+        0 0 15px rgba(0,0,0,0.4);
 }
-
-
-/* ==========================================
-   18. HANDLE INNER
-========================================== */
 
 .vault-handle-inner {
     position: relative;
-
-    width: 75%;
-    height: 75%;
-
-    border: 4px solid #a5a080;
-
+    width: 82%;
+    height: 82%;
+    border: 5px solid #737e70;
     border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            #5d6656,
-            #28332b 65%,
-            #111713
-        );
-
-    box-shadow:
-        inset 0 0 15px rgba(0, 0, 0, 0.7);
+    background: #242c25;
+    box-shadow: inset 0 0 12px rgba(0,0,0,0.8);
 }
-
-
-/* ==========================================
-   19. HANDLE CENTER
-========================================== */
 
 .vault-handle-center {
     position: absolute;
-
     top: 50%;
     left: 50%;
-
-    width: 23%;
-    height: 23%;
-
-    transform: translate(-50%, -50%);
-
-    border: 3px solid #c2a66f;
-
+    width: 24%;
+    aspect-ratio: 1;
+    border: 4px solid #c0a16b;
     border-radius: 50%;
-
     background:
         radial-gradient(
             circle at 35% 30%,
-            #e4ce9b,
-            #8c754a 55%,
-            #3a4034
+            #a9b0a0,
+            #343d35
         );
-
-    box-shadow:
-        0 0 0 3px rgba(0, 0, 0, 0.45),
-        0 0 15px rgba(197, 166, 107, 0.2);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px rgba(0,0,0,0.7);
 }
 
 
 /* ==========================================
-   20. HANDLE SPOKES
+   16. HANDLE SPOKES
 ========================================== */
 
 .vault-handle-spoke {
     position: absolute;
-
     top: 50%;
     left: 50%;
-
-    width: 9%;
-    height: 48%;
-
-    transform-origin: center center;
-
-    border: 1px solid #b3a477;
-
-    border-radius: 8px;
-
+    width: 7px;
+    height: 47%;
+    border: 1px solid #c5ab78;
+    border-radius: 5px;
     background:
         linear-gradient(
             90deg,
-            #596453,
-            #d0bd8a,
-            #596453
+            #4a5549,
+            #d1b681,
+            #4a5549
         );
-
-    box-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.55);
+    transform-origin: center bottom;
 }
 
 .spoke-one {
-    transform: translate(-50%, -100%);
+    transform: translate(-50%, -100%) rotate(0deg);
 }
 
 .spoke-two {
@@ -854,272 +589,214 @@
 
 
 /* ==========================================
-   21. DOOR BOLTS
+   17. DOOR BOLTS
 ========================================== */
 
 .vault-door-bolts {
     position: absolute;
-
-    inset: 0;
-
+    inset: 5%;
     pointer-events: none;
 }
 
 .vault-door-bolts span {
     position: absolute;
-
-    width: 17px;
-    height: 17px;
-
-    border: 2px solid #9b9d87;
-
+    width: 12px;
+    height: 12px;
+    border: 2px solid #c0a16b;
     border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle at 35% 30%,
-            #d7d2b5,
-            #7d8577 45%,
-            #28312b 85%
-        );
-
-    box-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.65),
-        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    background: #242c25;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
 }
 
 .vault-door-bolts span:nth-child(1) {
-    top: 9%;
+    top: 0;
     left: 50%;
-
     transform: translateX(-50%);
 }
 
 .vault-door-bolts span:nth-child(2) {
-    right: 9%;
+    right: 0;
     top: 50%;
-
     transform: translateY(-50%);
 }
 
 .vault-door-bolts span:nth-child(3) {
-    bottom: 9%;
+    bottom: 0;
     left: 50%;
-
     transform: translateX(-50%);
 }
 
 .vault-door-bolts span:nth-child(4) {
-    left: 9%;
+    left: 0;
     top: 50%;
-
     transform: translateY(-50%);
 }
 
 
 /* ==========================================
-   22. WRONG PASSWORD ANIMATION
+   18. WRONG PASSWORD ANIMATION
 ========================================== */
 
-.vault-section.wrong-password .vault-control-panel {
-    animation: vault-error-shake 0.45s ease;
+.vault-section.wrong-password .vault-frame {
+    animation: vaultShake 0.45s ease-in-out;
 }
 
-.vault-section.wrong-password .vault-display {
-    border-color: rgba(196, 109, 109, 0.65);
-
-    box-shadow:
-        inset 0 0 18px rgba(196, 109, 109, 0.08);
+.vault-section.wrong-password .vault-status {
+    color: var(--vault-red);
 }
 
 .vault-section.wrong-password .indicator-light {
     background: var(--vault-red);
-
-    box-shadow:
-        0 0 12px rgba(196, 109, 109, 0.9);
+    box-shadow: 0 0 12px rgba(196,91,85,0.9);
 }
 
-@keyframes vault-error-shake {
-    0%,
-    100% {
+.vault-section.wrong-password #vault-pin {
+    border-color: var(--vault-red);
+    box-shadow: 0 0 12px rgba(196,91,85,0.2);
+}
+
+@keyframes vaultShake {
+    0%, 100% {
         transform: translateX(0);
     }
 
-    20%,
-    60% {
+    20%, 60% {
         transform: translateX(-7px);
     }
 
-    40%,
-    80% {
+    40%, 80% {
         transform: translateX(7px);
     }
 }
 
 
 /* ==========================================
-   23. VAULT UNLOCKING ANIMATION
+   19. UNLOCKING ANIMATION
 ========================================== */
 
-.vault-section.is-unlocking .vault-control-panel {
-    animation: panel-power-down 1.5s ease forwards;
-}
-
-.vault-section.is-unlocking .indicator-light {
-    background: var(--vault-gold-light);
-
-    box-shadow:
-        0 0 20px var(--vault-gold);
-}
-
 .vault-section.is-unlocking .vault-door {
-    transform:
-        rotateY(-68deg)
-        scale(0.96);
-
-    opacity: 0.25;
-}
-
-.vault-section.is-unlocking .vault-door-inner {
-    animation: vault-inner-glow 1.5s ease forwards;
+    animation: vaultDoorOpen 2.4s cubic-bezier(0.6, 0, 0.3, 1) forwards;
 }
 
 .vault-section.is-unlocking .vault-handle-inner {
-    animation: vault-handle-turn 1.8s ease-in-out forwards;
+    animation: vaultHandleTurn 1.3s ease-in-out forwards;
 }
 
-@keyframes vault-handle-turn {
-    from {
-        transform: rotate(0deg);
+.vault-section.is-unlocking .indicator-light {
+    background: var(--vault-green);
+    box-shadow: 0 0 20px rgba(141,168,137,1);
+}
+
+.vault-section.is-unlocking .vault-frame {
+    animation: vaultGlow 2.4s ease forwards;
+}
+
+@keyframes vaultDoorOpen {
+    0% {
+        transform: perspective(900px) rotateY(0deg);
     }
 
+    65% {
+        transform: perspective(900px) rotateY(-18deg);
+    }
+
+    100% {
+        transform: perspective(900px) rotateY(-75deg);
+        opacity: 0.25;
+    }
+}
+
+@keyframes vaultHandleTurn {
     to {
         transform: rotate(180deg);
     }
 }
 
-@keyframes vault-inner-glow {
-    0% {
+@keyframes vaultGlow {
+    0%, 100% {
         box-shadow:
-            inset 0 0 30px rgba(0, 0, 0, 0.65);
+            0 35px 100px rgba(0,0,0,0.65),
+            inset 0 1px 1px rgba(255,255,255,0.12);
     }
 
-    100% {
+    50% {
         box-shadow:
-            inset 0 0 65px rgba(197, 166, 107, 0.4),
-            0 0 40px rgba(197, 166, 107, 0.35);
-    }
-}
-
-@keyframes panel-power-down {
-    0% {
-        opacity: 1;
-        filter: brightness(1);
-    }
-
-    65% {
-        opacity: 0.8;
-        filter: brightness(1.4);
-    }
-
-    100% {
-        opacity: 0.2;
-        filter: brightness(0.5);
+            0 0 65px rgba(185,154,99,0.25),
+            0 35px 100px rgba(0,0,0,0.65);
     }
 }
 
 
 /* ==========================================
-   24. ACCESSIBILITY
-========================================== */
-
-#vault-pin:focus-visible,
-#vault-unlock-btn:focus-visible {
-    outline: 2px solid var(--vault-gold-light);
-    outline-offset: 4px;
-}
-
-
-/* ==========================================
-   25. TABLET RESPONSIVE
+   20. RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 850px) {
 
-    .vault-section {
-        padding: 40px 5%;
-    }
-
     .vault-frame {
         grid-template-columns: 1fr;
-
-        gap: 40px;
-
-        max-width: 600px;
-
-        padding: 35px;
+        max-width: 560px;
+        gap: 35px;
     }
 
     .vault-control-panel {
-        max-width: 430px;
+        max-width: 100%;
     }
 
     .vault-center {
-        grid-row: 1;
-    }
-
-    .vault-door {
-        width: min(75vw, 360px);
+        width: min(100%, 390px);
     }
 
 }
 
 
-/* ==========================================
-   26. MOBILE RESPONSIVE
-========================================== */
-
 @media (max-width: 520px) {
 
     .vault-section {
-        padding: 25px 16px;
+        padding: 25px 14px;
+        min-height: 100svh;
     }
 
     .vault-frame {
-        gap: 30px;
-
-        padding: 24px 18px;
-    }
-
-    .vault-frame::before {
-        inset: 6px;
+        padding: 22px 17px;
+        gap: 28px;
     }
 
     .vault-control-panel {
-        padding: 25px 18px;
+        padding: 24px 17px;
     }
 
     .vault-brand > span {
-        width: 47px;
-        height: 47px;
-
-        font-size: 14px;
+        font-size: 39px;
     }
 
     .vault-brand p {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .vault-display {
+        margin: 22px 0;
+    }
+
+    .vault-display p {
         font-size: 9px;
-        letter-spacing: 2px;
+    }
+
+    .vault-display span {
+        font-size: 7px;
+    }
+
+    .vault-center {
+        width: min(100%, 310px);
     }
 
     .vault-door {
-        width: min(72vw, 290px);
-
         border-width: 7px;
     }
 
     .vault-door-inner {
-        width: 84%;
-        height: 84%;
+        border-width: 4px;
     }
 
     .vault-handle-outer {
@@ -1127,53 +804,19 @@
     }
 
     .vault-handle-inner {
-        border-width: 3px;
+        border-width: 4px;
     }
 
-    .vault-door-bolts span {
-        width: 12px;
-        height: 12px;
-    }
-
-    .vault-display p {
-        font-size: 8px;
+    .vault-door-lock {
+        width: 19px;
+        height: 19px;
     }
 
 }
 
 
 /* ==========================================
-   27. SMALL MOBILE
-========================================== */
-
-@media (max-width: 360px) {
-
-    .vault-section {
-        padding: 18px 12px;
-    }
-
-    .vault-frame {
-        padding: 20px 13px;
-    }
-
-    .vault-control-panel {
-        padding: 22px 14px;
-    }
-
-    .vault-door {
-        width: min(70vw, 245px);
-    }
-
-    .vault-indicator {
-        font-size: 7px;
-        letter-spacing: 1.4px;
-    }
-
-}
-
-
-/* ==========================================
-   28. REDUCED MOTION
+   21. ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1182,15 +825,11 @@
         animation: none;
     }
 
-    .vault-section.wrong-password .vault-control-panel {
-        animation: none;
-    }
-
-    .vault-section.is-unlocking .vault-control-panel,
+    .vault-section.wrong-password .vault-frame,
     .vault-section.is-unlocking .vault-door,
-    .vault-section.is-unlocking .vault-handle-inner {
-        animation-duration: 0.01ms;
-        transition-duration: 0.01ms;
+    .vault-section.is-unlocking .vault-handle-inner,
+    .vault-section.is-unlocking .vault-frame {
+        animation-duration: 0.01ms !important;
     }
 
 }
