@@ -1,13 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="theme-color" content="#171c19">
-    <meta name="description" content="A little secret world created with love for Nasia. Discover beautiful flowers, a tiny cat companion and a special surprise.">
-    <meta name="keywords" content="Nasia Secret World, flowers, rose, tulip, oriental lily, cherry blossom, daisy, sunflower, cat companion, secret garden, surprise website">
+
+    <meta
+        name="description"
+        content="A little secret world created with love for Nasia. Discover beautiful flowers, a tiny cat companion and a special surprise."
+    >
+
+    <meta
+        name="keywords"
+        content="Nasia Secret World, flowers, rose, tulip, oriental lily, cherry blossom, daisy, sunflower, cat companion"
+    >
 
     <title>Nasia Secret World</title>
 
@@ -15,15 +24,39 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
-    <!-- Project Stylesheets -->
-    <link rel="stylesheet" href="css/vault.css">
-    <link rel="stylesheet" href="css/style.css">
+    <!-- ======================================
+         PROJECT STYLESHEETS
+    ======================================= -->
 
-    <!-- Vault JavaScript -->
-    <script src="js/vault.js" defer></script>
+    <link rel="stylesheet" href="../css/vault.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="../css/flower-experience.css">
+    <link rel="stylesheet" href="../css/flower-bloom.css">
+    <link rel="stylesheet" href="../css/cat-companion.css">
+    <link rel="stylesheet" href="../css/photo-reveal.css">
+    <link rel="stylesheet" href="../css/atmosphere.css">
+
+
+    <!-- ======================================
+         PROJECT JAVASCRIPT
+    ======================================= -->
+
+    <script src="../js/vault.js" defer></script>
+    <script src="../js/main.js" defer></script>
+
+    <script src="../js/flower-bloom.js" defer></script>
+    <script src="../js/cat-companion.js" defer></script>
+    <script src="../js/photo-reveal.js" defer></script>
+    <script src="../js/atmosphere.js" defer></script>
+
 </head>
+
 
 <body>
 
@@ -31,7 +64,10 @@
          PHASE 01 — SECRET VAULT
     ====================================== -->
 
-    <section class="vault-section" id="vault-section">
+    <section
+        class="vault-section"
+        id="vault-section"
+    >
 
         <div class="vault-background"></div>
 
@@ -39,7 +75,8 @@
 
             <div class="vault-frame">
 
-                <!-- Vault Control Panel -->
+                <!-- VAULT CONTROL PANEL -->
+
                 <div class="vault-control-panel">
 
                     <div class="vault-brand">
@@ -47,19 +84,25 @@
                         <p>NASIA SECRET WORLD</p>
                     </div>
 
+
                     <div class="vault-indicator">
                         <span class="indicator-light"></span>
                         <span>SECURE ACCESS SYSTEM</span>
                     </div>
+
 
                     <div class="vault-display">
                         <p>ENTER YOUR SECRET PASSWORD</p>
                         <span>IDENTITY VERIFICATION REQUIRED</span>
                     </div>
 
+
                     <form id="vault-form" autocomplete="off">
 
-                        <label class="vault-label" for="vault-pin">
+                        <label
+                            class="vault-label"
+                            for="vault-pin"
+                        >
                             SECRET PASSWORD
                         </label>
 
@@ -72,13 +115,20 @@
                             required
                         >
 
-                        <button type="submit" id="vault-unlock-btn">
+                        <button
+                            type="submit"
+                            id="vault-unlock-btn"
+                        >
                             UNLOCK THE VAULT
                         </button>
 
                     </form>
 
-                    <div class="vault-keypad" aria-hidden="true">
+
+                    <div
+                        class="vault-keypad"
+                        aria-hidden="true"
+                    >
                         <span>01</span>
                         <span>02</span>
                         <span>03</span>
@@ -90,18 +140,31 @@
                         <span>09</span>
                     </div>
 
-                    <p class="vault-status" id="vault-status">
+
+                    <p
+                        class="vault-status"
+                        id="vault-status"
+                    >
                         SYSTEM LOCKED
                     </p>
 
-                    <p class="vault-error" id="vault-error" role="alert"></p>
+                    <p
+                        class="vault-error"
+                        id="vault-error"
+                        role="alert"
+                    ></p>
 
                 </div>
 
-                <!-- Mechanical Vault Door -->
+
+                <!-- MECHANICAL VAULT DOOR -->
+
                 <div class="vault-center">
 
-                    <div class="vault-door" id="vault-door">
+                    <div
+                        class="vault-door"
+                        id="vault-door"
+                    >
 
                         <div class="vault-door-inner">
 
@@ -142,30 +205,50 @@
     </section>
 
 
+
     <!-- =====================================
          PHASE 02 — MAIN SECRET WORLD
     ====================================== -->
 
-    <main class="site-content" id="site-content">
+    <main
+        class="site-content"
+        id="site-content"
+        hidden
+    >
 
-        <!-- Welcome Section -->
-        <section class="welcome-section" id="welcome-section">
+
+        <!-- =================================
+             WELCOME SECTION
+        ================================== -->
+
+        <section
+            class="welcome-section"
+            id="welcome-section"
+        >
 
             <div class="welcome-background"></div>
 
             <nav class="main-navigation">
 
-                <a href="#welcome-section" class="nav-logo">
-                    NASIA <span>SECRET WORLD</span>
+                <a
+                    href="#welcome-section"
+                    class="nav-logo"
+                >
+                    NASIA
+                    <span>SECRET WORLD</span>
                 </a>
 
+
                 <div class="nav-links">
+
                     <a href="#welcome-section">Home</a>
                     <a href="#flower-collection">Flowers</a>
                     <a href="#photo-reveal">A Surprise</a>
+
                 </div>
 
             </nav>
+
 
             <div class="welcome-content">
 
@@ -184,11 +267,15 @@
                     beautiful things and unforgettable memories.
                 </p>
 
-                <a href="#flower-collection" class="explore-button">
+                <a
+                    href="#flower-collection"
+                    class="explore-button"
+                >
                     EXPLORE YOUR WORLD
                 </a>
 
             </div>
+
 
             <div class="welcome-bottom-text">
                 A WORLD FULL OF LITTLE WONDERS
@@ -197,15 +284,21 @@
         </section>
 
 
+
         <!-- =================================
              PHASE 03 — FLOWER COLLECTION
         ================================== -->
 
-        <section class="flower-collection" id="flower-collection">
+        <section
+            class="flower-collection"
+            id="flower-collection"
+        >
 
             <div class="section-heading">
 
-                <p class="section-eyebrow">A COLLECTION OF BEAUTY</p>
+                <p class="section-eyebrow">
+                    A COLLECTION OF BEAUTY
+                </p>
 
                 <h2>
                     Choose Your <span>Flower</span>
@@ -221,13 +314,15 @@
 
             <div class="flower-grid">
 
-                <!-- Rose -->
+                <!-- ROSE -->
+
                 <button
                     class="flower-card"
                     type="button"
                     data-flower="rose"
                     aria-label="Explore Rose"
                 >
+
                     <div class="flower-card-image rose-image">
                         <span class="flower-number">01</span>
                     </div>
@@ -237,16 +332,19 @@
                         <p>The timeless beauty</p>
                         <span class="flower-card-link">DISCOVER FLOWER ↗</span>
                     </div>
+
                 </button>
 
 
-                <!-- Tulip -->
+                <!-- TULIP -->
+
                 <button
                     class="flower-card"
                     type="button"
                     data-flower="tulip"
                     aria-label="Explore Tulip"
                 >
+
                     <div class="flower-card-image tulip-image">
                         <span class="flower-number">02</span>
                     </div>
@@ -256,16 +354,19 @@
                         <p>A touch of elegance</p>
                         <span class="flower-card-link">DISCOVER FLOWER ↗</span>
                     </div>
+
                 </button>
 
 
-                <!-- Double Oriental Lily -->
+                <!-- DOUBLE ORIENTAL LILY -->
+
                 <button
                     class="flower-card"
                     type="button"
                     data-flower="lily"
                     aria-label="Explore Double Oriental Lily"
                 >
+
                     <div class="flower-card-image lily-image">
                         <span class="flower-number">03</span>
                     </div>
@@ -275,16 +376,19 @@
                         <p>Grace in every petal</p>
                         <span class="flower-card-link">DISCOVER FLOWER ↗</span>
                     </div>
+
                 </button>
 
 
-                <!-- Cherry Blossom -->
+                <!-- CHERRY BLOSSOM -->
+
                 <button
                     class="flower-card"
                     type="button"
                     data-flower="cherry-blossom"
                     aria-label="Explore Cherry Blossom"
                 >
+
                     <div class="flower-card-image cherry-image">
                         <span class="flower-number">04</span>
                     </div>
@@ -294,16 +398,19 @@
                         <p>A moment of magic</p>
                         <span class="flower-card-link">DISCOVER FLOWER ↗</span>
                     </div>
+
                 </button>
 
 
-                <!-- Daisy -->
+                <!-- DAISY -->
+
                 <button
                     class="flower-card"
                     type="button"
                     data-flower="daisy"
                     aria-label="Explore Daisy"
                 >
+
                     <div class="flower-card-image daisy-image">
                         <span class="flower-number">05</span>
                     </div>
@@ -313,16 +420,19 @@
                         <p>Simple little happiness</p>
                         <span class="flower-card-link">DISCOVER FLOWER ↗</span>
                     </div>
+
                 </button>
 
 
-                <!-- Sunflower -->
+                <!-- SUNFLOWER -->
+
                 <button
                     class="flower-card"
                     type="button"
                     data-flower="sunflower"
                     aria-label="Explore Sunflower"
                 >
+
                     <div class="flower-card-image sunflower-image">
                         <span class="flower-number">06</span>
                     </div>
@@ -332,11 +442,13 @@
                         <p>Always chasing sunshine</p>
                         <span class="flower-card-link">DISCOVER FLOWER ↗</span>
                     </div>
+
                 </button>
 
             </div>
 
         </section>
+
 
 
         <!-- =================================
@@ -357,7 +469,8 @@
                 ← BACK TO FLOWERS
             </button>
 
-            <div class="flower-experience-heading">
+
+            <div class="flower-experience-heading experience-header">
 
                 <p class="section-eyebrow">
                     A LITTLE WORLD OF ITS OWN
@@ -374,18 +487,27 @@
             </div>
 
 
-            <!-- Animated Flower Stage -->
-            <div class="flower-stage" id="flower-stage">
+            <!-- ANIMATED FLOWER STAGE -->
+
+            <div
+                class="flower-stage"
+                id="flower-stage"
+            >
 
                 <div
                     class="flower-animation-area"
                     id="flower-animation-area"
                 >
 
-                    <!-- Flower visual will be added later -->
-                    <div class="flower-visual" id="flower-visual">
+                    <div
+                        class="flower-visual"
+                        id="flower-visual"
+                    >
 
-                        <div class="flower-asset" id="flower-asset">
+                        <div
+                            class="flower-asset"
+                            id="flower-asset"
+                        >
                             <span class="flower-placeholder">
                                 FLOWER EXPERIENCE
                             </span>
@@ -393,14 +515,19 @@
 
                     </div>
 
-                    <!-- Shared Cat Companion -->
+
+                    <!-- SHARED CAT COMPANION -->
+
                     <div
                         class="cat-companion"
                         id="cat-companion"
                         aria-label="A little cat companion"
                     >
 
-                        <div class="cat-visual" id="cat-visual">
+                        <div
+                            class="cat-visual"
+                            id="cat-visual"
+                        >
                             <span class="cat-placeholder">🐈</span>
                         </div>
 
@@ -408,10 +535,13 @@
 
                 </div>
 
+
                 <div class="flower-stage-caption">
+
                     <p id="flower-stage-caption">
                         A little friend is exploring this beautiful place.
                     </p>
+
                 </div>
 
             </div>
@@ -419,11 +549,15 @@
         </section>
 
 
+
         <!-- =================================
              PHASE 05 — NASIA PHOTO REVEAL
         ================================== -->
 
-        <section class="photo-reveal" id="photo-reveal">
+        <section
+            class="photo-reveal photo-reveal-section"
+            id="photo-reveal"
+        >
 
             <div class="photo-reveal-content">
 
@@ -431,20 +565,23 @@
                     ONE LAST LITTLE SURPRISE
                 </p>
 
-                <h2>
+                <h2 class="section-title">
                     There's Something<br>
                     <span>Special For You</span>
                 </h2>
 
-                <p>
+                <p class="section-description">
                     Every secret world deserves one
                     unforgettable moment.
                 </p>
+
 
                 <button
                     class="photo-reveal-button"
                     id="photo-reveal-button"
                     type="button"
+                    aria-expanded="false"
+                    aria-controls="photo-reveal-view"
                 >
                     REVEAL THE SURPRISE
                 </button>
@@ -452,33 +589,42 @@
             </div>
 
 
-            <!-- Photo Reveal View -->
+            <!-- PHOTO REVEAL VIEW -->
+
             <div
                 class="photo-reveal-view"
                 id="photo-reveal-view"
                 hidden
             >
 
-                <div class="photo-frame" id="photo-frame">
+                <div
+                    class="photo-frame"
+                    id="photo-frame"
+                >
 
-                    <!-- Nasia's photo will be added later -->
-                    <div class="photo-placeholder" id="nasia-photo">
+                    <!-- NASIA'S PHOTO WILL BE ADDED LATER -->
 
+                    <div
+                        class="photo-placeholder"
+                        id="nasia-photo"
+                    >
                         <span>YOUR SPECIAL PHOTO</span>
-
                     </div>
 
                 </div>
 
+
                 <div class="photo-message">
 
-                    <p class="photo-message-eyebrow">
+                    <p class="photo-message-eyebrow section-eyebrow">
                         A LITTLE NOTE FOR YOU
                     </p>
 
-                    <h3>Some people make the world more beautiful.</h3>
+                    <h3>
+                        Some people make the world more beautiful.
+                    </h3>
 
-                    <p>
+                    <p class="photo-frame-caption">
                         And this little world was made
                         to celebrate one of them.
                     </p>
@@ -488,6 +634,7 @@
             </div>
 
         </section>
+
 
 
         <!-- =================================
@@ -503,6 +650,7 @@
             <span>A LITTLE WORLD, A LOT OF MAGIC.</span>
 
         </footer>
+
 
     </main>
 
