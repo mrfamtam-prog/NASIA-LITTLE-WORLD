@@ -43,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentFlower = null;
     let isRunning = false;
+    let requestVersion = 0;
     let image = new Image();
 
     // ======================================
@@ -298,6 +299,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         stopAnimation();
 
+        const thisRequest = requestVersion;
+
         currentFlower = "lily";
         isRunning = true;
 
@@ -313,7 +316,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         image.onload = () => {
 
-            if (currentFlower !== "lily" || !isRunning) {
+            if (
+                thisRequest !== requestVersion ||
+                currentFlower !== "lily" ||
+                !isRunning ||
+                EXPERIENCE.hidden ||
+                !canvas ||
+                !canvas.isConnected
+            ) {
                 return;
             }
 
@@ -337,6 +347,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         image.onerror = () => {
 
+            if (thisRequest !== requestVersion) return;
+
             console.error(
                 "Lily image could not be loaded:",
                 IMAGE_PATH
@@ -352,6 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function stopAnimation() {
 
+        requestVersion++;
         isRunning = false;
 
         if (animationFrame !== null) {
@@ -391,20 +404,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else {
 
+                // Stop Lily only. The selected flower's own
+                // particle system controls the shared image
+                // and experience theme.
+
                 stopAnimation();
 
                 currentFlower = flowerName || null;
-
-                // Daisy and other particle systems
-                // manage their own shared flower image.
-                if (
-                    flowerName !== "daisy" &&
-                    flowerName !== "rose" &&
-                    flowerName !== "tulip" &&
-                    FLOWER_ASSET
-                ) {
-                    FLOWER_ASSET.hidden = false;
-                }
             }
         }
     );
