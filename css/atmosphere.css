@@ -1,0 +1,258 @@
+
+/* ==========================================
+   NASIA SECRET WORLD
+   PHASE 11: BACKGROUND ATMOSPHERE
+========================================== */
+
+/* Main atmospheric background */
+
+#site-content {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 10% 15%,
+            rgba(201, 143, 145, 0.09),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 90% 55%,
+            rgba(137, 155, 131, 0.10),
+            transparent 38%
+        ),
+        #f8f5ef;
+}
+
+/* Ambient glowing lights */
+
+.ambient-glow {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(75px);
+    opacity: 0.25;
+    animation: ambient-drift 12s ease-in-out infinite alternate;
+}
+
+.ambient-glow.glow-rose {
+    top: 8%;
+    left: -130px;
+    background: #d9a2a6;
+}
+
+.ambient-glow.glow-sage {
+    top: 48%;
+    right: -140px;
+    background: #a7b89d;
+    animation-delay: -4s;
+}
+
+.ambient-glow.glow-gold {
+    bottom: 5%;
+    left: 35%;
+    background: #e8d4a8;
+    animation-delay: -7s;
+}
+
+@keyframes ambient-drift {
+    from {
+        transform: translate3d(0, 0, 0) scale(0.9);
+    }
+
+    to {
+        transform: translate3d(35px, -25px, 0) scale(1.15);
+    }
+}
+
+/* ==========================================
+   FLOATING PETALS
+========================================== */
+
+.petal-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-petal {
+    position: absolute;
+    top: -50px;
+    left: var(--petal-left, 50%);
+    width: var(--petal-size, 13px);
+    height: calc(var(--petal-size, 13px) * 1.55);
+    border-radius: 90% 10% 85% 15%;
+    background: linear-gradient(
+        145deg,
+        rgba(232, 183, 187, 0.8),
+        rgba(201, 143, 145, 0.35)
+    );
+    opacity: 0;
+    transform: rotate(var(--petal-rotation, 0deg));
+    animation:
+        petal-fall var(--petal-duration, 12s)
+        linear var(--petal-delay, 0s) infinite;
+}
+
+@keyframes petal-fall {
+    0% {
+        opacity: 0;
+        transform:
+            translate3d(0, -30px, 0)
+            rotate(0deg);
+    }
+
+    10% {
+        opacity: 0.7;
+    }
+
+    50% {
+        transform:
+            translate3d(55px, 50vh, 0)
+            rotate(180deg);
+    }
+
+    90% {
+        opacity: 0.55;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate3d(-35px, 105vh, 0)
+            rotate(360deg);
+    }
+}
+
+/* ==========================================
+   SPARKLE EFFECT
+========================================== */
+
+.sparkle-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.sparkle {
+    position: absolute;
+    left: var(--sparkle-left, 50%);
+    top: var(--sparkle-top, 50%);
+    width: var(--sparkle-size, 5px);
+    height: var(--sparkle-size, 5px);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+        0 0 6px rgba(255, 255, 255, 0.9),
+        0 0 14px rgba(232, 212, 168, 0.7);
+    opacity: 0;
+    animation:
+        sparkle-twinkle var(--sparkle-duration, 3s)
+        ease-in-out var(--sparkle-delay, 0s) infinite;
+}
+
+@keyframes sparkle-twinkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.5);
+    }
+}
+
+/* ==========================================
+   SECTION TRANSITIONS
+========================================== */
+
+#site-content section {
+    position: relative;
+}
+
+.atmosphere-transition {
+    animation: atmosphere-enter 1s ease both;
+}
+
+@keyframes atmosphere-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   SOFT HIGHLIGHT
+========================================== */
+
+.soft-highlight {
+    position: relative;
+    isolation: isolate;
+}
+
+.soft-highlight::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.22);
+    filter: blur(18px);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.soft-highlight:hover::before {
+    opacity: 1;
+}
+
+/* ==========================================
+   MOBILE OPTIMIZATION
+========================================== */
+
+@media (max-width: 600px) {
+    .ambient-glow {
+        width: 180px;
+        height: 180px;
+        filter: blur(55px);
+        opacity: 0.18;
+    }
+
+    .floating-petal {
+        opacity: 0;
+    }
+
+    .sparkle {
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ambient-glow,
+    .floating-petal,
+    .sparkle,
+    .atmosphere-transition {
+        animation: none !important;
+    }
+
+    .soft-highlight::before {
+        transition: none;
+    }
+}
