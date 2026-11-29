@@ -2,6 +2,7 @@
 /* ==========================================
    NASIA SECRET WORLD
    SUNFLOWER PARTICLE EXPERIENCE
+   EVENT CONFLICT FIX
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -42,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentFlower = null;
     let isRunning = false;
+    let requestVersion = 0;
 
     let image = new Image();
 
@@ -298,6 +300,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         stopAnimation();
 
+        const thisRequest = requestVersion;
+
         currentFlower = "sunflower";
         isRunning = true;
 
@@ -314,8 +318,12 @@ document.addEventListener("DOMContentLoaded", () => {
         image.onload = () => {
 
             if (
+                thisRequest !== requestVersion ||
                 currentFlower !== "sunflower" ||
-                !isRunning
+                !isRunning ||
+                EXPERIENCE.hidden ||
+                !canvas ||
+                !canvas.isConnected
             ) {
                 return;
             }
@@ -340,6 +348,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         image.onerror = () => {
 
+            if (thisRequest !== requestVersion) return;
+
             console.error(
                 "Sunflower image could not be loaded:",
                 IMAGE_PATH
@@ -355,6 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function stopAnimation() {
 
+        requestVersion++;
         isRunning = false;
 
         if (animationFrame !== null) {
@@ -394,26 +405,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else {
 
+                // Stop Sunflower only.
+                // Other particle systems manage their
+                // own shared flower image and dark theme.
+
                 stopAnimation();
 
                 currentFlower = flowerName || null;
-
-                // Other particle systems manage
-                // their own shared flower image.
-                const particleFlowers = [
-                    "daisy",
-                    "rose",
-                    "tulip",
-                    "lily",
-                    "cherry-blossom"
-                ];
-
-                if (
-                    !particleFlowers.includes(flowerName) &&
-                    FLOWER_ASSET
-                ) {
-                    FLOWER_ASSET.hidden = false;
-                }
             }
         }
     );
