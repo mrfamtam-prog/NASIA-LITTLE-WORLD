@@ -6,6 +6,10 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // ======================================
+    // 01. GET HTML ELEMENTS
+    // ======================================
+
     const cat = document.getElementById("cat-companion");
     const catVisual = document.getElementById("cat-visual");
 
@@ -14,11 +18,13 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+
     // ======================================
-    // FLOWER BEHAVIOUR CONFIGURATION
+    // 02. FLOWER BEHAVIOUR CONFIGURATION
     // ======================================
 
     const catBehaviours = {
+
         rose: {
             behavior: "calm",
             message: "A peaceful moment beside a beautiful rose."
@@ -48,10 +54,12 @@ document.addEventListener("DOMContentLoaded", () => {
             behavior: "playful",
             message: "Time for a little playful adventure!"
         }
+
     };
 
+
     // ======================================
-    // UPDATE CAT BEHAVIOUR
+    // 03. UPDATE CAT BEHAVIOUR
     // ======================================
 
     function updateCat(flowerName) {
@@ -59,20 +67,31 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectedFlower = catBehaviours[flowerName];
 
         if (!selectedFlower) {
+
             resetCat();
+
+            console.warn(
+                `No cat behaviour configured for: ${flowerName}`
+            );
+
             return;
         }
 
+        // Set behaviour
+
         cat.dataset.behavior = selectedFlower.behavior;
+
+        // Update accessible description
 
         catVisual.setAttribute(
             "aria-label",
             selectedFlower.message
         );
 
+        // Restart animation
+
         cat.classList.remove("cat-active");
 
-        // Restart the CSS animation
         void cat.offsetWidth;
 
         cat.classList.add("cat-active");
@@ -82,8 +101,9 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
+
     // ======================================
-    // RESET CAT
+    // 04. RESET CAT
     // ======================================
 
     function resetCat() {
@@ -98,38 +118,58 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    // ======================================
-    // FLOWER CARD CLICK
-    // ======================================
-
-    document.addEventListener("click", (event) => {
-
-        const flowerCard = event.target.closest(".flower-card");
-
-        if (!flowerCard) return;
-
-        const flowerName = flowerCard.dataset.flower;
-
-        if (!flowerName) return;
-
-        updateCat(flowerName);
-
-    });
 
     // ======================================
-    // RETURN TO FLOWER COLLECTION
+    // 05. FLOWER EXPERIENCE EVENT
+    // ======================================
+
+    document.addEventListener(
+        "flowerExperienceOpened",
+        (event) => {
+
+            const flowerName = event.detail?.flower;
+
+            if (!flowerName) {
+
+                resetCat();
+
+                console.warn(
+                    "Cat Companion: Flower name not received."
+                );
+
+                return;
+            }
+
+            updateCat(flowerName);
+
+        }
+    );
+
+
+    // ======================================
+    // 06. RETURN TO FLOWER COLLECTION
     // ======================================
 
     document.addEventListener(
         "flowerCollectionReturned",
-        resetCat
+        () => {
+
+            resetCat();
+
+        }
     );
 
+
     // ======================================
-    // INITIAL STATE
+    // 07. INITIAL STATE
     // ======================================
 
     resetCat();
+
+
+    // ======================================
+    // 08. INITIALIZATION MESSAGE
+    // ======================================
 
     console.log(
         "NASIA SECRET WORLD: Cat Companion initialized."
