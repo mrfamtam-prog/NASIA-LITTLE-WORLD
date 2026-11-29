@@ -13,7 +13,6 @@
     // ======================================
 
     const FLOWERS = {
-
         rose: {
             name: "Rose",
             petals: 12,
@@ -84,7 +83,6 @@
         const flower = FLOWERS[flowerType];
 
         if (flower.angles === "tulip") {
-
             const startAngle = -50;
             const angleStep = 20;
 
@@ -359,12 +357,22 @@
             const flowerType = event.detail?.flower;
 
             if (!flowerType) {
+
                 console.warn(
                     "Flower Bloom: No flower type received."
                 );
 
                 return;
             }
+
+            // Daisy is handled by its own particle engine.
+            // Do not create the old Daisy bloom animation.
+
+            if (flowerType === "daisy") {
+                return;
+            }
+
+            // Other flowers continue using the original bloom system.
 
             renderFlower(flowerType);
 
