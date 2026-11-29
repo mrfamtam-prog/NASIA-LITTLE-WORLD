@@ -10,15 +10,15 @@
 
     <meta
         name="description"
-        content="A little secret world created with love for Nasia. Discover beautiful flowers and a special portrait."
+        content="A little secret world filled with flowers, special moments and beautiful surprises."
     >
 
     <meta
         name="keywords"
-        content="Flowers, rose, tulip, oriental lily, cherry blossom, daisy, sunflower, portrait"
+        content="Flowers, rose, tulip, oriental lily, cherry blossom, daisy, sunflower"
     >
 
-    <title>Nasia Secret World</title>
+    <title>Secret World</title>
 
     <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,10 +32,12 @@
     <!-- PROJECT STYLESHEETS -->
     <link rel="stylesheet" href="../css/vault.css">
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/flower-cards.css">
     <link rel="stylesheet" href="../css/flower-experience.css">
     <link rel="stylesheet" href="../css/flower-bloom.css">
     <link rel="stylesheet" href="../css/atmosphere.css">
+
+    <!-- PORTRAIT PARTICLE EXPERIENCE -->
+    <link rel="stylesheet" href="../css/portrait-particle.css">
 
     <!-- FLOWER PARTICLE STYLESHEETS -->
     <link rel="stylesheet" href="../css/daisy-particle.css">
@@ -45,12 +47,12 @@
     <link rel="stylesheet" href="../css/cherry-blossom-particle.css">
     <link rel="stylesheet" href="../css/sunflower-particle.css">
 
-    <!-- PORTRAIT PARTICLE STYLESHEET -->
-    <link rel="stylesheet" href="../css/portrait-particle.css">
-
     <!-- PROJECT JAVASCRIPT -->
     <script src="../js/vault.js" defer></script>
     <script src="../js/main.js" defer></script>
+
+    <!-- PORTRAIT PARTICLE EXPERIENCE -->
+    <script src="../js/portrait-particle.js" defer></script>
 
     <script src="../js/flower-bloom.js" defer></script>
     <script src="../js/atmosphere.js" defer></script>
@@ -62,9 +64,6 @@
     <script src="../js/lily-particle.js" defer></script>
     <script src="../js/cherry-blossom-particle.js" defer></script>
     <script src="../js/sunflower-particle.js" defer></script>
-
-    <!-- PORTRAIT PARTICLE ENGINE -->
-    <script src="../js/portrait-particle.js" defer></script>
 
 </head>
 
@@ -141,7 +140,6 @@
 
                 </div>
 
-
                 <!-- MECHANICAL VAULT DOOR -->
 
                 <div class="vault-center">
@@ -158,14 +156,12 @@
                             <div class="vault-handle-outer">
 
                                 <div class="vault-handle-inner">
-
                                     <div class="vault-handle-center"></div>
 
                                     <span class="vault-handle-spoke spoke-one"></span>
                                     <span class="vault-handle-spoke spoke-two"></span>
                                     <span class="vault-handle-spoke spoke-three"></span>
                                     <span class="vault-handle-spoke spoke-four"></span>
-
                                 </div>
 
                             </div>
@@ -213,24 +209,17 @@
 
             <nav class="main-navigation">
 
-                <a
-                    href="#welcome-section"
-                    class="nav-logo"
-                >
-                    NASIA
-                    <span>SECRET WORLD</span>
-                </a>
+                <!-- BRANDING REMOVED -->
 
                 <div class="nav-links">
 
                     <a href="#welcome-section">Home</a>
-                    <a href="#portrait-experience">Portrait</a>
+                    <a href="#special-gift">Special Gift</a>
                     <a href="#flower-collection">Flowers</a>
 
                 </div>
 
             </nav>
-
 
             <div class="welcome-content">
 
@@ -240,7 +229,7 @@
 
                 <h1>
                     Welcome to<br>
-                    <span>Nasia's Secret World</span>
+                    <span>your secret world</span>
                 </h1>
 
                 <p class="welcome-description">
@@ -250,14 +239,13 @@
                 </p>
 
                 <a
-                    href="#portrait-experience"
+                    href="#special-gift"
                     class="explore-button"
                 >
-                    EXPLORE YOUR WORLD
+                    DISCOVER YOUR WORLD
                 </a>
 
             </div>
-
 
             <div class="welcome-bottom-text">
                 A WORLD FULL OF LITTLE WONDERS
@@ -267,31 +255,45 @@
 
 
         <!-- =================================
-             PHASE 03 — SPECIAL PORTRAIT
-             DIRECTLY AFTER WELCOME
+             PHASE 03 — SPECIAL GIFT ENTRY
         ================================== -->
 
         <section
-            id="portrait-experience"
-            class="portrait-experience"
+            class="special-gift-section"
+            id="special-gift"
         >
 
-            <div class="portrait-experience-inner">
+            <div class="special-gift-inner">
 
-                <!-- SMALL GREETING -->
+                <p class="special-gift-eyebrow">
+                    SOMETHING MADE JUST FOR YOU
+                </p>
 
-                <div class="portrait-heading">
-                    <p class="portrait-greeting">
-                        A little something special, just for you ♡
-                    </p>
-                </div>
+                <button
+                    class="special-gift-card"
+                    id="open-portrait-gift"
+                    type="button"
+                    aria-label="Open your special portrait gift"
+                >
 
-                <!-- PORTRAIT PARTICLE IMAGE -->
+                    <span class="special-gift-icon" aria-hidden="true">
+                        ✧
+                    </span>
 
-                <div
-                    id="portrait-visual"
-                    aria-label="A special portrait made with particles"
-                ></div>
+                    <span class="special-gift-title">
+                        A Little Special Gift
+                    </span>
+
+                    <span class="special-gift-description">
+                        There is something special waiting for you.
+                    </span>
+
+                    <span class="special-gift-action">
+                        CLICK TO DISCOVER
+                        <span aria-hidden="true">↗</span>
+                    </span>
+
+                </button>
 
             </div>
 
@@ -323,7 +325,6 @@
                 </p>
 
             </div>
-
 
             <div class="flower-grid">
 
@@ -464,7 +465,55 @@
 
 
         <!-- =================================
-             PHASE 05 — FLOWER EXPERIENCE
+             PHASE 05 — FULL-SCREEN PORTRAIT
+        ================================== -->
+
+        <section
+            class="portrait-overlay"
+            id="portrait-overlay"
+            aria-label="Special portrait experience"
+            aria-modal="true"
+            role="dialog"
+            hidden
+        >
+
+            <button
+                class="portrait-back-button"
+                id="close-portrait-gift"
+                type="button"
+            >
+                <span aria-hidden="true">←</span>
+                BACK
+            </button>
+
+            <div class="portrait-overlay-content">
+
+                <div
+                    class="portrait-visual"
+                    id="portrait-visual"
+                    aria-label="A portrait forming from tiny particles"
+                ></div>
+
+                <div class="portrait-caption">
+
+                    <p class="portrait-caption-main">
+                        Every little dot finds its place.
+                    </p>
+
+                    <p class="portrait-caption-description">
+                        Just like every little moment we share,
+                        our friendship grows stronger.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             PHASE 06 — FLOWER EXPERIENCE
         ================================== -->
 
         <section
@@ -481,7 +530,6 @@
                 ← BACK TO FLOWERS
             </button>
 
-
             <div class="flower-experience-heading experience-header">
 
                 <p class="section-eyebrow">
@@ -497,7 +545,6 @@
                 </p>
 
             </div>
-
 
             <!-- ANIMATED FLOWER STAGE -->
 
@@ -520,15 +567,16 @@
                             class="flower-asset"
                             id="flower-asset"
                         >
+
                             <span class="flower-placeholder">
                                 FLOWER EXPERIENCE
                             </span>
+
                         </div>
 
                     </div>
 
                 </div>
-
 
                 <div class="flower-stage-caption">
 
