@@ -2,7 +2,7 @@
 /* ==========================================
    NASIA SECRET WORLD
    SPECIAL GIFT — PORTRAIT PARTICLES
-   VERSION 05 — TRANSPARENT IMAGE ENGINE
+   VERSION 06 — HIGH DETAIL PARTICLE ENGINE
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -12,25 +12,11 @@ document.addEventListener("DOMContentLoaded", () => {
        01. ELEMENTS
     ====================================== */
 
-    const openButton = document.getElementById(
-        "open-portrait-gift"
-    );
-
-    const closeButton = document.getElementById(
-        "close-portrait-gift"
-    );
-
-    const overlay = document.getElementById(
-        "portrait-overlay"
-    );
-
-    const visual = document.getElementById(
-        "portrait-visual"
-    );
-
-    const caption = document.querySelector(
-        ".portrait-caption"
-    );
+    const openButton = document.getElementById("open-portrait-gift");
+    const closeButton = document.getElementById("close-portrait-gift");
+    const overlay = document.getElementById("portrait-overlay");
+    const visual = document.getElementById("portrait-visual");
+    const caption = document.querySelector(".portrait-caption");
 
     if (
         !openButton ||
@@ -39,9 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
         !visual ||
         !caption
     ) {
-        console.error(
-            "Portrait experience elements are missing."
-        );
+        console.error("Portrait experience elements are missing.");
         return;
     }
 
@@ -51,28 +35,22 @@ document.addEventListener("DOMContentLoaded", () => {
     ====================================== */
 
     const CONFIG = {
-        imagePath:
-            "../assets/images/portrait-transparent.png",
+        imagePath: "../assets/images/portrait-transparent.png",
 
         animationDuration: 5000,
 
-        sampleStep: 2,
-
-        maxParticles: 35000,
+        desktopParticleLimit: 58000,
+        mobileParticleLimit: 28000,
 
         minParticleSize: 1.0,
-
-        maxParticleSize: 2.0,
+        maxParticleSize: 1.45,
 
         imageWidthRatio: 0.88,
-
         imageHeightRatio: 0.94,
 
-        particleOpacity: 0.96,
+        particleOpacity: 1,
 
-        alphaThreshold: 35,
-
-        backgroundParticleCount: 90
+        alphaThreshold: 22
     };
 
 
@@ -89,17 +67,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let canvasWidth = 0;
     let canvasHeight = 0;
-
     let pixelRatio = 1;
 
     let imageX = 0;
     let imageY = 0;
-
     let imageWidth = 0;
     let imageHeight = 0;
 
     let animationFrame = null;
     let animationStart = null;
+    let currentProgress = 0;
 
     let resizeObserver = null;
     let resizeTimeout = null;
@@ -108,29 +85,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let experienceOpen = false;
 
     let previousBodyOverflow = "";
-
     let previousFocus = null;
 
 
     /* ======================================
-       04. AMBIENT PARTICLES
-    ====================================== */
-
-    const ambientParticles = Array.from(
-        { length: CONFIG.backgroundParticleCount },
-        () => ({
-            x: Math.random(),
-            y: Math.random(),
-
-            size: Math.random() * 1.2 + 0.4,
-
-            opacity: Math.random() * 0.22 + 0.04
-        })
-    );
-
-
-    /* ======================================
-       05. LOAD TRANSPARENT PNG
+       04. LOAD PORTRAIT IMAGE
     ====================================== */
 
     function loadPortraitImage() {
@@ -139,9 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             image.onload = () => {
                 if (!image.naturalWidth || !image.naturalHeight) {
-                    reject(
-                        new Error("The portrait image is empty.")
-                    );
+                    reject(new Error("The portrait image is empty."));
                     return;
                 }
 
@@ -163,20 +120,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ======================================
-       06. CREATE CANVAS
+       05. CREATE CANVAS
     ====================================== */
 
     function createCanvas() {
         if (canvas) return;
 
         canvas = document.createElement("canvas");
-
         canvas.className = "portrait-particle-canvas";
-
-        canvas.setAttribute(
-            "aria-hidden",
-            "true"
-        );
+        canvas.setAttribute("aria-hidden", "true");
 
         visual.appendChild(canvas);
 
@@ -185,15 +137,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (!ctx) {
-            throw new Error(
-                "Canvas is not supported by this browser."
-            );
+            throw new Error("Canvas is not supported by this browser.");
         }
     }
 
 
     /* ======================================
-       07. CALCULATE IMAGE POSITION
+       06. CALCULATE IMAGE POSITION
     ====================================== */
 
     function calculateImagePosition() {
@@ -205,34 +155,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const scale = Math.min(
             availableWidth / sourceImage.naturalWidth,
-
             availableHeight / sourceImage.naturalHeight
         );
 
-        imageWidth =
-            sourceImage.naturalWidth * scale;
+        imageWidth = sourceImage.naturalWidth * scale;
+        imageHeight = sourceImage.naturalHeight * scale;
 
-        imageHeight =
-            sourceImage.naturalHeight * scale;
-
-        imageX =
-            (canvasWidth - imageWidth) / 2;
-
-        imageY =
-            (canvasHeight - imageHeight) / 2;
+        imageX = (canvasWidth - imageWidth) / 2;
+        imageY = (canvasHeight - imageHeight) / 2;
     }
 
 
     /* ======================================
-       08. EXTRACT ONLY VISIBLE IMAGE PIXELS
+       07. CREATE HIGH-DETAIL PARTICLES
 
-       Transparent pixels are ignored.
-       No background image is drawn.
+       - Reads the transparent PNG.
+       - Ignores transparent pixels.
+       - Selects particles evenly across the image.
+       - Does not draw the original photograph.
     ====================================== */
 
     function createParticles() {
-        const sampleCanvas =
-            document.createElement("canvas");
+        const sampleCanvas = document.createElement("canvas");
 
         const sampleWidth = Math.max(
             1,
@@ -247,10 +191,13 @@ document.addEventListener("DOMContentLoaded", () => {
         sampleCanvas.width = sampleWidth;
         sampleCanvas.height = sampleHeight;
 
-        const sampleCtx =
-            sampleCanvas.getContext("2d", {
-                willReadFrequently: true
-            });
+        const sampleCtx = sampleCanvas.getContext("2d", {
+            willReadFrequently: true
+        });
+
+        if (!sampleCtx) {
+            throw new Error("Could not create the portrait sampling canvas.");
+        }
 
         sampleCtx.clearRect(
             0,
@@ -276,103 +223,105 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const pixels = imageData.data;
 
-        const candidates = [];
+        const maxParticles =
+            canvasWidth < 600
+                ? CONFIG.mobileParticleLimit
+                : CONFIG.desktopParticleLimit;
 
-        for (
-            let y = 0;
-            y < sampleHeight;
-            y += CONFIG.sampleStep
-        ) {
-            for (
-                let x = 0;
-                x < sampleWidth;
-                x += CONFIG.sampleStep
-            ) {
-                const index =
-                    (y * sampleWidth + x) * 4;
 
-                const red = pixels[index];
+        /* Count visible pixels first */
 
-                const green = pixels[index + 1];
+        let visiblePixelCount = 0;
 
-                const blue = pixels[index + 2];
-
-                const alpha = pixels[index + 3];
-
-                /* Ignore transparent background */
-
-                if (alpha < CONFIG.alphaThreshold) {
-                    continue;
-                }
-
-                candidates.push({
-                    targetX: imageX + x,
-
-                    targetY: imageY + y,
-
-                    red,
-                    green,
-                    blue,
-
-                    alpha: alpha / 255,
-
-                    size:
-                        CONFIG.minParticleSize +
-                        Math.random() *
-                        (
-                            CONFIG.maxParticleSize -
-                            CONFIG.minParticleSize
-                        ),
-
-                    delay: Math.random() * 0.28
-                });
+        for (let i = 3; i < pixels.length; i += 4) {
+            if (pixels[i] >= CONFIG.alphaThreshold) {
+                visiblePixelCount++;
             }
         }
 
-        if (candidates.length === 0) {
+        if (visiblePixelCount === 0) {
             throw new Error(
                 "No visible pixels found. Check the PNG transparency."
             );
         }
 
-        /* Limit particles for performance */
 
-        if (candidates.length > CONFIG.maxParticles) {
-            const selected = [];
+        /* Select evenly distributed visible pixels */
 
-            const interval =
-                candidates.length / CONFIG.maxParticles;
+        const interval = Math.max(
+            1,
+            visiblePixelCount / maxParticles
+        );
 
-            for (
-                let i = 0;
-                i < CONFIG.maxParticles;
-                i++
-            ) {
-                selected.push(
-                    candidates[Math.floor(i * interval)]
-                );
+        let nextSample = 0;
+        let visibleIndex = 0;
+
+        const selectedParticles = [];
+
+        for (let y = 0; y < sampleHeight; y++) {
+            for (let x = 0; x < sampleWidth; x++) {
+                const index =
+                    (y * sampleWidth + x) * 4;
+
+                const red = pixels[index];
+                const green = pixels[index + 1];
+                const blue = pixels[index + 2];
+                const alpha = pixels[index + 3];
+
+                if (alpha < CONFIG.alphaThreshold) {
+                    continue;
+                }
+
+                if (
+                    visibleIndex >= nextSample &&
+                    selectedParticles.length < maxParticles
+                ) {
+                    selectedParticles.push({
+                        targetX: imageX + x,
+                        targetY: imageY + y,
+
+                        red,
+                        green,
+                        blue,
+
+                        alpha: alpha / 255,
+
+                        size:
+                            CONFIG.minParticleSize +
+                            Math.random() *
+                            (
+                                CONFIG.maxParticleSize -
+                                CONFIG.minParticleSize
+                            ),
+
+                        delay: Math.random() * 0.25
+                    });
+
+                    nextSample += interval;
+                }
+
+                visibleIndex++;
             }
-
-            particles = selected;
-
-        } else {
-            particles = candidates;
         }
 
-        /* Starting positions */
+        particles = selectedParticles;
+
+
+        /* Give every particle a starting position */
 
         particles.forEach((particle) => {
-            particle.startX =
-                Math.random() * canvasWidth;
-
-            particle.startY =
-                Math.random() * canvasHeight;
+            particle.startX = Math.random() * canvasWidth;
+            particle.startY = Math.random() * canvasHeight;
         });
+
+        if (particles.length === 0) {
+            throw new Error("Portrait particles could not be created.");
+        }
     }
 
 
     /* ======================================
-       09. CANVAS RESIZE
+       08. RESIZE CANVAS
     ====================================== */
 
     function resizeCanvas() {
@@ -382,15 +331,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const rect = visual.getBoundingClientRect();
 
-        if (
-            rect.width < 10 ||
-            rect.height < 10
-        ) {
+        if (rect.width < 10 || rect.height < 10) {
             return;
         }
 
         canvasWidth = rect.width;
-
         canvasHeight = rect.height;
 
         pixelRatio = Math.min(
@@ -409,7 +354,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         canvas.style.width = "100%";
-
         canvas.style.height = "100%";
 
         ctx.setTransform(
@@ -422,54 +366,12 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         calculateImagePosition();
-
         createParticles();
     }
 
 
     /* ======================================
-       10. DRAW AMBIENT PARTICLES
-    ====================================== */
-
-    function drawAmbientParticles(time) {
-        if (!ctx) return;
-
-        ambientParticles.forEach((particle) => {
-            const movement =
-                Math.sin(
-                    time * 0.00035 +
-                    particle.x * 12
-                ) * 3;
-
-            const x =
-                particle.x * canvasWidth;
-
-            const y =
-                (
-                    particle.y * canvasHeight +
-                    movement
-                ) % canvasHeight;
-
-            ctx.beginPath();
-
-            ctx.arc(
-                x,
-                y,
-                particle.size,
-                0,
-                Math.PI * 2
-            );
-
-            ctx.fillStyle =
-                `rgba(255, 255, 255, ${particle.opacity})`;
-
-            ctx.fill();
-        });
-    }
-
-
-    /* ======================================
-       11. PARTICLE ANIMATION
+       09. DRAW PORTRAIT
     ====================================== */
 
     function drawPortrait(progress) {
@@ -485,14 +387,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 )
             );
 
-            /* Smooth movement */
+            /* Smooth particle movement */
 
             const easedProgress =
-                1 -
-                Math.pow(
-                    1 - localProgress,
-                    3
-                );
+                1 - Math.pow(1 - localProgress, 3);
 
             const x =
                 particle.startX +
@@ -536,7 +434,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ======================================
-       12. RENDER LOOP
+       10. RENDER LOOP
     ====================================== */
 
     function render(time) {
@@ -552,34 +450,26 @@ document.addEventListener("DOMContentLoaded", () => {
             canvasHeight
         );
 
-        /* Black background remains untouched */
+        const elapsed = time - animationStart;
 
-        drawAmbientParticles(time);
-
-        const elapsed =
-            time - animationStart;
-
-        const progress = Math.min(
+        currentProgress = Math.min(
             1,
             elapsed / CONFIG.animationDuration
         );
 
-        drawPortrait(progress);
+        drawPortrait(currentProgress);
 
-        if (progress < 1) {
-            animationFrame =
-                requestAnimationFrame(render);
-
+        if (currentProgress < 1) {
+            animationFrame = requestAnimationFrame(render);
         } else {
             animationFrame = null;
-
             showCaption();
         }
     }
 
 
     /* ======================================
-       13. SHOW CAPTION AFTER ANIMATION
+       11. SHOW CAPTION
     ====================================== */
 
     function showCaption() {
@@ -589,45 +479,38 @@ document.addEventListener("DOMContentLoaded", () => {
             "opacity 1.2s ease, transform 1.2s ease";
 
         caption.style.opacity = "0";
-
-        caption.style.transform =
-            "translateY(12px)";
+        caption.style.transform = "translateY(12px)";
 
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
                 caption.style.opacity = "1";
-
-                caption.style.transform =
-                    "translateY(0)";
+                caption.style.transform = "translateY(0)";
             });
         });
     }
 
 
     /* ======================================
-       14. RESET CAPTION
+       12. RESET CAPTION
     ====================================== */
 
     function resetCaption() {
         caption.style.animation = "none";
-
         caption.style.transition = "none";
-
         caption.style.opacity = "0";
-
-        caption.style.transform =
-            "translateY(12px)";
+        caption.style.transform = "translateY(12px)";
     }
 
 
     /* ======================================
-       15. START EXPERIENCE
+       13. START EXPERIENCE
     ====================================== */
 
     async function openExperience() {
         if (experienceOpen) return;
 
         experienceOpen = true;
+        currentProgress = 0;
 
         previousFocus = document.activeElement;
 
@@ -639,15 +522,23 @@ document.addEventListener("DOMContentLoaded", () => {
         overlay.hidden = false;
 
         resetCaption();
-
         closeButton.focus();
 
         try {
             if (!imageLoaded) {
                 sourceImage = await loadPortraitImage();
-
                 imageLoaded = true;
             }
+
+            if (!experienceOpen) return;
+
+            /* Wait for the visible overlay to be measured */
+
+            await new Promise((resolve) => {
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(resolve);
+                });
+            });
 
             if (!experienceOpen) return;
 
@@ -665,16 +556,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 cancelAnimationFrame(animationFrame);
             }
 
-            animationFrame =
-                requestAnimationFrame(render);
+            animationFrame = requestAnimationFrame(render);
 
         } catch (error) {
-            console.error(error);
+            console.error("Portrait experience error:", error);
 
             closeExperience();
 
             console.error(
-                "Check that the transparent PNG exists at: " +
+                "Please check that this image exists: " +
                 CONFIG.imagePath
             );
         }
@@ -682,7 +572,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ======================================
-       16. CLOSE EXPERIENCE
+       14. CLOSE EXPERIENCE
     ====================================== */
 
     function closeExperience() {
@@ -692,9 +582,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (animationFrame !== null) {
             cancelAnimationFrame(animationFrame);
-
             animationFrame = null;
         }
+
+        clearTimeout(resizeTimeout);
 
         overlay.hidden = true;
 
@@ -713,7 +604,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ======================================
-       17. BUTTON EVENTS
+       15. BUTTON EVENTS
     ====================================== */
 
     openButton.addEventListener(
@@ -728,27 +619,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ======================================
-       18. ESCAPE KEY
+       16. ESCAPE KEY
     ====================================== */
 
-    document.addEventListener(
-        "keydown",
-        (event) => {
-            if (
-                event.key === "Escape" &&
-                experienceOpen
-            ) {
-                closeExperience();
-            }
+    document.addEventListener("keydown", (event) => {
+        if (
+            event.key === "Escape" &&
+            experienceOpen
+        ) {
+            closeExperience();
         }
-    );
+    });
 
 
     /* ======================================
-       19. RESPONSIVE RESIZE
+       17. RESPONSIVE RESIZE
     ====================================== */
 
-    resizeObserver = new ResizeObserver(() => {
+    function handleResize() {
         if (!experienceOpen || !imageLoaded) {
             return;
         }
@@ -756,17 +644,20 @@ document.addEventListener("DOMContentLoaded", () => {
         clearTimeout(resizeTimeout);
 
         resizeTimeout = setTimeout(() => {
-            resizeCanvas();
+            const wasAnimating = currentProgress < 1;
 
             if (animationFrame !== null) {
                 cancelAnimationFrame(animationFrame);
-
                 animationFrame = null;
             }
 
-            /* Preserve the completed portrait on resize */
+            try {
+                resizeCanvas();
 
-            if (ctx) {
+                if (!ctx || particles.length === 0) {
+                    return;
+                }
+
                 ctx.clearRect(
                     0,
                     0,
@@ -774,23 +665,38 @@ document.addEventListener("DOMContentLoaded", () => {
                     canvasHeight
                 );
 
-                drawAmbientParticles(performance.now());
+                if (wasAnimating) {
+                    animationStart =
+                        performance.now() -
+                        currentProgress * CONFIG.animationDuration;
 
-                drawPortrait(1);
+                    animationFrame =
+                        requestAnimationFrame(render);
+                } else {
+                    drawPortrait(1);
+                }
+
+            } catch (error) {
+                console.error("Portrait resize error:", error);
             }
 
         }, 180);
-    });
+    }
 
-    resizeObserver.observe(visual);
+
+    if ("ResizeObserver" in window) {
+        resizeObserver = new ResizeObserver(handleResize);
+        resizeObserver.observe(visual);
+    } else {
+        window.addEventListener("resize", handleResize);
+    }
 
 
     /* ======================================
-       20. INITIAL STATE
+       18. INITIAL STATE
     ====================================== */
 
     overlay.hidden = true;
-
     resetCaption();
 
 });
