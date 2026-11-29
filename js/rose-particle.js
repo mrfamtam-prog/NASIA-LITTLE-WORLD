@@ -2,7 +2,7 @@
 /* ==========================================
    NASIA SECRET WORLD
    ROSE PARTICLE GROWTH ENGINE
-   VERSION 01
+   VERSION 02 — EVENT CONFLICT FIX
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let isRunning = false;
     let resizeObserver = null;
+    let requestVersion = 0;
 
     const ANIMATION_DURATION = 8500;
     const MAX_PARTICLES = 8500;
@@ -67,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             resizeObserver = new ResizeObserver(() => {
 
-                if (isRunning && image) {
+                if (isRunning && image && canvas.isConnected) {
                     prepareParticles();
                 }
 
@@ -358,7 +359,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function animate(timestamp) {
 
-        if (!isRunning) return;
+        if (!isRunning || !canvas || !canvas.isConnected) return;
 
         if (!startTime) {
             startTime = timestamp;
@@ -429,7 +430,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
-        // Gradually reveal the complete Rose image
+        // GRADUALLY REVEAL THE COMPLETE ROSE IMAGE
 
         if (progress > 0.82) {
 
@@ -474,6 +475,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             drawFinalImage();
 
+            animationFrame = null;
+
         }
 
     }
@@ -485,7 +488,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function drawFinalImage() {
 
-        if (!ctx || !image) return;
+        if (!ctx || !image || !canvas || !canvas.isConnected) return;
 
         ctx.clearRect(
             0,
@@ -517,7 +520,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 10. START ROSE EXPERIENCE
+    // 10. STOP ANIMATION
+    // ======================================
+
+    function stopAnimation() {
+
+        isRunning = false;
+        startTime = 0;
+
+        requestVersion++;
+
+        if (animationFrame !== null) {
+
+            cancelAnimationFrame(animationFrame);
+
+            animationFrame = null;
+
+        }
+
+        if (ctx && canvas && canvas.isConnected) {
+
+            ctx.clearRect(
+                0,
+                0,
+                canvasWidth,
+                canvasHeight
+            );
+
+        }
+
+    }
+
+
+    // ======================================
+    // 11. START ROSE EXPERIENCE
     // ======================================
 
     async function startRoseExperience() {
@@ -527,6 +563,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!EXPERIENCE || !FLOWER_VISUAL || !FLOWER_ASSET) {
             return;
         }
+
+        const currentRequest = requestVersion;
 
         EXPERIENCE.classList.add("is-dark-experience");
 
@@ -538,53 +576,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
             await loadRoseImage();
 
-            if (!isRunning && !EXPERIENCE.hidden) {
+            // Ignore an old image-loading request
+            // if another flower has been selected.
 
-                prepareParticles();
-
-                isRunning = true;
-                startTime = 0;
-
-                animationFrame = requestAnimationFrame(animate);
-
+            if (currentRequest !== requestVersion) {
+                return;
             }
+
+            if (
+                EXPERIENCE.hidden ||
+                !canvas ||
+                !canvas.isConnected
+            ) {
+                return;
+            }
+
+            prepareParticles();
+
+            isRunning = true;
+            startTime = 0;
+
+            animationFrame = requestAnimationFrame(animate);
 
         } catch (error) {
 
-            console.error(error);
-
-            FLOWER_ASSET.hidden = false;
-
-        }
-
-    }
-
-
-    // ======================================
-    // 11. STOP ANIMATION
-    // ======================================
-
-    function stopAnimation() {
-
-        isRunning = false;
-        startTime = 0;
-
-        if (animationFrame) {
-
-            cancelAnimationFrame(animationFrame);
-
-            animationFrame = null;
-
-        }
-
-        if (ctx && canvas) {
-
-            ctx.clearRect(
-                0,
-                0,
-                canvasWidth,
-                canvasHeight
+            console.error(
+                "Rose Particle Engine Error:",
+                error
             );
+
+            if (currentRequest === requestVersion) {
+                FLOWER_ASSET.hidden = false;
+            }
 
         }
 
@@ -601,7 +624,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const flowerName = event.detail?.flower;
 
-            if (!EXPERIENCE) return;
+            if (!flowerName) return;
 
             if (flowerName === "rose") {
 
@@ -609,15 +632,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else {
 
+                // Stop only the Rose animation.
+                // Never change the shared image or
+                // dark theme owned by another flower.
+
                 stopAnimation();
-
-                EXPERIENCE.classList.remove(
-                    "is-dark-experience"
-                );
-
-                if (FLOWER_ASSET) {
-                    FLOWER_ASSET.hidden = false;
-                }
 
             }
 
