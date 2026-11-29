@@ -10,7 +10,7 @@
 
     <meta
         name="description"
-        content="A little secret world created with love for Nasia. Discover beautiful flower and portrait experiences."
+        content="A little secret world created with love for Nasia. Discover beautiful flowers and a special portrait."
     >
 
     <meta
@@ -29,10 +29,7 @@
         rel="stylesheet"
     >
 
-    <!-- ======================================
-         PROJECT STYLESHEETS
-    ======================================= -->
-
+    <!-- PROJECT STYLESHEETS -->
     <link rel="stylesheet" href="../css/vault.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/flower-cards.css">
@@ -51,11 +48,7 @@
     <!-- PORTRAIT PARTICLE STYLESHEET -->
     <link rel="stylesheet" href="../css/portrait-particle.css">
 
-
-    <!-- ======================================
-         PROJECT JAVASCRIPT
-    ======================================= -->
-
+    <!-- PROJECT JAVASCRIPT -->
     <script src="../js/vault.js" defer></script>
     <script src="../js/main.js" defer></script>
 
@@ -74,7 +67,6 @@
     <script src="../js/portrait-particle.js" defer></script>
 
 </head>
-
 
 <body>
 
@@ -208,7 +200,6 @@
         hidden
     >
 
-
         <!-- =================================
              WELCOME SECTION
         ================================== -->
@@ -233,6 +224,7 @@
                 <div class="nav-links">
 
                     <a href="#welcome-section">Home</a>
+                    <a href="#portrait-experience">Portrait</a>
                     <a href="#flower-collection">Flowers</a>
 
                 </div>
@@ -258,7 +250,7 @@
                 </p>
 
                 <a
-                    href="#flower-collection"
+                    href="#portrait-experience"
                     class="explore-button"
                 >
                     EXPLORE YOUR WORLD
@@ -274,9 +266,40 @@
         </section>
 
 
+        <!-- =================================
+             PHASE 03 — SPECIAL PORTRAIT
+             DIRECTLY AFTER WELCOME
+        ================================== -->
+
+        <section
+            id="portrait-experience"
+            class="portrait-experience"
+        >
+
+            <div class="portrait-experience-inner">
+
+                <!-- SMALL GREETING -->
+
+                <div class="portrait-heading">
+                    <p class="portrait-greeting">
+                        A little something special, just for you ♡
+                    </p>
+                </div>
+
+                <!-- PORTRAIT PARTICLE IMAGE -->
+
+                <div
+                    id="portrait-visual"
+                    aria-label="A special portrait made with particles"
+                ></div>
+
+            </div>
+
+        </section>
+
 
         <!-- =================================
-             PHASE 03 — FLOWER COLLECTION
+             PHASE 04 — FLOWER COLLECTION
         ================================== -->
 
         <section
@@ -304,36 +327,6 @@
 
             <div class="flower-grid">
 
-
-                <!-- =================================
-                     SPECIAL FRIEND PORTRAIT CARD
-                ================================== -->
-
-                <button
-                    type="button"
-                    class="portrait-card"
-                    aria-label="Open special portrait experience"
-                >
-
-                    <span
-                        class="portrait-card-icon"
-                        aria-hidden="true"
-                    >
-                        ♡
-                    </span>
-
-                    <h3 class="portrait-card-title">
-                        A Special Portrait
-                    </h3>
-
-                    <p class="portrait-card-description">
-                        A little picture, made of a thousand moments.
-                    </p>
-
-                </button>
-
-
-
                 <!-- ROSE -->
 
                 <button
@@ -354,7 +347,6 @@
                     </div>
 
                 </button>
-
 
 
                 <!-- TULIP -->
@@ -379,7 +371,6 @@
                 </button>
 
 
-
                 <!-- DOUBLE ORIENTAL LILY -->
 
                 <button
@@ -400,7 +391,6 @@
                     </div>
 
                 </button>
-
 
 
                 <!-- CHERRY BLOSSOM -->
@@ -425,7 +415,6 @@
                 </button>
 
 
-
                 <!-- DAISY -->
 
                 <button
@@ -446,7 +435,6 @@
                     </div>
 
                 </button>
-
 
 
                 <!-- SUNFLOWER -->
@@ -473,58 +461,6 @@
             </div>
 
         </section>
-
-
-
-        <!-- =================================
-             PHASE 04 — FRIEND PORTRAIT
-             PARTICLE EXPERIENCE
-        ================================== -->
-
-        <section
-            id="portrait-experience"
-            hidden
-        >
-
-            <div class="portrait-experience-inner">
-
-                <div class="portrait-heading">
-
-                    <span class="portrait-eyebrow">
-                        A LITTLE WORLD OF ITS OWN
-                    </span>
-
-                    <h2>
-                        A Special Portrait
-                    </h2>
-
-                    <p>
-                        Some memories deserve to shine forever.
-                    </p>
-
-                </div>
-
-
-                <!-- PORTRAIT PARTICLE CANVAS -->
-
-                <div
-                    id="portrait-visual"
-                ></div>
-
-
-                <!-- RETURN BUTTON -->
-
-                <button
-                    type="button"
-                    id="back-to-collection"
-                >
-                    ← BACK TO FLOWERS
-                </button>
-
-            </div>
-
-        </section>
-
 
 
         <!-- =================================
