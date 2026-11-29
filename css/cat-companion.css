@@ -1,0 +1,221 @@
+
+/* ==========================================
+   NASIA SECRET WORLD
+   PHASE 09: CAT COMPANION ANIMATION SYSTEM
+========================================== */
+
+.cat-companion {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    z-index: 10;
+    pointer-events: none;
+    animation: cat-idle 3s ease-in-out infinite;
+}
+
+.cat-visual {
+    position: relative;
+    font-size: 76px;
+    line-height: 1;
+    transform-origin: center bottom;
+    filter: drop-shadow(0 8px 8px rgba(50, 35, 40, 0.12));
+    transition: transform 0.5s ease;
+}
+
+/* Default idle animation */
+@keyframes cat-idle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* ==========================================
+   CAT BEHAVIOURS
+========================================== */
+
+/* ROSE — Calm sitting */
+.cat-companion[data-behavior="calm"] .cat-visual {
+    animation: cat-calm 3s ease-in-out infinite;
+}
+
+@keyframes cat-calm {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+/* TULIP — Curious looking */
+.cat-companion[data-behavior="curious"] .cat-visual {
+    animation: cat-curious 2.5s ease-in-out infinite;
+}
+
+@keyframes cat-curious {
+    0%, 100% {
+        transform: rotate(0deg) translateY(0);
+    }
+
+    35% {
+        transform: rotate(-10deg) translateY(-4px);
+    }
+
+    70% {
+        transform: rotate(8deg) translateY(-2px);
+    }
+}
+
+/* LILY — Sniffing */
+.cat-companion[data-behavior="sniff"] .cat-visual {
+    animation: cat-sniff 1.8s ease-in-out infinite;
+}
+
+@keyframes cat-sniff {
+    0%, 100% {
+        transform: translateX(0) rotate(0);
+    }
+
+    25% {
+        transform: translateX(-5px) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateX(2px) rotate(2deg);
+    }
+
+    75% {
+        transform: translateX(-3px) rotate(-5deg);
+    }
+}
+
+/* CHERRY BLOSSOM — Watching */
+.cat-companion[data-behavior="watch"] .cat-visual {
+    animation: cat-watch 3s ease-in-out infinite;
+}
+
+@keyframes cat-watch {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    30% {
+        transform: translateY(-8px) rotate(7deg);
+    }
+
+    65% {
+        transform: translateY(-3px) rotate(-5deg);
+    }
+}
+
+/* DAISY — Happy little jumps */
+.cat-companion[data-behavior="happy"] .cat-visual {
+    animation: cat-happy 1.4s ease-in-out infinite;
+}
+
+@keyframes cat-happy {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    35% {
+        transform: translateY(-17px) scale(1.04);
+    }
+
+    55% {
+        transform: translateY(0) scale(0.96);
+    }
+}
+
+/* SUNFLOWER — Playful movement */
+.cat-companion[data-behavior="playful"] .cat-visual {
+    animation: cat-playful 2s ease-in-out infinite;
+}
+
+@keyframes cat-playful {
+    0%, 100% {
+        transform: translateX(0) rotate(0);
+    }
+
+    25% {
+        transform: translateX(-9px) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateX(0) rotate(0);
+    }
+
+    75% {
+        transform: translateX(9px) rotate(8deg);
+    }
+}
+
+/* ==========================================
+   CAT SHADOW
+========================================== */
+
+.cat-companion::after {
+    content: "";
+    position: absolute;
+    width: 58px;
+    height: 10px;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(65, 48, 55, 0.12);
+    border-radius: 50%;
+    filter: blur(5px);
+    animation: cat-shadow 3s ease-in-out infinite;
+}
+
+@keyframes cat-shadow {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: translateX(-50%) scale(0.75);
+        opacity: 0.4;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+    .cat-companion {
+        width: 95px;
+        height: 100px;
+    }
+
+    .cat-visual {
+        font-size: 62px;
+    }
+
+    .cat-companion::after {
+        width: 48px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .cat-companion,
+    .cat-visual,
+    .cat-companion::after {
+        animation: none !important;
+    }
+}
