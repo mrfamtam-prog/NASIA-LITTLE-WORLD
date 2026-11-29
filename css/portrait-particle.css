@@ -1,134 +1,29 @@
 
 /* ==========================================
    NASIA SECRET WORLD
-   FRIEND PORTRAIT PARTICLE EXPERIENCE
-   PORTRAIT SECTION STYLES
+   PORTRAIT PARTICLE EXPERIENCE
+   VERSION 02 — CLEAN PORTRAIT LAYOUT
 ========================================== */
 
 /* ==========================================
-   01. PORTRAIT COLLECTION CARD
-========================================== */
-
-.portrait-card {
-    position: relative;
-    width: 100%;
-    min-height: 300px;
-    padding: 0;
-    overflow: hidden;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid rgba(160, 125, 135, 0.25);
-    border-radius: 2px;
-
-    background:
-        radial-gradient(
-            circle at 50% 40%,
-            rgba(224, 183, 190, 0.55),
-            rgba(119, 91, 105, 0.88) 70%,
-            rgba(65, 61, 65, 0.98)
-        );
-
-    color: #fffdf9;
-    cursor: pointer;
-
-    transition:
-        transform 0.4s ease,
-        box-shadow 0.4s ease;
-}
-
-.portrait-card:hover {
-    transform: translateY(-6px);
-
-    box-shadow:
-        0 18px 42px rgba(74, 49, 62, 0.18);
-}
-
-.portrait-card::before {
-    content: "";
-    position: absolute;
-    inset: 12px;
-
-    border: 1px solid rgba(255, 255, 255, 0.22);
-
-    pointer-events: none;
-}
-
-.portrait-card-icon {
-    position: relative;
-    z-index: 1;
-
-    width: 92px;
-    height: 92px;
-
-    display: grid;
-    place-items: center;
-
-    margin-bottom: 18px;
-
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.12);
-
-    font-size: 42px;
-
-    transition: transform 0.4s ease;
-}
-
-.portrait-card:hover .portrait-card-icon {
-    transform: scale(1.08);
-}
-
-.portrait-card-title {
-    position: relative;
-    z-index: 1;
-
-    margin: 0;
-
-    color: #fffaf7;
-    font-family: Georgia, serif;
-    font-size: 27px;
-    font-weight: 400;
-    text-align: center;
-}
-
-.portrait-card-description {
-    position: relative;
-    z-index: 1;
-
-    margin: 10px 0 0;
-
-    color: rgba(255, 250, 247, 0.78);
-    font-size: 13px;
-    letter-spacing: 0.5px;
-    text-align: center;
-}
-
-
-/* ==========================================
-   02. PORTRAIT EXPERIENCE SECTION
+   01. PORTRAIT SECTION
 ========================================== */
 
 #portrait-experience {
     position: relative;
-
     width: 100%;
-    min-height: 100vh;
+    min-height: auto;
 
-    padding: 55px 20px 35px;
+    padding: 35px 20px 45px;
 
     overflow: hidden;
 
     background:
         radial-gradient(
-            ellipse at 50% 42%,
-            #252329 0%,
-            #111115 48%,
-            #070709 100%
+            ellipse at 50% 45%,
+            #29252b 0%,
+            #17151a 55%,
+            #101014 100%
         );
 
     color: #fffdf9;
@@ -137,6 +32,11 @@
 #portrait-experience[hidden] {
     display: none !important;
 }
+
+
+/* ==========================================
+   02. INNER CONTAINER
+========================================== */
 
 .portrait-experience-inner {
     position: relative;
@@ -152,60 +52,41 @@
 
 
 /* ==========================================
-   03. PORTRAIT HEADING
+   03. SMALL GREETING
 ========================================== */
 
 .portrait-heading {
     width: 100%;
-    margin-bottom: 24px;
+    margin: 0 0 12px;
 
     text-align: center;
 }
 
-.portrait-eyebrow {
-    display: block;
-
-    margin-bottom: 12px;
-
-    color: #c4a8b4;
-
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-}
-
-.portrait-heading h2 {
+.portrait-greeting {
     margin: 0;
 
-    color: #e8d5dc;
+    color: #e6cbd5;
 
-    font-family: Georgia, serif;
-    font-size: clamp(34px, 6vw, 62px);
-    font-weight: 400;
-    line-height: 1.15;
-}
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 25px);
+    font-weight: 500;
 
-.portrait-heading p {
-    margin: 14px 0 0;
-
-    color: rgba(255, 255, 255, 0.68);
-
-    font-size: 15px;
-    line-height: 1.7;
+    letter-spacing: 0.6px;
+    line-height: 1.5;
 }
 
 
 /* ==========================================
-   04. PORTRAIT VISUAL CANVAS AREA
+   04. PORTRAIT VISUAL AREA
 ========================================== */
 
 #portrait-visual {
     position: relative;
 
-    width: min(100%, 760px);
-    height: min(72vh, 850px);
-    min-height: 440px;
+    width: min(100%, 850px);
+
+    height: min(78vh, 850px);
+    min-height: 480px;
 
     margin: 0 auto;
 
@@ -213,6 +94,11 @@
 
     background: transparent;
 }
+
+
+/* ==========================================
+   05. PARTICLE CANVAS
+========================================== */
 
 .portrait-particle-canvas {
     position: absolute;
@@ -228,71 +114,37 @@
 
 
 /* ==========================================
-   05. BACK BUTTON
+   06. RESPONSIVE — TABLET
 ========================================== */
 
-#back-to-collection {
-    position: relative;
-    z-index: 2;
+@media (max-width: 900px) {
 
-    margin-top: 18px;
-    padding: 13px 28px;
+    #portrait-visual {
+        width: min(100%, 760px);
+        height: 72vh;
+        min-height: 440px;
+    }
 
-    border: 1px solid rgba(226, 197, 207, 0.48);
-    border-radius: 2px;
-
-    background: rgba(255, 255, 255, 0.06);
-
-    color: #f4e9ed;
-
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    cursor: pointer;
-
-    transition:
-        background 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.3s ease;
-}
-
-#back-to-collection:hover {
-    transform: translateY(-2px);
-
-    border-color: rgba(255, 255, 255, 0.8);
-
-    background: rgba(255, 255, 255, 0.13);
 }
 
 
 /* ==========================================
-   06. RESPONSIVE DESIGN
+   07. RESPONSIVE — MOBILE
 ========================================== */
 
 @media (max-width: 650px) {
 
-    .portrait-card {
-        min-height: 250px;
-    }
-
-    .portrait-card-title {
-        font-size: 23px;
-    }
-
     #portrait-experience {
-        min-height: 100svh;
-        padding: 42px 14px 25px;
+        padding: 28px 12px 30px;
     }
 
-    .portrait-eyebrow {
-        font-size: 9px;
-        letter-spacing: 3px;
+    .portrait-heading {
+        margin-bottom: 8px;
     }
 
-    .portrait-heading p {
-        font-size: 13px;
+    .portrait-greeting {
+        font-size: 19px;
+        letter-spacing: 0.2px;
     }
 
     #portrait-visual {
@@ -301,22 +153,38 @@
         min-height: 390px;
     }
 
-    #back-to-collection {
-        padding: 12px 22px;
-        font-size: 10px;
-    }
 }
 
 
 /* ==========================================
-   07. ACCESSIBILITY
+   08. SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+    #portrait-experience {
+        padding: 24px 8px 25px;
+    }
+
+    .portrait-greeting {
+        font-size: 17px;
+    }
+
+    #portrait-visual {
+        min-height: 350px;
+    }
+
+}
+
+
+/* ==========================================
+   09. ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .portrait-card,
-    .portrait-card-icon,
-    #back-to-collection {
-        transition: none !important;
+    .portrait-particle-canvas {
+        animation: none !important;
     }
+
 }
