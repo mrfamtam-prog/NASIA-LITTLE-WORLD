@@ -232,3 +232,16 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+
+
+/* ==========================================
+   HIDE OLD DAISY BLOOM ANIMATION
+   Keep only the new particle animation
+========================================== */
+
+#flower-experience.is-dark-experience
+#flower-visual
+.bloom-scene[data-flower="daisy"] {
+    display: none !important;
+}
