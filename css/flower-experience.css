@@ -1,0 +1,455 @@
+
+/* ==========================================
+   NASIA SECRET WORLD
+   PHASE 07: FLOWER EXPERIENCE DESIGN
+========================================== */
+
+
+/* ==========================================
+   01. FLOWER EXPERIENCE VARIABLES
+========================================== */
+
+:root {
+    --flower-glass: rgba(255, 255, 255, 0.48);
+    --flower-border: rgba(255, 255, 255, 0.7);
+    --flower-shadow: rgba(62, 49, 58, 0.12);
+    --flower-text: #493744;
+}
+
+
+/* ==========================================
+   02. EXPERIENCE CONTAINER
+========================================== */
+
+.flower-experience {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 5%,
+            rgba(255, 255, 255, 0.95),
+            transparent 45%
+        ),
+        linear-gradient(
+            160deg,
+            #f8f2ed,
+            #edf0e8,
+            #f2e8e7
+        );
+}
+
+
+/* ==========================================
+   03. BACKGROUND ATMOSPHERE
+========================================== */
+
+.flower-experience::before,
+.flower-experience::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+    filter: blur(90px);
+
+    pointer-events: none;
+}
+
+.flower-experience::before {
+    top: 10%;
+    left: -150px;
+
+    background: rgba(201, 143, 145, 0.18);
+}
+
+.flower-experience::after {
+    right: -150px;
+    bottom: 5%;
+
+    background: rgba(137, 155, 131, 0.22);
+}
+
+
+/* ==========================================
+   04. EXPERIENCE HEADING
+========================================== */
+
+.flower-experience-heading {
+    position: relative;
+    z-index: 2;
+
+    padding: 15px;
+    text-align: center;
+}
+
+.flower-experience-heading h2 {
+    color: var(--flower-text);
+    text-shadow: 0 5px 25px rgba(73, 55, 68, 0.05);
+}
+
+.flower-experience-heading p:last-child {
+    max-width: 520px;
+    margin: 15px auto 0;
+}
+
+
+/* ==========================================
+   05. FLOWER STAGE
+========================================== */
+
+.flower-stage {
+    position: relative;
+    isolation: isolate;
+
+    width: min(1100px, 100%);
+    min-height: 580px;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    border: 1px solid var(--flower-border);
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.3),
+            rgba(255, 255, 255, 0.08)
+        );
+
+    box-shadow:
+        0 25px 80px var(--flower-shadow),
+        inset 0 0 60px rgba(255, 255, 255, 0.3);
+}
+
+
+/* ==========================================
+   06. FLOWER STAGE ATMOSPHERE
+========================================== */
+
+.flower-stage::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 80%,
+            rgba(137, 155, 131, 0.28),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(255, 255, 255, 0.75),
+            transparent 55%
+        );
+}
+
+
+/* ==========================================
+   07. FLOWER ANIMATION AREA
+========================================== */
+
+.flower-animation-area {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 525px;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ==========================================
+   08. FLOWER VISUAL
+========================================== */
+
+.flower-visual {
+    position: relative;
+    z-index: 2;
+
+    width: min(75%, 650px);
+    height: 420px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    filter: drop-shadow(
+        0 20px 30px rgba(73, 55, 68, 0.12)
+    );
+}
+
+.flower-asset {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flower-placeholder {
+    display: inline-block;
+
+    padding: 16px 25px;
+
+    border: 1px dashed rgba(73, 55, 68, 0.3);
+
+    color: var(--deep-sage);
+    background: rgba(255, 255, 255, 0.35);
+
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* ==========================================
+   09. CAT COMPANION
+========================================== */
+
+.cat-companion {
+    position: absolute;
+    z-index: 5;
+
+    bottom: 25px;
+    left: 8%;
+
+    width: 110px;
+    height: 130px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    filter: drop-shadow(
+        0 12px 10px rgba(0, 0, 0, 0.12)
+    );
+}
+
+.cat-visual {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cat-placeholder {
+    display: inline-block;
+
+    font-size: 72px;
+
+    transform-origin: center bottom;
+
+    animation: catBreathing 3s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   10. AMBIENT PARTICLES
+========================================== */
+
+.flower-stage .ambient-glow {
+    position: absolute;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.8);
+
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.8),
+        0 0 30px rgba(255, 255, 255, 0.4);
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   11. CAPTION
+========================================== */
+
+.flower-stage-caption {
+    position: relative;
+    z-index: 6;
+
+    padding: 22px 20px;
+
+    border-top: 1px solid rgba(73, 55, 68, 0.07);
+
+    background: var(--flower-glass);
+    backdrop-filter: blur(12px);
+}
+
+.flower-stage-caption p {
+    color: var(--deep-plum);
+    font-size: 22px;
+    letter-spacing: 0.3px;
+}
+
+
+/* ==========================================
+   12. BACK BUTTON
+========================================== */
+
+.back-to-flowers {
+    z-index: 10;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.back-to-flowers:hover {
+    transform: translateX(-5px);
+
+    background: var(--deep-plum);
+    box-shadow: 0 10px 25px rgba(73, 55, 68, 0.15);
+}
+
+
+/* ==========================================
+   13. FLOWER TRANSITION
+========================================== */
+
+.flower-stage,
+.flower-experience-heading {
+    animation: flowerStageAppear 0.9s ease both;
+}
+
+@keyframes flowerStageAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==========================================
+   14. CAT BREATHING
+========================================== */
+
+@keyframes catBreathing {
+
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-5px) scale(1.025);
+    }
+
+}
+
+
+/* ==========================================
+   15. RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .flower-stage {
+        min-height: 460px;
+    }
+
+    .flower-animation-area {
+        min-height: 405px;
+    }
+
+    .flower-visual {
+        width: 90%;
+        height: 330px;
+    }
+
+    .cat-companion {
+        left: 3%;
+        bottom: 15px;
+
+        width: 85px;
+        height: 100px;
+    }
+
+    .cat-placeholder {
+        font-size: 58px;
+    }
+
+    .flower-stage-caption p {
+        font-size: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .flower-stage {
+        min-height: 390px;
+    }
+
+    .flower-animation-area {
+        min-height: 335px;
+    }
+
+    .flower-visual {
+        height: 280px;
+    }
+
+    .cat-companion {
+        width: 70px;
+        height: 85px;
+    }
+
+    .cat-placeholder {
+        font-size: 48px;
+    }
+
+}
+
+
+/* ==========================================
+   16. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .flower-stage,
+    .flower-experience-heading,
+    .cat-placeholder {
+        animation: none !important;
+    }
+
+}
