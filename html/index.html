@@ -1,0 +1,788 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#17151b">
+
+    <meta name="description"
+        content="A little world created with flowers, memories and beautiful moments.">
+
+    <title>Nasia's Little World</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Vault CSS -->
+    <link rel="stylesheet" href="css/vault.css">
+
+    <!-- Main JavaScript -->
+    <script src="js/vault.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/portrait.js" defer></script>
+    <script src="js/flowers.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         PHASE 01: SECRET VAULT
+    ========================================== -->
+
+    <section id="vault-section" class="vault-section">
+
+        <div class="vault-background"></div>
+
+        <div class="vault-container">
+
+            <div class="vault-frame">
+
+                <!-- LEFT CONTROL PANEL -->
+
+                <div class="vault-control-panel">
+
+                    <div class="vault-brand">
+
+                        <span class="vault-indicator"></span>
+
+                        <span>NASIA'S PRIVATE WORLD</span>
+
+                    </div>
+
+
+                    <!-- DIGITAL DISPLAY -->
+
+                    <div class="vault-display">
+
+                        <span id="vault-status">
+                            ENTER ACCESS CODE
+                        </span>
+
+                    </div>
+
+
+                    <!-- PASSWORD FORM -->
+
+                    <form id="vault-form">
+
+                        <label for="vault-pin" class="vault-label">
+                            ENTER YOUR SECRET PASSWORD
+                        </label>
+
+                        <input
+                            type="password"
+                            id="vault-pin"
+                            placeholder="Enter password..."
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button
+                            type="submit"
+                            id="vault-unlock-btn"
+                        >
+                            UNLOCK
+                        </button>
+
+                    </form>
+
+
+                    <!-- DECORATIVE KEYPAD -->
+
+                    <div class="vault-keypad" aria-hidden="true">
+
+                        <button type="button" tabindex="-1">1</button>
+                        <button type="button" tabindex="-1">2</button>
+                        <button type="button" tabindex="-1">3</button>
+
+                        <button type="button" tabindex="-1">4</button>
+                        <button type="button" tabindex="-1">5</button>
+                        <button type="button" tabindex="-1">6</button>
+
+                    </div>
+
+
+                    <!-- ERROR MESSAGE -->
+
+                    <p
+                        id="vault-error"
+                        class="vault-error"
+                        role="alert"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+
+                <!-- CENTER MECHANICAL HANDLE -->
+
+                <div class="vault-center" aria-hidden="true">
+
+                    <div class="vault-handle-outer">
+
+                        <div class="vault-handle-inner">
+
+                            <span class="vault-handle-spoke spoke-one"></span>
+
+                            <span class="vault-handle-spoke spoke-two"></span>
+
+                            <span class="vault-handle-spoke spoke-three"></span>
+
+                            <div class="vault-handle-center">
+                                ✦
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT VAULT DOOR -->
+
+                <div id="vault-door" class="vault-door">
+
+                    <div class="vault-door-inner">
+
+                        <div class="vault-door-bolts">
+
+                            <span class="bolt"></span>
+                            <span class="bolt"></span>
+
+                        </div>
+
+                        <div class="vault-door-lock"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         MAIN WEBSITE CONTENT
+    ========================================== -->
+
+    <main id="site-content" hidden>
+
+
+        <!-- =====================================
+             HOME PAGE
+        ====================================== -->
+
+        <section id="home-page" class="page-view">
+
+
+            <!-- WELCOME SECTION -->
+
+            <header id="welcome-section" class="welcome-section">
+
+                <div class="welcome-content">
+
+                    <p class="welcome-eyebrow">
+                        A LITTLE WORLD OF BEAUTY
+                    </p>
+
+                    <h1>
+                        Welcome to
+                        <span>Nasia's Little World</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        A little collection of beautiful things,
+                        blooming flowers and unforgettable moments.
+                    </p>
+
+                    <a href="#explore-section" class="explore-button">
+                        Explore My Little World
+                        <span aria-hidden="true">↓</span>
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================
+                 PORTRAIT SECTION ENTRY
+            ================================== -->
+
+            <section id="portrait-entry" class="portrait-entry">
+
+                <div class="section-heading">
+
+                    <span class="section-subtitle">
+                        A SPECIAL LITTLE CORNER
+                    </span>
+
+                    <h2>
+                        A Beautiful Memory
+                    </h2>
+
+                    <p>
+                        Some moments deserve their own little space.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="portrait-open-card"
+                    data-open-view="portrait-view"
+                    aria-label="Open the portrait section"
+                >
+
+                    <div class="portrait-card-image">
+
+                        <img
+                            src="assets/images/portrait/nasia-portrait.jpg"
+                            alt="Nasia's portrait"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="portrait-card-content">
+
+                        <span>OPEN THIS LITTLE MEMORY</span>
+
+                        <h3>Her Beautiful Portrait</h3>
+
+                        <span class="portrait-arrow">↗</span>
+
+                    </div>
+
+                </button>
+
+            </section>
+
+
+            <!-- =================================
+                 FLOWER COLLECTION
+            ================================== -->
+
+            <section
+                id="explore-section"
+                class="explore-section"
+            >
+
+                <div class="section-heading">
+
+                    <span class="section-subtitle">
+                        THE FLOWER COLLECTION
+                    </span>
+
+                    <h2>
+                        A World of Flowers
+                    </h2>
+
+                    <p>
+                        Choose a flower and watch its beauty unfold.
+                    </p>
+
+                </div>
+
+
+                <!-- FLOWER GRID -->
+
+                <div class="flower-grid">
+
+
+                    <!-- ROSE -->
+
+                    <button
+                        type="button"
+                        class="flower-card"
+                        data-open-view="rose-view"
+                    >
+
+                        <div class="flower-card-image">
+
+                            <img
+                                src="assets/flowers/rose.jpg"
+                                alt="Red roses"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="flower-card-info">
+
+                            <h3>Rose</h3>
+
+                            <span>Discover Flower →</span>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- TULIP -->
+
+                    <button
+                        type="button"
+                        class="flower-card"
+                        data-open-view="tulip-view"
+                    >
+
+                        <div class="flower-card-image">
+
+                            <img
+                                src="assets/flowers/tulip.jpg"
+                                alt="Tulip flowers"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="flower-card-info">
+
+                            <h3>Tulip</h3>
+
+                            <span>Discover Flower →</span>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- DOUBLE ORIENTAL LILY -->
+
+                    <button
+                        type="button"
+                        class="flower-card"
+                        data-open-view="lily-view"
+                    >
+
+                        <div class="flower-card-image">
+
+                            <img
+                                src="assets/flowers/double-oriental-lily.jpg"
+                                alt="Double Oriental Lily"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="flower-card-info">
+
+                            <h3>Double Oriental Lily</h3>
+
+                            <span>Discover Flower →</span>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- CHERRY BLOSSOM -->
+
+                    <button
+                        type="button"
+                        class="flower-card"
+                        data-open-view="cherry-blossom-view"
+                    >
+
+                        <div class="flower-card-image">
+
+                            <img
+                                src="assets/flowers/cherry-blossom.jpg"
+                                alt="Pink cherry blossoms"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="flower-card-info">
+
+                            <h3>Cherry Blossom</h3>
+
+                            <span>Discover Flower →</span>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- DAISY -->
+
+                    <button
+                        type="button"
+                        class="flower-card"
+                        data-open-view="daisy-view"
+                    >
+
+                        <div class="flower-card-image">
+
+                            <img
+                                src="assets/flowers/daisy.jpg"
+                                alt="White daisy flowers"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="flower-card-info">
+
+                            <h3>Daisy</h3>
+
+                            <span>Discover Flower →</span>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- SUNFLOWER -->
+
+                    <button
+                        type="button"
+                        class="flower-card"
+                        data-open-view="sunflower-view"
+                    >
+
+                        <div class="flower-card-image">
+
+                            <img
+                                src="assets/flowers/sunflower.jpg"
+                                alt="Yellow sunflower"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="flower-card-info">
+
+                            <h3>Sunflower</h3>
+
+                            <span>Discover Flower →</span>
+
+                        </div>
+
+                    </button>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- HOME FOOTER -->
+
+            <footer class="site-footer">
+
+                <p>
+                    Made with care for a little world of beauty.
+                </p>
+
+                <span>© Nasia's Little World</span>
+
+            </footer>
+
+        </section>
+
+
+        <!-- =====================================
+             PORTRAIT PAGE
+        ====================================== -->
+
+        <section
+            id="portrait-view"
+            class="page-view inner-page"
+            hidden
+        >
+
+            <div class="inner-page-container">
+
+                <button
+                    type="button"
+                    class="back-button"
+                    data-back-home
+                >
+                    ← Back to Home
+                </button>
+
+
+                <div class="portrait-display">
+
+                    <div class="portrait-image-wrapper">
+
+                        <img
+                            src="assets/images/portrait/nasia-portrait.jpg"
+                            alt="Nasia"
+                        >
+
+                    </div>
+
+
+                    <div class="portrait-message">
+
+                        <span class="section-subtitle">
+                            A LITTLE MOMENT
+                        </span>
+
+                        <h1>
+                            A Beautiful Memory
+                        </h1>
+
+                        <p>
+                            Some pictures capture more than a moment.
+                            They preserve a feeling that words cannot
+                            always describe.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ROSE PAGE
+        ====================================== -->
+
+        <section
+            id="rose-view"
+            class="page-view flower-view"
+            hidden
+            data-flower="rose"
+        >
+
+            <div class="flower-view-container">
+
+                <button type="button" class="back-button" data-back-home>
+                    ← Back to Home
+                </button>
+
+                <div class="flower-view-heading">
+                    <span>FLOWER COLLECTION · 01</span>
+                    <h1>Rose</h1>
+                    <p>A beautiful bloom, unfolding petal by petal.</p>
+                </div>
+
+                <div class="bloom-stage" data-bloom="rose">
+
+                    <div class="bloom-placeholder">
+                        <p>Rose Bloom Animation</p>
+                        <span>Animation will be added in the next phase.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             TULIP PAGE
+        ====================================== -->
+
+        <section
+            id="tulip-view"
+            class="page-view flower-view"
+            hidden
+            data-flower="tulip"
+        >
+
+            <div class="flower-view-container">
+
+                <button type="button" class="back-button" data-back-home>
+                    ← Back to Home
+                </button>
+
+                <div class="flower-view-heading">
+                    <span>FLOWER COLLECTION · 02</span>
+                    <h1>Tulip</h1>
+                    <p>Watch the delicate tulip unfold.</p>
+                </div>
+
+                <div class="bloom-stage" data-bloom="tulip">
+
+                    <div class="bloom-placeholder">
+                        <p>Tulip Bloom Animation</p>
+                        <span>Animation will be added in the next phase.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             DOUBLE ORIENTAL LILY PAGE
+        ====================================== -->
+
+        <section
+            id="lily-view"
+            class="page-view flower-view"
+            hidden
+            data-flower="double-oriental-lily"
+        >
+
+            <div class="flower-view-container">
+
+                <button type="button" class="back-button" data-back-home>
+                    ← Back to Home
+                </button>
+
+                <div class="flower-view-heading">
+                    <span>FLOWER COLLECTION · 03</span>
+                    <h1>Double Oriental Lily</h1>
+                    <p>A graceful flower with layers of delicate petals.</p>
+                </div>
+
+                <div class="bloom-stage" data-bloom="lily">
+
+                    <div class="bloom-placeholder">
+                        <p>Double Oriental Lily Bloom Animation</p>
+                        <span>Animation will be added in the next phase.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CHERRY BLOSSOM PAGE
+        ====================================== -->
+
+        <section
+            id="cherry-blossom-view"
+            class="page-view flower-view"
+            hidden
+            data-flower="cherry-blossom"
+        >
+
+            <div class="flower-view-container">
+
+                <button type="button" class="back-button" data-back-home>
+                    ← Back to Home
+                </button>
+
+                <div class="flower-view-heading">
+                    <span>FLOWER COLLECTION · 04</span>
+                    <h1>Cherry Blossom</h1>
+                    <p>A delicate spring bloom with soft pink petals.</p>
+                </div>
+
+                <div class="bloom-stage" data-bloom="cherry-blossom">
+
+                    <div class="bloom-placeholder">
+                        <p>Cherry Blossom Animation</p>
+                        <span>Animation will be added in the next phase.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             DAISY PAGE
+        ====================================== -->
+
+        <section
+            id="daisy-view"
+            class="page-view flower-view"
+            hidden
+            data-flower="daisy"
+        >
+
+            <div class="flower-view-container">
+
+                <button type="button" class="back-button" data-back-home>
+                    ← Back to Home
+                </button>
+
+                <div class="flower-view-heading">
+                    <span>FLOWER COLLECTION · 05</span>
+                    <h1>Daisy</h1>
+                    <p>Simple, gentle and naturally beautiful.</p>
+                </div>
+
+                <div class="bloom-stage" data-bloom="daisy">
+
+                    <div class="bloom-placeholder">
+                        <p>Daisy Bloom Animation</p>
+                        <span>Animation will be added in the next phase.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SUNFLOWER PAGE
+        ====================================== -->
+
+        <section
+            id="sunflower-view"
+            class="page-view flower-view"
+            hidden
+            data-flower="sunflower"
+        >
+
+            <div class="flower-view-container">
+
+                <button type="button" class="back-button" data-back-home>
+                    ← Back to Home
+                </button>
+
+                <div class="flower-view-heading">
+                    <span>FLOWER COLLECTION · 06</span>
+                    <h1>Sunflower</h1>
+                    <p>A bright bloom that follows the sunlight.</p>
+                </div>
+
+                <div class="bloom-stage" data-bloom="sunflower">
+
+                    <div class="bloom-placeholder">
+                        <p>Sunflower Bloom Animation</p>
+                        <span>Animation will be added in the next phase.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>
