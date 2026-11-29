@@ -6,6 +6,10 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // ======================================
+    // 01. GET HTML ELEMENTS
+    // ======================================
+
     const revealButton = document.getElementById(
         "photo-reveal-button"
     );
@@ -18,31 +22,43 @@ document.addEventListener("DOMContentLoaded", () => {
         "nasia-photo"
     );
 
+
+    // ======================================
+    // 02. CHECK REQUIRED ELEMENTS
+    // ======================================
+
     if (!revealButton || !revealView || !photo) {
+
         console.warn(
             "Photo Reveal: Required elements not found."
         );
+
         return;
     }
 
+
     // ======================================
-    // CONFIGURATION
+    // 03. CONFIGURATION
     // ======================================
 
     const SHOW_TEXT = "Hide the Memory";
+
     const HIDE_TEXT = "Reveal a Special Memory";
 
-    let isVisible = !revealView.hidden;
+    let isVisible = false;
+
 
     // ======================================
-    // UPDATE REVEAL STATE
+    // 04. UPDATE REVEAL STATE
     // ======================================
 
     function updateRevealState(show) {
 
-        isVisible = show;
+        isVisible = Boolean(show);
 
-        if (show) {
+        if (isVisible) {
+
+            // Show photo section
 
             revealView.hidden = false;
 
@@ -53,7 +69,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 "true"
             );
 
+            revealView.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+
+
             // Restart reveal animation
+
             revealView.classList.remove(
                 "photo-revealing"
             );
@@ -64,12 +87,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "photo-revealing"
             );
 
-            revealView.setAttribute(
-                "aria-hidden",
-                "false"
-            );
-
         } else {
+
+            // Hide photo section
 
             revealView.classList.remove(
                 "photo-revealing"
@@ -88,12 +108,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 "aria-hidden",
                 "true"
             );
+
         }
 
     }
 
+
     // ======================================
-    // BUTTON CLICK
+    // 05. REVEAL BUTTON CLICK
     // ======================================
 
     revealButton.addEventListener("click", () => {
@@ -102,20 +124,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    // ======================================
-    // PHOTO LOADING CHECK
-    // ======================================
-
-    photo.addEventListener("error", () => {
-
-        console.warn(
-            "Photo Reveal: The image could not be loaded. Check the image path."
-        );
-
-    });
 
     // ======================================
-    // INITIALIZE
+    // 06. PHOTO LOADING CHECK
+    // ======================================
+
+    // The current HTML uses a div placeholder.
+    // An error listener is only needed when
+    // the actual photo is an image element.
+
+    if (photo.tagName === "IMG") {
+
+        photo.addEventListener("error", () => {
+
+            console.warn(
+                "Photo Reveal: Image could not be loaded. Check the image path."
+            );
+
+        });
+
+        photo.addEventListener("load", () => {
+
+            console.log(
+                "Photo Reveal: Image loaded successfully."
+            );
+
+        });
+
+    }
+
+
+    // ======================================
+    // 07. ACCESSIBILITY CONFIGURATION
     // ======================================
 
     revealButton.setAttribute(
@@ -123,7 +163,27 @@ document.addEventListener("DOMContentLoaded", () => {
         "photo-reveal-view"
     );
 
-    updateRevealState(isVisible);
+    revealButton.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    revealView.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+
+    // ======================================
+    // 08. INITIALIZE PHOTO REVEAL
+    // ======================================
+
+    updateRevealState(false);
+
+
+    // ======================================
+    // 09. INITIALIZATION MESSAGE
+    // ======================================
 
     console.log(
         "NASIA SECRET WORLD: Photo Reveal initialized."
