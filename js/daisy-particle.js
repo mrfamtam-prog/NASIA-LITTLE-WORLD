@@ -2,18 +2,26 @@
 /* ==========================================
    NASIA SECRET WORLD
    DAISY PARTICLE GROWTH ENGINE
-   VERSION 01
+   VERSION 02 — OLD BLOOM REMOVED
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
     "use strict";
 
+    // ======================================
+    // 01. ELEMENTS & CONFIGURATION
+    // ======================================
+
     const EXPERIENCE = document.getElementById("flower-experience");
     const FLOWER_VISUAL = document.getElementById("flower-visual");
     const FLOWER_ASSET = document.getElementById("flower-asset");
 
     const DAISY_IMAGE_PATH = "../assets/images/daisy-plant.png";
+
+    const ANIMATION_DURATION = 8500;
+    const MAX_PARTICLES = 8500;
+    const SAMPLE_STEP = 4;
 
     let canvas = null;
     let ctx = null;
@@ -23,26 +31,60 @@ document.addEventListener("DOMContentLoaded", () => {
     let sparkles = [];
 
     let animationFrame = null;
-    let startTime = 0;
+    let resizeObserver = null;
 
+    let startTime = 0;
     let canvasWidth = 0;
     let canvasHeight = 0;
 
     let isRunning = false;
-    let resizeObserver = null;
-
-    const ANIMATION_DURATION = 8500;
-    const MAX_PARTICLES = 8500;
-    const SAMPLE_STEP = 4;
+    let requestVersion = 0;
 
 
     // ======================================
-    // 01. CREATE PARTICLE CANVAS
+    // 02. REMOVE OLD DAISY ANIMATION
+    // ======================================
+
+    function removeOldDaisyAnimation() {
+
+        if (!FLOWER_VISUAL) return;
+
+        FLOWER_VISUAL
+            .querySelectorAll(
+                '.bloom-scene[data-flower="daisy"], .bloom-head[data-flower="daisy"]'
+            )
+            .forEach((element) => {
+                element.remove();
+            });
+
+        FLOWER_VISUAL
+            .querySelectorAll(".bloom-petal.petal-daisy")
+            .forEach((element) => {
+                element.remove();
+            });
+
+        FLOWER_VISUAL.dataset.activeFlower = "daisy";
+
+    }
+
+
+    // ======================================
+    // 03. CREATE OR RECONNECT CANVAS
     // ======================================
 
     function createCanvas() {
 
-        if (canvas) return;
+        // Reuse the canvas only if it is
+        // still connected to the flower visual.
+
+        if (canvas && canvas.isConnected) {
+            return;
+        }
+
+        if (resizeObserver) {
+            resizeObserver.disconnect();
+            resizeObserver = null;
+        }
 
         canvas = document.createElement("canvas");
 
@@ -58,9 +100,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if ("ResizeObserver" in window) {
 
             resizeObserver = new ResizeObserver(() => {
-                if (isRunning && image) {
+
+                if (isRunning && image && canvas.isConnected) {
+
                     prepareParticles();
+
                 }
+
             });
 
             resizeObserver.observe(FLOWER_VISUAL);
@@ -71,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 02. LOAD DAISY IMAGE
+    // 04. LOAD DAISY IMAGE
     // ======================================
 
     function loadDaisyImage() {
@@ -79,20 +125,28 @@ document.addEventListener("DOMContentLoaded", () => {
         return new Promise((resolve, reject) => {
 
             if (image && image.complete && image.naturalWidth) {
+
                 resolve(image);
                 return;
+
             }
 
             image = new Image();
 
-            image.onload = () => resolve(image);
+            image.onload = () => {
+                resolve(image);
+            };
 
             image.onerror = () => {
+
                 console.error(
                     "Daisy Particle: Could not load daisy-plant.png"
                 );
 
-                reject(new Error("Daisy image not found."));
+                reject(
+                    new Error("Daisy image not found.")
+                );
+
             };
 
             image.src = DAISY_IMAGE_PATH;
@@ -103,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 03. PREPARE CANVAS SIZE
+    // 05. RESIZE CANVAS
     // ======================================
 
     function resizeCanvas() {
@@ -137,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 04. CREATE PARTICLES FROM IMAGE
+    // 06. CREATE PARTICLES FROM IMAGE
     // ======================================
 
     function prepareParticles() {
@@ -193,6 +247,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         particles = [];
 
+        // Sample image from top to bottom.
+        // Lower parts receive earlier animation delays.
+
         for (
             let y = 0;
             y < offscreen.height;
@@ -225,16 +282,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     x: offsetX + x,
                     y: offsetY + y,
 
-                    color: `rgba(
-                        ${red},
-                        ${green},
-                        ${blue},
-                        ${alpha / 255}
-                    )`,
+                    color: `rgba(${red}, ${green}, ${blue}, ${alpha / 255})`,
 
                     size: 0.8 + Math.random() * 1.3,
 
                     driftX: (Math.random() - 0.5) * 65,
+
                     driftY: 35 + Math.random() * 140,
 
                     delay: (
@@ -247,7 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        // Keep the particle count within a safe limit.
+        // Limit particle count for performance.
 
         if (particles.length > MAX_PARTICLES) {
 
@@ -267,7 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 05. AMBIENT PARTICLES
+    // 07. AMBIENT SPARKLES
     // ======================================
 
     function createAmbientSparkles() {
@@ -279,6 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
             sparkles.push({
 
                 x: Math.random() * canvasWidth,
+
                 y: Math.random() * canvasHeight,
 
                 size: 0.5 + Math.random() * 2,
@@ -297,7 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 06. DRAW AMBIENT SPARKLES
+    // 08. DRAW AMBIENT SPARKLES
     // ======================================
 
     function drawAmbientSparkles(time) {
@@ -312,12 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             ctx.beginPath();
 
-            ctx.fillStyle = `rgba(
-                255,
-                211,
-                120,
-                ${opacity}
-            )`;
+            ctx.fillStyle = `rgba(255, 211, 120, ${opacity})`;
 
             ctx.arc(
                 spark.x,
@@ -332,8 +381,10 @@ document.addEventListener("DOMContentLoaded", () => {
             spark.y -= spark.speed;
 
             if (spark.y < -5) {
+
                 spark.y = canvasHeight + 5;
                 spark.x = Math.random() * canvasWidth;
+
             }
 
         });
@@ -342,12 +393,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 07. PARTICLE GROWTH ANIMATION
+    // 09. DRAW FINAL FLOWER IMAGE
+    // ======================================
+
+    function drawFinalImage() {
+
+        if (!ctx || !image || !canvas.isConnected) return;
+
+        ctx.clearRect(
+            0,
+            0,
+            canvasWidth,
+            canvasHeight
+        );
+
+        const maxWidth = canvasWidth * 0.88;
+        const maxHeight = canvasHeight * 0.94;
+
+        const scale = Math.min(
+            maxWidth / image.naturalWidth,
+            maxHeight / image.naturalHeight
+        );
+
+        const width = image.naturalWidth * scale;
+        const height = image.naturalHeight * scale;
+
+        ctx.drawImage(
+            image,
+            (canvasWidth - width) / 2,
+            (canvasHeight - height) / 2,
+            width,
+            height
+        );
+
+    }
+
+
+    // ======================================
+    // 10. PARTICLE GROWTH ANIMATION
     // ======================================
 
     function animate(timestamp) {
 
-        if (!isRunning) return;
+        if (!isRunning || !canvas || !canvas.isConnected) return;
 
         if (!startTime) {
             startTime = timestamp;
@@ -418,8 +506,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
-        // Reveal the original image gradually
-        // after the particles assemble.
+        // Gradually reveal the original
+        // high-quality flower image.
 
         if (progress > 0.82) {
 
@@ -464,86 +552,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             drawFinalImage();
 
-        }
-
-    }
-
-
-    // ======================================
-    // 08. FINAL IMAGE
-    // ======================================
-
-    function drawFinalImage() {
-
-        if (!ctx || !image) return;
-
-        ctx.clearRect(
-            0,
-            0,
-            canvasWidth,
-            canvasHeight
-        );
-
-        const maxWidth = canvasWidth * 0.88;
-        const maxHeight = canvasHeight * 0.94;
-
-        const scale = Math.min(
-            maxWidth / image.naturalWidth,
-            maxHeight / image.naturalHeight
-        );
-
-        const width = image.naturalWidth * scale;
-        const height = image.naturalHeight * scale;
-
-        ctx.drawImage(
-            image,
-            (canvasWidth - width) / 2,
-            (canvasHeight - height) / 2,
-            width,
-            height
-        );
-
-    }
-
-
-    // ======================================
-    // 09. START DAISY EXPERIENCE
-    // ======================================
-
-    async function startDaisyExperience() {
-
-        stopAnimation();
-
-        if (!EXPERIENCE || !FLOWER_VISUAL || !FLOWER_ASSET) {
-            return;
-        }
-
-        EXPERIENCE.classList.add("is-dark-experience");
-
-        FLOWER_ASSET.hidden = true;
-
-        createCanvas();
-
-        try {
-
-            await loadDaisyImage();
-
-            if (!isRunning && !EXPERIENCE.hidden) {
-
-                prepareParticles();
-
-                isRunning = true;
-                startTime = 0;
-
-                animationFrame = requestAnimationFrame(animate);
-
-            }
-
-        } catch (error) {
-
-            console.error(error);
-
-            FLOWER_ASSET.hidden = false;
+            animationFrame = null;
 
         }
 
@@ -551,7 +560,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 10. STOP ANIMATION
+    // 11. STOP ANIMATION
     // ======================================
 
     function stopAnimation() {
@@ -559,7 +568,9 @@ document.addEventListener("DOMContentLoaded", () => {
         isRunning = false;
         startTime = 0;
 
-        if (animationFrame) {
+        requestVersion++;
+
+        if (animationFrame !== null) {
 
             cancelAnimationFrame(animationFrame);
 
@@ -567,7 +578,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        if (ctx && canvas) {
+        if (ctx && canvas && canvas.isConnected) {
 
             ctx.clearRect(
                 0,
@@ -582,7 +593,72 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 11. FLOWER EXPERIENCE EVENTS
+    // 12. START DAISY EXPERIENCE
+    // ======================================
+
+    async function startDaisyExperience() {
+
+        stopAnimation();
+
+        const currentRequest = requestVersion;
+
+        if (!EXPERIENCE || !FLOWER_VISUAL) {
+            return;
+        }
+
+        // Remove the old CSS Daisy bloom.
+        // This is the main fix.
+
+        removeOldDaisyAnimation();
+
+        EXPERIENCE.classList.add("is-dark-experience");
+
+        if (FLOWER_ASSET) {
+            FLOWER_ASSET.hidden = true;
+        }
+
+        createCanvas();
+
+        try {
+
+            await loadDaisyImage();
+
+            // Prevent an old loading request
+            // from restarting after leaving Daisy.
+
+            if (currentRequest !== requestVersion) {
+                return;
+            }
+
+            if (EXPERIENCE.hidden || !canvas.isConnected) {
+                return;
+            }
+
+            prepareParticles();
+
+            isRunning = true;
+            startTime = 0;
+
+            animationFrame = requestAnimationFrame(animate);
+
+        } catch (error) {
+
+            console.error(
+                "Daisy Particle Engine Error:",
+                error
+            );
+
+            if (FLOWER_ASSET) {
+                FLOWER_ASSET.hidden = false;
+            }
+
+        }
+
+    }
+
+
+    // ======================================
+    // 13. FLOWER EXPERIENCE EVENTS
     // ======================================
 
     document.addEventListener(
@@ -590,6 +666,8 @@ document.addEventListener("DOMContentLoaded", () => {
         (event) => {
 
             const flowerName = event.detail?.flower;
+
+            if (!flowerName) return;
 
             EXPERIENCE.classList.add("is-dark-experience");
 
@@ -611,6 +689,10 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 
+    // ======================================
+    // 14. RETURN TO FLOWER COLLECTION
+    // ======================================
+
     document.addEventListener(
         "flowerCollectionReturned",
         () => {
@@ -628,11 +710,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 12. SYSTEM READY
+    // 15. SYSTEM READY
     // ======================================
 
     console.log(
-        "NASIA SECRET WORLD: Daisy Particle Engine ready."
+        "NASIA SECRET WORLD: Daisy Particle Engine V02 ready."
     );
 
 });
