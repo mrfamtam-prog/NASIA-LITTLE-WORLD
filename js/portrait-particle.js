@@ -1,401 +1,578 @@
 
 /* ==========================================
    NASIA SECRET WORLD
-   FRIEND PORTRAIT PARTICLE EXPERIENCE
-   VERSION 01 — MONOCHROME DOT REVEAL
+   PORTRAIT PARTICLE EXPERIENCE
+   VERSION 03 — CLEAR PHOTO + PARTICLES
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
     "use strict";
 
-    // ======================================
-    // 01. REQUIRED HTML ELEMENTS
-    // ======================================
+    const visual = document.getElementById("portrait-visual");
+    const siteContent = document.getElementById("site-content");
 
-    const COLLECTION = document.getElementById("flower-collection");
-    const PORTRAIT_SECTION = document.getElementById("portrait-experience");
-    const PORTRAIT_VISUAL = document.getElementById("portrait-visual");
-    const PORTRAIT_CARD = document.querySelector(".portrait-card");
-    const BACK_BUTTON = document.getElementById("back-to-collection");
-
-    const IMAGE_PATH = "../assets/images/portrait-source-upscaled-3x.png";
-
-    if (!PORTRAIT_SECTION || !PORTRAIT_VISUAL || !PORTRAIT_CARD) {
-        console.warn(
-            "Portrait Particle: Required HTML elements are missing. " +
-            "Add the portrait section and .portrait-card before enabling this script."
-        );
+    if (!visual || !siteContent) {
+        console.warn("Portrait elements were not found.");
         return;
     }
 
-    // ======================================
-    // 02. CONFIGURATION
-    // ======================================
+    const IMAGE_PATH = "../assets/images/portrait-source-upscaled-3x.png";
 
     const CONFIG = {
-        sampleStep: 2,
-        maxParticles: 28000,
-        particleSizeMin: 0.65,
-        particleSizeMax: 1.65,
-        animationDuration: 8500,
-        imageWidthRatio: 0.82,
-        imageHeightRatio: 0.84,
-        backgroundParticleCount: 170,
-        shimmerAmount: 0.22
-    };
+        sampleStep: 3,
+        maxParticles: 42000,
 
-    // ======================================
-    // 03. STATE
-    // ======================================
+        minParticleSize: 0.8,
+        maxParticleSize: 1.7,
+
+        imageWidthRatio: 0.88,
+        imageHeightRatio: 0.92,
+
+        baseImageOpacity: 0.68,
+        particleOpacity: 0.9,
+
+        animationDuration: 5500,
+        backgroundParticleCount: 180
+    };
 
     let canvas = null;
     let ctx = null;
+
     let sourceImage = null;
     let particles = [];
-    let ambientParticles = [];
-
-    let animationFrame = null;
-    let startTime = 0;
-    let isRunning = false;
-    let isOpen = false;
-    let requestVersion = 0;
 
     let canvasWidth = 0;
     let canvasHeight = 0;
     let pixelRatio = 1;
 
-    // ======================================
-    // 04. CREATE CANVAS
-    // ======================================
+    let imageX = 0;
+    let imageY = 0;
+    let imageWidth = 0;
+    let imageHeight = 0;
+
+    let animationFrame = null;
+    let animationStart = null;
+
+    let initialized = false;
+
+    /* ======================================
+       CREATE CANVAS
+    ====================================== */
 
     function createCanvas() {
-        if (canvas && canvas.isConnected) return;
+        if (canvas) return;
 
         canvas = document.createElement("canvas");
         canvas.className = "portrait-particle-canvas";
+
         canvas.setAttribute("aria-hidden", "true");
 
-        ctx = canvas.getContext("2d", { alpha: true });
+        visual.appendChild(canvas);
 
-        if (!ctx) {
-            console.error("Portrait Particle: Canvas 2D is not supported.");
-            return;
-        }
-
-        PORTRAIT_VISUAL.appendChild(canvas);
-        resizeCanvas();
+        ctx = canvas.getContext("2d", {
+            alpha: true
+        });
     }
 
-    // ======================================
-    // 05. RESIZE CANVAS
-    // ======================================
+    /* ======================================
+       LOAD ORIGINAL IMAGE
+    ====================================== */
 
-    function resizeCanvas() {
-        if (!canvas || !ctx) return;
-
-        const bounds = PORTRAIT_VISUAL.getBoundingClientRect();
-
-        canvasWidth = Math.max(1, bounds.width);
-        canvasHeight = Math.max(1, bounds.height);
-        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-        canvas.width = Math.round(canvasWidth * pixelRatio);
-        canvas.height = Math.round(canvasHeight * pixelRatio);
-
-        canvas.style.width = `${canvasWidth}px`;
-        canvas.style.height = `${canvasHeight}px`;
-
-        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    }
-
-    // ======================================
-    // 06. LOAD ORIGINAL PORTRAIT
-    // ======================================
-
-    function loadPortraitImage() {
-        if (sourceImage && sourceImage.complete && sourceImage.naturalWidth) {
-            return Promise.resolve(sourceImage);
-        }
-
+    function loadImage() {
         return new Promise((resolve, reject) => {
             const image = new Image();
 
-            image.onload = () => {
-                sourceImage = image;
-                resolve(image);
-            };
+            image.onload = () => resolve(image);
 
             image.onerror = () => {
-                reject(new Error(`Could not load portrait image: ${IMAGE_PATH}`));
+                reject(
+                    new Error(
+                        "Portrait image could not be loaded: " +
+                        IMAGE_PATH
+                    )
+                );
             };
 
             image.src = IMAGE_PATH;
         });
     }
 
-    // ======================================
-    // 07. CREATE PARTICLES FROM IMAGE PIXELS
-    // ======================================
+    /* ======================================
+       CALCULATE IMAGE POSITION
+    ====================================== */
+
+    function calculateImageSize() {
+        const availableWidth =
+            canvasWidth * CONFIG.imageWidthRatio;
+
+        const availableHeight =
+            canvasHeight * CONFIG.imageHeightRatio;
+
+        const scale = Math.min(
+            availableWidth / sourceImage.naturalWidth,
+            availableHeight / sourceImage.naturalHeight
+        );
+
+        imageWidth = sourceImage.naturalWidth * scale;
+        imageHeight = sourceImage.naturalHeight * scale;
+
+        imageX = (canvasWidth - imageWidth) / 2;
+        imageY = (canvasHeight - imageHeight) / 2;
+    }
+
+    /* ======================================
+       CREATE PARTICLE DATA
+    ====================================== */
 
     function createParticles() {
-        if (!sourceImage || !sourceImage.naturalWidth) return;
+        const sampleCanvas = document.createElement("canvas");
 
-        resizeCanvas();
+        const sampleWidth = Math.max(
+            1,
+            Math.floor(imageWidth)
+        );
 
-        const offscreen = document.createElement("canvas");
-        const offCtx = offscreen.getContext("2d", {
+        const sampleHeight = Math.max(
+            1,
+            Math.floor(imageHeight)
+        );
+
+        sampleCanvas.width = sampleWidth;
+        sampleCanvas.height = sampleHeight;
+
+        const sampleCtx = sampleCanvas.getContext("2d", {
             willReadFrequently: true
         });
 
-        if (!offCtx) return;
-
-        const scale = Math.min(
-            (canvasWidth * CONFIG.imageWidthRatio) / sourceImage.naturalWidth,
-            (canvasHeight * CONFIG.imageHeightRatio) / sourceImage.naturalHeight
+        sampleCtx.drawImage(
+            sourceImage,
+            0,
+            0,
+            sampleWidth,
+            sampleHeight
         );
 
-        const drawWidth = Math.max(1, Math.round(sourceImage.naturalWidth * scale));
-        const drawHeight = Math.max(1, Math.round(sourceImage.naturalHeight * scale));
+        const imageData = sampleCtx.getImageData(
+            0,
+            0,
+            sampleWidth,
+            sampleHeight
+        );
 
-        offscreen.width = drawWidth;
-        offscreen.height = drawHeight;
-
-        offCtx.drawImage(sourceImage, 0, 0, drawWidth, drawHeight);
-
-        const imageData = offCtx.getImageData(0, 0, drawWidth, drawHeight);
         const pixels = imageData.data;
 
-        const offsetX = (canvasWidth - drawWidth) / 2;
-        const offsetY = (canvasHeight - drawHeight) / 2;
+        const candidates = [];
 
-        const generated = [];
-
-        for (let y = 0; y < drawHeight; y += CONFIG.sampleStep) {
-            for (let x = 0; x < drawWidth; x += CONFIG.sampleStep) {
-                const index = (y * drawWidth + x) * 4;
+        for (
+            let y = 0;
+            y < sampleHeight;
+            y += CONFIG.sampleStep
+        ) {
+            for (
+                let x = 0;
+                x < sampleWidth;
+                x += CONFIG.sampleStep
+            ) {
+                const index = (y * sampleWidth + x) * 4;
 
                 const red = pixels[index];
                 const green = pixels[index + 1];
                 const blue = pixels[index + 2];
                 const alpha = pixels[index + 3];
 
-                if (alpha < 24) continue;
+                if (alpha < 35) continue;
 
-                const luminance = (
-                    0.2126 * red +
-                    0.7152 * green +
-                    0.0722 * blue
-                );
+                const brightness =
+                    (red * 0.299) +
+                    (green * 0.587) +
+                    (blue * 0.114);
 
-                const shade = Math.round(
-                    Math.max(150, Math.min(255, 105 + luminance * 0.62))
-                );
+                const variation = Math.random();
 
-                generated.push({
-                    targetX: offsetX + x,
-                    targetY: offsetY + y,
-                    shade,
-                    alpha: alpha / 255,
-                    size: CONFIG.particleSizeMin +
-                        Math.random() * (
-                            CONFIG.particleSizeMax - CONFIG.particleSizeMin
+                candidates.push({
+                    targetX: imageX + x,
+                    targetY: imageY + y,
+
+                    red,
+                    green,
+                    blue,
+
+                    brightness,
+
+                    size:
+                        CONFIG.minParticleSize +
+                        variation *
+                        (
+                            CONFIG.maxParticleSize -
+                            CONFIG.minParticleSize
                         ),
-                    startX: Math.random() * canvasWidth,
-                    startY: Math.random() * canvasHeight,
-                    phase: Math.random() * Math.PI * 2,
-                    drift: 0.4 + Math.random() * 1.2
+
+                    delay: Math.random() * 0.35
                 });
             }
         }
 
-        if (generated.length > CONFIG.maxParticles) {
-            const stride = Math.ceil(generated.length / CONFIG.maxParticles);
-            particles = generated.filter((_, index) => index % stride === 0);
+        /* Limit particle count on smaller devices */
+
+        if (candidates.length > CONFIG.maxParticles) {
+            const selected = [];
+            const interval =
+                candidates.length / CONFIG.maxParticles;
+
+            for (
+                let i = 0;
+                i < CONFIG.maxParticles;
+                i++
+            ) {
+                selected.push(
+                    candidates[Math.floor(i * interval)]
+                );
+            }
+
+            particles = selected;
         } else {
-            particles = generated;
+            particles = candidates;
         }
 
-        createAmbientParticles();
-    }
-
-    // ======================================
-    // 08. AMBIENT BACKGROUND DOTS
-    // ======================================
-
-    function createAmbientParticles() {
-        ambientParticles = [];
-
-        for (let i = 0; i < CONFIG.backgroundParticleCount; i++) {
-            ambientParticles.push({
-                x: Math.random() * canvasWidth,
-                y: Math.random() * canvasHeight,
-                size: 0.35 + Math.random() * 0.9,
-                alpha: 0.08 + Math.random() * 0.24,
-                phase: Math.random() * Math.PI * 2
-            });
-        }
-    }
-
-    function drawAmbientParticles(time) {
-        ambientParticles.forEach((dot) => {
-            const pulse = (
-                Math.sin(time * 0.0015 + dot.phase) + 1
-            ) / 2;
-
-            ctx.beginPath();
-            ctx.fillStyle = `rgba(220, 225, 235, ${dot.alpha * pulse})`;
-            ctx.arc(dot.x, dot.y, dot.size, 0, Math.PI * 2);
-            ctx.fill();
-        });
-    }
-
-    // ======================================
-    // 09. DRAW PARTICLE PORTRAIT
-    // ======================================
-
-    function drawPortrait(progress, timestamp) {
-        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-
-        drawAmbientParticles(timestamp);
-
-        const easedProgress = 1 - Math.pow(1 - progress, 3);
+        /* Give every particle a scattered starting position */
 
         particles.forEach((particle) => {
-            const x = particle.startX +
-                (particle.targetX - particle.startX) * easedProgress;
-            const y = particle.startY +
-                (particle.targetY - particle.startY) * easedProgress;
+            particle.startX =
+                Math.random() * canvasWidth;
 
-            const shimmer = 1 +
-                Math.sin(timestamp * 0.002 + particle.phase) *
-                CONFIG.shimmerAmount;
+            particle.startY =
+                Math.random() * canvasHeight;
 
-            const size = particle.size * (
-                progress >= 1 ? shimmer : 1
+            particle.currentX = particle.startX;
+            particle.currentY = particle.startY;
+        });
+    }
+
+    /* ======================================
+       DRAW ORIGINAL PHOTO
+    ====================================== */
+
+    function drawOriginalPhoto(opacity) {
+        if (!sourceImage || !ctx) return;
+
+        ctx.save();
+
+        ctx.globalAlpha = opacity;
+
+        ctx.drawImage(
+            sourceImage,
+            imageX,
+            imageY,
+            imageWidth,
+            imageHeight
+        );
+
+        ctx.restore();
+    }
+
+    /* ======================================
+       DRAW PARTICLES
+    ====================================== */
+
+    function drawParticles(progress) {
+        if (!ctx) return;
+
+        particles.forEach((particle) => {
+            const adjustedProgress = Math.max(
+                0,
+                Math.min(
+                    1,
+                    (progress - particle.delay) /
+                    (1 - particle.delay)
+                )
             );
 
-            const opacity = particle.alpha * (
-                progress >= 1 ? 0.82 + shimmer * 0.12 : 0.94
+            const easedProgress =
+                1 - Math.pow(1 - adjustedProgress, 3);
+
+            const x =
+                particle.startX +
+                (
+                    particle.targetX -
+                    particle.startX
+                ) * easedProgress;
+
+            const y =
+                particle.startY +
+                (
+                    particle.targetY -
+                    particle.startY
+                ) * easedProgress;
+
+            particle.currentX = x;
+            particle.currentY = y;
+
+            const size =
+                particle.size *
+                (0.65 + easedProgress * 0.35);
+
+            const opacity =
+                CONFIG.particleOpacity *
+                (0.25 + easedProgress * 0.75);
+
+            ctx.fillStyle =
+                `rgba(
+                    ${particle.red},
+                    ${particle.green},
+                    ${particle.blue},
+                    ${opacity}
+                )`;
+
+            ctx.fillRect(
+                x,
+                y,
+                size,
+                size
             );
+        });
+    }
+
+    /* ======================================
+       BACKGROUND AMBIENT PARTICLES
+    ====================================== */
+
+    const ambientParticles = Array.from(
+        { length: CONFIG.backgroundParticleCount },
+        () => ({
+            x: Math.random(),
+            y: Math.random(),
+            size: Math.random() * 1.5 + 0.5,
+            opacity: Math.random() * 0.35 + 0.08,
+            speed: Math.random() * 0.25 + 0.08
+        })
+    );
+
+    function drawAmbientParticles(time) {
+        if (!ctx) return;
+
+        ambientParticles.forEach((particle) => {
+            const movement =
+                Math.sin(
+                    time * 0.0005 * particle.speed +
+                    particle.x * 10
+                ) * 5;
+
+            const x = particle.x * canvasWidth;
+            const y =
+                (
+                    particle.y * canvasHeight +
+                    movement
+                ) % canvasHeight;
 
             ctx.beginPath();
-            ctx.fillStyle = `rgba(${particle.shade}, ${particle.shade}, ${particle.shade}, ${opacity})`;
-            ctx.arc(x, y, size, 0, Math.PI * 2);
+
+            ctx.arc(
+                x,
+                y,
+                particle.size,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle =
+                `rgba(255, 225, 235, ${particle.opacity})`;
+
             ctx.fill();
         });
     }
 
-    // ======================================
-    // 10. ANIMATION LOOP
-    // ======================================
+    /* ======================================
+       RENDER FRAME
+    ====================================== */
 
-    function animate(timestamp) {
-        if (!isRunning || !canvas || !canvas.isConnected) return;
+    function render(time = 0) {
+        if (!ctx) return;
 
-        if (!startTime) startTime = timestamp;
+        ctx.clearRect(
+            0,
+            0,
+            canvasWidth,
+            canvasHeight
+        );
 
-        const elapsed = timestamp - startTime;
-        const progress = Math.min(elapsed / CONFIG.animationDuration, 1);
+        drawAmbientParticles(time);
 
-        drawPortrait(progress, timestamp);
+        /* Keep the actual photograph visible */
 
-        animationFrame = requestAnimationFrame(animate);
-    }
+        drawOriginalPhoto(
+            CONFIG.baseImageOpacity
+        );
 
-    // ======================================
-    // 11. OPEN PORTRAIT EXPERIENCE
-    // ======================================
+        let progress = 1;
 
-    async function openPortraitExperience() {
-        if (isOpen) return;
-
-        isOpen = true;
-        isRunning = false;
-        requestVersion++;
-
-        const thisRequest = requestVersion;
-
-        if (animationFrame !== null) {
-            cancelAnimationFrame(animationFrame);
-            animationFrame = null;
+        if (animationStart !== null) {
+            progress = Math.min(
+                1,
+                (time - animationStart) /
+                CONFIG.animationDuration
+            );
         }
 
-        if (COLLECTION) COLLECTION.hidden = true;
+        drawParticles(progress);
 
-        const flowerExperience = document.getElementById("flower-experience");
-        if (flowerExperience) flowerExperience.hidden = true;
+        if (progress < 1) {
+            animationFrame =
+                requestAnimationFrame(render);
+        } else {
+            animationFrame = null;
+        }
+    }
 
-        PORTRAIT_SECTION.hidden = false;
-        PORTRAIT_SECTION.classList.add("is-portrait-active");
+    /* ======================================
+       START ANIMATION
+    ====================================== */
+
+    function startAnimation() {
+        if (animationFrame !== null) {
+            cancelAnimationFrame(animationFrame);
+        }
+
+        animationStart = null;
+
+        const startTime = performance.now();
+
+        animationStart = startTime;
+
+        animationFrame =
+            requestAnimationFrame(render);
+    }
+
+    /* ======================================
+       RESIZE CANVAS
+    ====================================== */
+
+    function resizeCanvas() {
+        if (!sourceImage) return;
+
+        const rect = visual.getBoundingClientRect();
+
+        if (
+            rect.width < 10 ||
+            rect.height < 10
+        ) {
+            return;
+        }
+
+        canvasWidth = rect.width;
+        canvasHeight = rect.height;
+
+        pixelRatio = Math.min(
+            window.devicePixelRatio || 1,
+            2
+        );
 
         createCanvas();
 
-        try {
-            await loadPortraitImage();
+        canvas.width =
+            Math.round(canvasWidth * pixelRatio);
 
-            if (thisRequest !== requestVersion || !isOpen) return;
+        canvas.height =
+            Math.round(canvasHeight * pixelRatio);
 
-            createParticles();
+        canvas.style.width = "100%";
+        canvas.style.height = "100%";
 
-            isRunning = true;
-            startTime = 0;
-            animationFrame = requestAnimationFrame(animate);
+        ctx.setTransform(
+            pixelRatio,
+            0,
+            0,
+            pixelRatio,
+            0,
+            0
+        );
 
-        } catch (error) {
-            console.error("Portrait Particle Engine:", error);
-            PORTRAIT_VISUAL.textContent =
-                "The portrait image could not be loaded. Please check the image filename and path.";
-        }
-    }
-
-    // ======================================
-    // 12. CLOSE PORTRAIT EXPERIENCE
-    // ======================================
-
-    function closePortraitExperience() {
-        isOpen = false;
-        isRunning = false;
-        requestVersion++;
+        calculateImageSize();
+        createParticles();
 
         if (animationFrame !== null) {
             cancelAnimationFrame(animationFrame);
             animationFrame = null;
         }
 
-        if (ctx && canvas && canvas.isConnected) {
-            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+        /* Redraw the completed portrait after resizing */
+
+        animationStart = null;
+
+        ctx.clearRect(
+            0,
+            0,
+            canvasWidth,
+            canvasHeight
+        );
+
+        drawAmbientParticles(performance.now());
+        drawOriginalPhoto(CONFIG.baseImageOpacity);
+        drawParticles(1);
+    }
+
+    /* ======================================
+       INITIALIZE PORTRAIT
+    ====================================== */
+
+    async function initializePortrait() {
+        if (initialized) return;
+
+        const rect = visual.getBoundingClientRect();
+
+        if (
+            rect.width < 10 ||
+            rect.height < 10
+        ) {
+            return;
         }
 
-        particles = [];
-        ambientParticles = [];
-        startTime = 0;
+        initialized = true;
 
-        PORTRAIT_SECTION.hidden = true;
-        PORTRAIT_SECTION.classList.remove("is-portrait-active");
+        try {
+            sourceImage = await loadImage();
 
-        if (COLLECTION) COLLECTION.hidden = false;
+            resizeCanvas();
+
+            startAnimation();
+
+        } catch (error) {
+            initialized = false;
+            console.error(error);
+        }
     }
 
-    // ======================================
-    // 13. EVENTS
-    // ======================================
+    /* ======================================
+       WAIT UNTIL VAULT IS UNLOCKED
+    ====================================== */
 
-    PORTRAIT_CARD.addEventListener("click", openPortraitExperience);
-
-    if (BACK_BUTTON) {
-        BACK_BUTTON.addEventListener("click", closePortraitExperience);
-    }
-
-    window.addEventListener("resize", () => {
-        if (!isOpen || !sourceImage) return;
-
-        resizeCanvas();
-        createParticles();
-
-        if (isRunning) {
-            drawPortrait(1, performance.now());
+    const observer = new ResizeObserver(() => {
+        if (!initialized) {
+            initializePortrait();
         }
     });
 
-    console.log("NASIA SECRET WORLD: Portrait Particle Engine ready.");
+    observer.observe(visual);
+
+    /* Handle an already visible page */
+
+    if (!siteContent.hidden) {
+        initializePortrait();
+    }
+
+    /* ======================================
+       HANDLE SCREEN RESIZE
+    ====================================== */
+
+    let resizeTimeout = null;
+
+    window.addEventListener("resize", () => {
+        clearTimeout(resizeTimeout);
+
+        resizeTimeout = setTimeout(() => {
+            if (sourceImage && initialized) {
+                resizeCanvas();
+            }
+        }, 180);
+    });
+
 });
